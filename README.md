@@ -19,6 +19,19 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.37 (29.11.2026) — Sadeleştirme + MYT görünümü
+**Kalan görünümler:** Otomatik · Koyu · Açık (ana arayüz) · **MYT** · Klasik yeşil · Klasik mavi. Gün batımı, Yumuşak, Yumuşak (önceki YouTube) ve onun YouTube kart düzenleri (Kart/Kompakt/Geniş), Klasik yumuşak kaldırıldı. Bu görünümlerden birindeysen kendiliğinden geçer: Yumuşak → MYT, Gün batımı → Otomatik, Klasik yumuşak → Klasik mavi. Özellikler aynen duruyor; yalnız görünümler gitti (dosya 607 KB → ~520 KB).
+
+**MYT görünümü** (Ayarlar → Görünüm → MYT ya da üstteki görünüm düğmesi):
+- Renkli başlık; sekmeler başlığın altında yazılı (KİTAPLIK · YOUTUBE · EKOLAYZIR · AYARLAR, gizlediğin sekmeler gizli kalır), seçili sekmenin altında kayan çizgi.
+- **Uzun liste:** arama kutusu hep açık ("N parça içinde ara…"), şarkılar tek satır **Sanatçı - Şarkı · süre**; kapak yerine nota, çalan satır renkli zeminli ve çalarken ritim çubuklu. Kuyruk da aynı düzende.
+- **Alt çalar (3 sıra):** kapak · başlık · sanatçı · kuyruk · çalma ekranını aç / süre çubuğu (sürüklenir) / şarkı menüsü · karışık · önceki · **beyaz Çal** · sonraki · tekrar · favori.
+- **Çalma ekranı:** ana renkte, kapağın bulanık yansıması; büyük başlık, beyaz hap tutamaklı süre çubuğu, kumanda hapı, **Sıradaki** kartı (dokun: kuyruk), İçerik/Hız/Ses özeti ve yazılı simgeler beşerli iki sırada: Uyku · Favorile · Hız · Ekolayzır · Kuyruk / Kesit · Vokal · Araç · Video · Bilgi. YouTube çalma ekranı da aynı renkte.
+- **Şarkı menüsü** soldan açılır (başlığı renkli, büyük satırlar). Diğer pencereler alttan açılmaya devam eder.
+- YouTube sekmesi: kart satırlar (büyük kapak, iki satır başlık), renkli kumanda hapı, yuvarlak ara düğmesi.
+- **Renkler — Ayarlar → Görünüm → MYT renkleri:** 9 hazır renk (Mavi, Lacivert, Turkuaz, Yeşil, Turuncu, Kırmızı, Pembe, Mor, Grafit) + **Özel** (istediğin renk), **Açık / Koyu zemin**. Çok açık renk seçilince yazılar kendiliğinden koyulaşır; telefonun üst çubuğu da seçilen renge boyanır.
+- Klasik görünüm açıkken MYT kuralları klasiğin sayfalarına karışmaz; klasik kapanınca MYT geri gelir.
+
 ## 6.36 (14.11.2026) — Klasik görünüm: Yumuşak mavi kaplama
 - Klasik (Winamp) görünüme üçüncü tema: **Yumuşak mavi**. Yerleşim gümüş-mavi ile aynı; renk ve dokular Yumuşak temadan: buzlu açık mavi zemin, kabarık yuvarlak düğmeler, mavi ekranlar (süre, şarkı bilgisi, görselleştirici), açık ve içe gömük çalma listesi, beyaz yuvarlak kaydırıcı tutamakları, mavi Çal.
 - Seçim: **Ayarlar → Görünüm → Klasik yumuşak**, üstteki tema düğmesi ya da klasik görünümde ≡ → Tema. Klasik yeşil ve gümüş-mavi aynen duruyor.
@@ -364,6 +377,8 @@ Dosyaların ve verilerin **yalnız cihazında** işlenir ve saklanır; hiçbir s
 | `.github/workflows/android.yml` | APK'yı derleyip *android* sürümüne yükler |
 
 ## Sürüm
+
+**6.37** — Sadeleştirme (Gün batımı, Yumuşak, Klasik yumuşak kaldırıldı); MYT görünümü ve renk seçimi.
 
 **6.31** — Yumuşak (neumorfik) tema; sayfa büyümesi kilitlendi.
 
