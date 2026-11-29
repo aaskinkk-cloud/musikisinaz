@@ -19,6 +19,14 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.39 (29.11.2026) — MYT: albüm/sanatçı/liste vitrini, düğmeler arama satırında
+- **Albümler:** üçlü ızgara, küçük kapaklar; her kapağın arkasından plak çıkar (dokununca plak döner).
+- **Sanatçılar:** üçlü ızgara, ana renkte halkalı yuvarlak resim.
+- **Listeler:** akıllı listeler ve çalma listeleri ikili yatay kutucuk; her akıllı listenin kendi rengi (Favoriler pembe, Son çalınanlar mavi, En çok çalınanlar turuncu, Son eklenenler yeşil). Kutucuklar açılırken sırayla süzülür.
+- **Tümünü çal / Karıştır** küçük düğme olarak arama satırında, tam ekran düğmesinin yanında (yalnız Şarkı sekmesinde).
+- Sıralama menüsü düğmesinin simgesi sıralama simgesi oldu (menü: sıralama, yeniden tara, pasif müzikler).
+- **YouTube görüntüsü** kitaplıkta alt çaların kapağının yerinde, kare kırpılmış olarak oynar; dokununca YouTube çalma ekranı açılır.
+
 ## 6.38 (29.11.2026) — MYT: daha uzun liste, tam ekran
 - **Kitaplık listesi:** "Sanatçı - Şarkı" tek parça yazı, tek üç nokta; ⋮ kaldırıldı, menü **şarkıya basılı tutunca** açılır (MYT gibi). Etiketler (Yeni/Kesit/Albüm) yazıyı daraltmasın diye gizli; albümler nota yerine liste simgesiyle görünür. Ekranda ~9 yerine ~12 şarkı.
 - **Daha geniş orta bölüm:** başlık, sekmeler, arama ve alt çalar inceldi; Tümünü çal / Karıştır seçeneklerin satırında yuvarlak simge oldu (ayrı satır yok).
@@ -384,6 +392,8 @@ Dosyaların ve verilerin **yalnız cihazında** işlenir ve saklanır; hiçbir s
 | `.github/workflows/android.yml` | APK'yı derleyip *android* sürümüne yükler |
 
 ## Sürüm
+
+**6.39** — MYT: albüm/sanatçı/liste vitrini, Tümünü çal/Karıştır arama satırında, YouTube görüntüsü alt çalar kapağında.
 
 **6.38** — MYT: tek satır uzun liste, basılı tut menü, tam ekran, küçük YouTube resimleri; Kuyruk sekmesi gizli.
 

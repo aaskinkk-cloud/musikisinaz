@@ -1136,19 +1136,19 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 :root[data-theme="myt"] .libbar>.search input::placeholder{color:var(--muted)}
 :root[data-theme="myt"] .libbar>.search:has(input:placeholder-shown) #libAraX{display:none}
 :root[data-theme="myt"] .libbar>#libAra{display:none}
-:root[data-theme="myt"] .libbar>#libMenu,:root[data-theme="myt"] .libbar>#mytTam{order:-1;width:42px;height:42px;border-radius:12px;background:var(--raise);border:1px solid var(--line);color:var(--muted)}
-:root[data-theme="myt"] .libbar>#libTabs{flex:1 0 100%;mask-image:none;-webkit-mask-image:none;padding:0 96px 0 0}
+:root[data-theme="myt"] .libbar>#libMenu,:root[data-theme="myt"] .libbar>#mytTam,:root[data-theme="myt"] .libbar>.mytAk{order:-1;width:40px;height:42px;border-radius:12px;background:var(--raise);border:1px solid var(--line);color:var(--muted)}
+:root[data-theme="myt"] .libbar>#libTabs{flex:1 0 100%;mask-image:none;-webkit-mask-image:none;padding:0}
+:root[data-theme="myt"] .libbar>.mytAk{display:none;place-items:center;border-radius:12px;border:0;background:var(--myt-l);color:var(--myt-t)}
+:root[data-theme="myt"] body.myt-aks .libbar>.mytAk{display:grid}
+:root[data-theme="myt"] .libbar>#mytCal{background:var(--myt);color:var(--myt-on)}
+:root[data-theme="myt"] .libbar>.mytAk .ico,:root[data-theme="myt"] .libbar>#mytTam .ico,:root[data-theme="myt"] .libbar>#libMenu .ico{width:19px;height:19px}
 :root[data-theme="myt"] .libbar .chip{padding:6px 12px}
 #themeChips{flex-wrap:wrap}
 :root[data-theme="myt"] .chip{border-color:var(--line);color:var(--muted);background:var(--surface)}
 :root[data-theme="myt"] .chip.on{background:var(--myt);border-color:var(--myt);color:var(--myt-on)}
 :root[data-theme="myt"] #libBody>.actions{margin:4px 0 6px;padding:4px 4px 4px 6px;background:transparent;border:0;border-radius:0;gap:4px}
-/* şarkılar sekmesinde Tümünü çal / Karıştır seçeneklerin satırına çıkar (yuvarlak simge), ayrı satır kalmaz; sayı arama kutusunda */
-:root[data-theme="myt"] #libBar:has(#libTabs:not(.hide)) ~ #libBody>.actions:first-child{position:relative;z-index:2;float:right;margin:-40px 0 2px;padding:0;gap:8px}
-:root[data-theme="myt"] #libBar:has(#libTabs:not(.hide)) ~ #libBody>.actions:first-child .btn{width:38px;height:34px;padding:0;font-size:0;gap:0}
-:root[data-theme="myt"] #libBar:has(#libTabs:not(.hide)) ~ #libBody>.actions:first-child .btn .ico{width:19px;height:19px}
-:root[data-theme="myt"] #libBar:has(#libTabs:not(.hide)) ~ #libBody>.actions:first-child .acount{display:none}
-:root[data-theme="myt"] #libBar:has(#libTabs:not(.hide)) ~ #libBody>.actions:first-child+.row{clear:both}
+/* şarkılar sekmesinde Tümünü çal / Karıştır arama satırına küçük düğme olarak çıkar (JS), ayrı satır kalmaz */
+:root[data-theme="myt"] body.myt-aks #libBody>.actions:first-child{display:none}
 :root[data-theme="myt"] #libBody>.actions .btn{height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--myt-l);color:var(--myt-t);font-size:13.5px}
 :root[data-theme="myt"] #libBody>.actions .btn.primary{background:var(--myt);color:var(--myt-on)}
 :root[data-theme="myt"] #libBody>.actions .btn .ico{width:17px;height:17px}
@@ -1174,7 +1174,34 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 /* menü basılı tutunca açılır (MYT gibi); ⋮ yalnız kuyrukta */
 :root[data-theme="myt"] #libBody .row:not(.yr) .more{display:none}
 :root[data-theme="myt"] #queueBody .row:not(.yr) .more{width:30px;height:30px;color:var(--muted);opacity:.6}
-:root[data-theme="myt"] .grid .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(20,40,80,.06)}
+/* Albümler: üçlü ızgara, kapağın arkasından plak çıkar · Sanatçılar: renkli halkalı yuvarlak resim · Listeler: ikili yatay kutucuk */
+:root[data-theme="myt"] #libBody .grid{gap:18px 12px;padding:10px 0 6px}
+:root[data-theme="myt"] #libBody .grid:has(>.card[data-d=album]),:root[data-theme="myt"] #libBody .grid:has(>.card[data-d=artist]){grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+:root[data-theme="myt"] #libBody .grid .card{position:relative;background:none;border:0;box-shadow:none;padding:0;text-align:center;animation:mytGel .42s cubic-bezier(.2,.8,.2,1) both}
+:root[data-theme="myt"] #libBody .grid .card:nth-child(2){animation-delay:.03s}:root[data-theme="myt"] #libBody .grid .card:nth-child(3){animation-delay:.06s}:root[data-theme="myt"] #libBody .grid .card:nth-child(4){animation-delay:.09s}:root[data-theme="myt"] #libBody .grid .card:nth-child(5){animation-delay:.12s}:root[data-theme="myt"] #libBody .grid .card:nth-child(6){animation-delay:.15s}:root[data-theme="myt"] #libBody .grid .card:nth-child(7){animation-delay:.18s}:root[data-theme="myt"] #libBody .grid .card:nth-child(8){animation-delay:.21s}:root[data-theme="myt"] #libBody .grid .card:nth-child(n+9){animation-delay:.24s}
+@keyframes mytGel{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+:root[data-theme="myt"] #libBody .grid .card:active{transform:scale(.95);transition:transform .12s}
+:root[data-theme="myt"] #libBody .card .t{margin-top:9px;font:600 13.5px/1.25 var(--f-body);color:var(--fg)}
+:root[data-theme="myt"] #libBody .card .s{margin-top:2px;font-size:11.5px}
+:root[data-theme="myt"] #libBody .card[data-d=album] .art{position:relative;z-index:1;width:84%;margin-right:16%;border-radius:10px;font-size:30px;box-shadow:0 6px 14px rgba(15,25,45,.28)}
+:root[data-theme="myt"] #libBody .card[data-d=album]::before{content:"";position:absolute;z-index:0;top:4%;right:1%;width:76%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--myt) 0 15%,#111 16% 18%,transparent 19%),repeating-radial-gradient(circle,#1b1d22 0 2px,#2a2d34 2px 3px),#16181c;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+:root[data-theme="myt"] #libBody .card[data-d=album]:active::before{transform:translateX(8%) rotate(40deg)}
+:root[data-theme="myt"] #libBody .card[data-d=album] .t,:root[data-theme="myt"] #libBody .card[data-d=album] .s{text-align:left;padding-right:4px}
+:root[data-theme="myt"] #libBody .card[data-d=artist] .art{width:84%;margin:0 auto;border-radius:50%;font-size:30px;box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--myt),0 8px 18px rgba(15,25,45,.25)}
+:root[data-theme="myt"] #libBody .grid:has(>.card[data-d=smart]),:root[data-theme="myt"] #libBody .grid:has(>.card[data-d=pl]){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:root[data-theme="myt"] #libBody .card:is([data-d=smart],[data-d=pl],[data-d=pasif]){display:grid;grid-template-columns:50px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-align:left;box-shadow:0 2px 8px rgba(20,40,80,.06)}
+:root[data-theme="myt"] #libBody .card:is([data-d=smart],[data-d=pl],[data-d=pasif]) .art{grid-row:1/3;width:50px;height:50px;border-radius:14px;font-size:20px}
+:root[data-theme="myt"] #libBody .card:is([data-d=smart],[data-d=pl],[data-d=pasif]) .art .ico{width:24px!important;height:24px!important}
+:root[data-theme="myt"] #libBody .card[data-d=smart][data-k=fav] .art{background:linear-gradient(135deg,#ff6b8b,#e5396a)!important}
+:root[data-theme="myt"] #libBody .card[data-d=smart][data-k=recent] .art{background:linear-gradient(135deg,#4fc3f7,#1e88e5)!important}
+:root[data-theme="myt"] #libBody .card[data-d=smart][data-k=top] .art{background:linear-gradient(135deg,#ffb74d,#f4511e)!important}
+:root[data-theme="myt"] #libBody .card[data-d=smart][data-k=new] .art{background:linear-gradient(135deg,#81c784,#2e9d5b)!important}
+:root[data-theme="myt"] #libBody .card[data-d=pasif] .art{background:linear-gradient(135deg,#9aa4b2,#5c6573)!important}
+:root[data-theme="myt"] #libBody .card[data-d=pl] .art{background:linear-gradient(135deg,color-mix(in srgb,var(--myt) 70%,#fff),var(--myt-d))!important}
+:root[data-theme="myt"] #libBody .card:is([data-d=smart],[data-d=pl],[data-d=pasif]) .t{margin:0;align-self:end;font-size:14.5px}
+:root[data-theme="myt"] #libBody .card:is([data-d=smart],[data-d=pl],[data-d=pasif]) .s{align-self:start;font-size:12px}
+@media (prefers-reduced-motion:reduce){:root[data-theme="myt"] #libBody .grid .card{animation:none}}
 :root[data-theme="myt"] .sh h2,:root[data-theme="myt"] .view>h2{color:var(--myt-t);font-weight:600}
 :root[data-theme="myt"] .back{color:var(--myt-t)}
 :root[data-theme="myt"] .btn{border-radius:12px}
@@ -1316,6 +1343,8 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .myt-renk label{background:conic-gradient(#f44336,#ffeb3b,#4caf50,#00bcd4,#3f51b5,#e91e63,#f44336)}
 .myt-renk label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 /* tam ekran (Kitaplık ve YouTube): başlık ve sekmeler gizlenir, liste ekranı doldurur */
+.ytbox.kare>*{width:177.78%!important;max-width:none;margin-left:-38.89%}
+:root[data-theme="myt"] .ytbox.mytArt{border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.28);pointer-events:none;z-index:31}
 .mytTamB{display:none}
 :root[data-theme="myt"] .mytTamB{display:grid;place-items:center}
 :root[data-theme="myt"] body.myt-tam .top,:root[data-theme="myt"] body.myt-tam #nav{display:none!important}
@@ -1569,7 +1598,7 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.38 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.39 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -5610,7 +5639,11 @@ async function ytGrupYenile(k,btn){
     $('#mytMd').textContent=fmt(d);if(!tut){const v=d>0?Math.round(c/d*1000):0;ms.value=v;ms.style.setProperty('--p',v/10+'%');$('#mytMc').textContent=fmt(c)}
     const f=$('#mytMf'),fv=!!cur&&!miniMod&&P.favs.has(cur.id);f.hidden=!!miniMod;f.classList.toggle('on',fv);
     const fi='#i-'+(fv?'heart-f':'heart');if(f.querySelector('use').getAttribute('href')!==fi)f.innerHTML=ico(fv?'heart-f':'heart')}
-  setInterval(zamanCiz,500);
+  setInterval(()=>{zamanCiz();try{if($('#ytBox').classList.contains('mytArt')){const a=$('#miniArt').getBoundingClientRect(),b=$('#ytBox').getBoundingClientRect();if(Math.abs(a.left-b.left)>1||Math.abs(a.top-b.top)>1)placeYT()}}catch(e){}},500);
+  /* kitaplıkta YouTube görüntüsü alt çaların kapağının üstüne oturur (kare, kenarlardan kırpılır); dokunuş kapağa geçer */
+  {const _p=placeYT;placeYT=function(){const r=_p.apply(this,arguments);try{const b=$('#ytBox'),a=$('#miniArt');
+    if(on()&&b.classList.contains('float')&&mini.classList.contains('show')&&a.offsetWidth){const s=a.getBoundingClientRect();Object.assign(b.style,{left:s.left+'px',top:s.top+'px',width:s.width+'px',height:s.height+'px'});b.classList.add('kare','mytArt')}
+    else b.classList.remove('mytArt')}catch(e){}return r}}
 
   /* --- çalma ekranı: yazılı alt düğmeler, Favorile ve Hız, Sıradaki kartı, kapak yansıması --- */
   const ET={npQueue:'Kuyruk',npEq:'Ekolayzır',npTrim:'Kesit',npKar:'Vokal',npSleep:'Uyku',npCar:'Araç',npCam:'Video',npAB:'Tekrar',ytnpListe:'Liste',ytnpKes:'Kesit',ytnpUyku:'Uyku',ytnpRep:'Tekrar'};
@@ -5651,7 +5684,7 @@ async function ytGrupYenile(k,btn){
   function listeDuz(){if(!on())return;$$('#libBody .row[data-id] .s,#queueBody .row[data-qi] .s').forEach(s=>{const r=s.closest('.row'),t=byId.get(r.dataset.id||queue[+r.dataset.qi]);if(!t)return;
     const a=t.artist&&t.artist.indexOf('Bilinmeyen')!==0?t.artist:'';if(s.textContent!==a)s.textContent=a;const tt=s.parentElement.querySelector('.t');if(tt&&s.nextElementSibling!==tt)s.parentElement.insertBefore(s,tt)})}
   function aramaYer(){if(!on()){qEl.placeholder=qYer;return}const n=ui.tab==='songs'&&!ui.detail?ui.ctxIds.length:lib.length;qEl.placeholder=(ui.q?lib.length:n)+' parça içinde ara…'}
-  ['#libBody','#queueBody'].forEach(s=>{const b=$(s);if(b)new MutationObserver(()=>{listeDuz();aramaYer()}).observe(b,{childList:true})});
+  ['#libBody','#queueBody'].forEach(s=>{const b=$(s);if(b)new MutationObserver(()=>{listeDuz();aramaYer();try{akCiz()}catch(e){}}).observe(b,{childList:true})});
 
   /* --- kitaplıkta şarkıya basılı tut: şarkı menüsü (MYT gibi; ⋮ bu görünümde gizli) --- */
   {const lb=$('#libBody');let tm=0,x0=0,y0=0,yut=0;
@@ -5670,6 +5703,13 @@ async function ytGrupYenile(k,btn){
     ['#mytTam','#mytTam2'].forEach(k=>{const b=$(k);if(!b)return;b.innerHTML=ico(t?'tamc':'tam');b.setAttribute('aria-label',t?'Tam ekrandan çık':'Tam ekran');b.title=b.getAttribute('aria-label')});
     requestAnimationFrame(()=>{try{placeYT()}catch(e){}})}
   ['#mytTam','#mytTam2'].forEach(k=>$(k).addEventListener('click',()=>{prefs.mytTam=!prefs.mytTam;savePrefs();tamCiz()}));
+  /* Tümünü çal / Karıştır arama satırında (şarkılar sekmesi); asıl düğmelere tıklar */
+  $('#mytTam').insertAdjacentHTML('beforebegin','<button class="ib mytAk" id="mytCal" aria-label="Tümünü çal" title="Tümünü çal">'+ico('play')+'</button><button class="ib mytAk" id="mytKar" aria-label="Karıştır" title="Karıştır">'+ico('shuffle')+'</button>');
+  $('#mytCal').addEventListener('click',()=>{const b=$('#libBody>.actions:first-child [data-act=playall]');if(b)b.click()});
+  $('#mytKar').addEventListener('click',()=>{const b=$('#libBody>.actions:first-child [data-act=shuf]');if(b)b.click()});
+  function akCiz(){document.body.classList.toggle('myt-aks',on()&&ui.tab==='songs'&&!ui.detail&&!!$('#libBody>.actions:first-child [data-act=playall]'))}
+  /* ⚙ benzeri simge yerine sıralama simgesi (menü: sıralama, yeniden tara, pasif müzikler) */
+  {const d=document.querySelector('svg defs');if(d&&!$('#i-sirala'))d.insertAdjacentHTML('beforeend','<symbol id="i-sirala" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h11M3 12h8M3 18h5M18 5v14M15 16l3 3 3-3"/></symbol>')}
   {const _sv=showView;showView=function(){const r=_sv.apply(this,arguments);try{tamCiz()}catch(e){}return r}}
 
   /* --- sekme alt çizgisi kayarak geçer --- */
@@ -5684,7 +5724,7 @@ async function ytGrupYenile(k,btn){
   /* --- görünümü uygula: sekmeler başlığın altına taşınır, çıkınca yerine döner --- */
   function uygula(){const m=on();document.body.classList.toggle('myt',m);renkYaz();
     if(m){if(nav.previousElementSibling!==top)top.after(nav)}else if(nav.parentElement!==dock)dock.appendChild(nav);
-    try{readAccent()}catch(e){}requestAnimationFrame(()=>{cizgi();try{placeYT()}catch(e){}});aramaYer();listeDuz();tamCiz();try{UI.queue()}catch(e){}renkCiz()}
+    try{readAccent()}catch(e){}requestAnimationFrame(()=>{cizgi();try{placeYT()}catch(e){}});aramaYer();listeDuz();tamCiz();akCiz();{const lm=$('#libMenu');if(lm){lm.innerHTML=ico(m?'sirala':'eq');lm.title=m?'Sıralama, yeniden tara, pasif müzikler':''}}try{UI.queue()}catch(e){}renkCiz()}
   /* klasik (Winamp) görünüm açıkken MYT kuralları klasiğin içindeki sayfalara karışmasın: o sürede tema geri çekilir, kapanınca döner */
   const waAcik=()=>document.body.classList.contains('wa-on');
   {const _at=applyTheme;applyTheme=function(){const r=_at.apply(this,arguments);try{if(waAcik()&&on())root.removeAttribute('data-theme');uygula()}catch(e){console.warn(e)}return r}}
