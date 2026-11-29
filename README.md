@@ -19,6 +19,13 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.38 (29.11.2026) — MYT: daha uzun liste, tam ekran
+- **Kitaplık listesi:** "Sanatçı - Şarkı" tek parça yazı, tek üç nokta; ⋮ kaldırıldı, menü **şarkıya basılı tutunca** açılır (MYT gibi). Etiketler (Yeni/Kesit/Albüm) yazıyı daraltmasın diye gizli; albümler nota yerine liste simgesiyle görünür. Ekranda ~9 yerine ~12 şarkı.
+- **Daha geniş orta bölüm:** başlık, sekmeler, arama ve alt çalar inceldi; Tümünü çal / Karıştır seçeneklerin satırında yuvarlak simge oldu (ayrı satır yok).
+- **Tam ekran düğmesi** (Kitaplık: arama kutusunun yanında, YouTube: Ara düğmesinin yanında): başlık ve sekmeler gizlenir, liste ekranı doldurur (~14 şarkı); aynı düğmeyle çıkılır, seçim hatırlanır.
+- **YouTube:** resimler küçüldü, adlar kalın ve belirgin, satırlar kenarlara kadar geniş.
+- **Kuyruk sekmesi gizlendi** (Ayarlar → Görünüm ve sekmeler → Kuyruk sekmesi ile geri açılır; kuyruğa çalma ekranından ulaşılır).
+
 ## 6.37 (29.11.2026) — Sadeleştirme + MYT görünümü
 **Kalan görünümler:** Otomatik · Koyu · Açık (ana arayüz) · **MYT** · Klasik yeşil · Klasik mavi. Gün batımı, Yumuşak, Yumuşak (önceki YouTube) ve onun YouTube kart düzenleri (Kart/Kompakt/Geniş), Klasik yumuşak kaldırıldı. Bu görünümlerden birindeysen kendiliğinden geçer: Yumuşak → MYT, Gün batımı → Otomatik, Klasik yumuşak → Klasik mavi. Özellikler aynen duruyor; yalnız görünümler gitti (dosya 607 KB → ~520 KB).
 
@@ -377,6 +384,8 @@ Dosyaların ve verilerin **yalnız cihazında** işlenir ve saklanır; hiçbir s
 | `.github/workflows/android.yml` | APK'yı derleyip *android* sürümüne yükler |
 
 ## Sürüm
+
+**6.38** — MYT: tek satır uzun liste, basılı tut menü, tam ekran, küçük YouTube resimleri; Kuyruk sekmesi gizli.
 
 **6.37** — Sadeleştirme (Gün batımı, Yumuşak, Klasik yumuşak kaldırıldı); MYT görünümü ve renk seçimi.
 
