@@ -1375,6 +1375,9 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 #ytnp.afis .ytnp-vw{flex:none;align-self:flex-end;width:150px;height:84px;min-height:0;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.55)}
 #ytnp.afis.buyuk .ytnp-vw{width:100%;height:auto;aspect-ratio:16/9}
 #ytnp.afis .ytnp-vid{border-radius:12px}
+/* 6.41: video arka planda (varsayılan): pencere boyutu korunur, Afiş zemininin altında kalır */
+#ytnp.afis.vgiz .ytnp-vw{position:absolute;top:0;right:0;visibility:hidden}
+body.afis-vgiz #ytBox{z-index:1!important;pointer-events:none}
 #ytnp.afis .afis-buyut{display:block;align-self:flex-end;margin-top:-2px;border:0;border-radius:999px;background:rgba(0,0,0,.45);color:#efe3c4;font:600 12px/1 system-ui;padding:6px 12px;cursor:pointer}
 #ytnp.afis .afis-bos{display:block;flex:1 1 0;min-height:30px;touch-action:pan-y}
 #ytnp.afis .npk{background:transparent;border:0;box-shadow:none;border-radius:0}
@@ -1650,7 +1653,7 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.40 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.41 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -1736,7 +1739,7 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
     </div>
     <div class="afis-san" id="ytnpSan"></div>
     <div class="ytnp-vw"><div class="ytnp-vid" id="ytnpVid"></div></div>
-    <button class="afis-buyut" id="ytnpBuyut" aria-label="Videoyu büyüt">Büyüt</button>
+    <button class="afis-buyut" id="ytnpBuyut" aria-label="Videoyu göster">Videoyu göster</button>
     <div class="afis-bos" id="ytnpBos"></div>
     <section class="npk np-bilgi" id="ytnpBilgi">
       <div class="np-title"><div><h2 id="ytnpT"></h2><div class="afis-sus" aria-hidden="true"><i></i><b>❦</b><i></i></div><p><span id="ytnpS"></span><span class="fmt yt">YouTube</span></p></div><button class="ib" id="ytnpYt" aria-label="YouTube'da aç"><svg class="ico"><use href="#i-yt"/></svg></button></div>
@@ -4754,6 +4757,9 @@ $('#ytnpHiz').addEventListener('click',e=>{const b=e.target.closest('[data-yhz]'
   function ayir(it){const t=temizle(it.title);const m=t.match(/^(.+?)\s+[-–—]\s+(.+)$/);
     if(m)return{san:m[1].trim(),sar:m[2].trim()};
     const a=String(it.author||'').replace(/\s*-\s*Topic$/i,'').replace(/\s*VEVO$/i,'').replace(/\s*Official$/i,'').trim();
+    /* "Hüseyin Altın Başım Dönüyor" + kanal "Hüseyin Altın Taçsız Kral" → sanatçı "Hüseyin Altın", şarkı "Başım Dönüyor" */
+    const tw=t.split(/\s+/),aw=a.split(/\s+/),lc=x=>x.toLocaleLowerCase('tr');let n=0;while(n<tw.length-1&&n<aw.length&&lc(tw[n])===lc(aw[n]))n++;
+    if(n>=1&&(n>=2||n===aw.length))return{san:tw.slice(0,n).join(' '),sar:tw.slice(n).join(' ')};
     return{san:a,sar:t||'YouTube videosu'}}
   const TR=x=>String(x||'').toLocaleUpperCase('tr');
   /* resim: yalnız YouTube'un kendi kapağı — maxres → sd → hq (sd/hq'daki siyah bantlar kırpılır) */
@@ -4772,9 +4778,11 @@ $('#ytnpHiz').addEventListener('click',e=>{const b=e.target.closest('[data-yhz]'
     eqBas()}
   function afisDurum(){const ac=ACIK(),af=afisMi(),key=ac+'|'+af+'|'+!!prefs.afisSig;
     y.classList.toggle('afis',af);y.classList.toggle('sig',!!prefs.afisSig);
+    const vm=prefs.afisVid||'gizli';y.classList.toggle('vgiz',vm==='gizli');y.classList.toggle('buyuk',vm==='buyuk');document.body.classList.toggle('afis-vgiz',ac&&af&&vm==='gizli');
+    {const bb=$('#ytnpBuyut'),L={gizli:['Videoyu göster','Videoyu göster'],kucuk:['Büyüt','Videoyu büyüt'],buyuk:['Gizle','Videoyu gizle']}[vm];bb.textContent=L[0];bb.setAttribute('aria-label',L[1])}
     const g=$('#ytnpGor');g.classList.toggle('on',af);g.setAttribute('aria-label',af?'Klasik görünüm':'Afiş görünümü');g.title=g.getAttribute('aria-label');
     if(tc){if(ac&&af){if(tcEski===null)tcEski=tc.getAttribute('content');tc.setAttribute('content','#07080b')}else if(tcEski!==null){tc.setAttribute('content',tcEski);tcEski=null}}
-    if(key===son)return;son=key;y.dataset.afis='';
+    if(key+'|'+vm===son)return;son=key+'|'+vm;y.dataset.afis='';
     if(ac){try{ytnpCiz()}catch(e){}afisCiz();setTimeout(placeYT,60);setTimeout(placeYT,400)}}
   new MutationObserver(()=>afisDurum()).observe(y,{attributes:true,attributeFilter:['class']});
   /* ekolayzır çubukları: YouTube sesi analiz edilemez → çalarken canlı, durunca söner */
@@ -4792,7 +4800,7 @@ $('#ytnpHiz').addEventListener('click',e=>{const b=e.target.closest('[data-yhz]'
     if(!dur)raf=requestAnimationFrame(eqKare)}
   $('#ytnpGor').addEventListener('click',()=>{prefs.ytGor=afisMi()?'klasik':'afis';savePrefs();afisDurum();
     if(!afisMi()){try{ytnpCiz()}catch(e){}}toast(afisMi()?'Afiş görünümü':'Klasik görünüm')});
-  $('#ytnpBuyut').addEventListener('click',()=>{const b=y.classList.toggle('buyuk');$('#ytnpBuyut').textContent=b?'Küçült':'Büyüt';$('#ytnpBuyut').setAttribute('aria-label',b?'Videoyu küçült':'Videoyu büyüt');setTimeout(placeYT,30);setTimeout(placeYT,300)});
+  $('#ytnpBuyut').addEventListener('click',()=>{const vm=prefs.afisVid||'gizli';prefs.afisVid={gizli:'kucuk',kucuk:'buyuk',buyuk:'gizli'}[vm];savePrefs();afisDurum();setTimeout(placeYT,30);setTimeout(placeYT,300)});
   /* resmin boş alanı: dokun = Doldur/Sığdır, sağa-sola kaydır = önceki/sonraki */
   {const b=$('#ytnpBos');let x0=0,y0=0,on=false;
     b.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;y0=e.clientY});

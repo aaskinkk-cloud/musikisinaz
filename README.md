@@ -19,6 +19,11 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.41 (04.12.2026) — Afiş: video arka planda
+- Afiş görünümünde YouTube videosu artık varsayılan olarak **arka planda**: çalmaya devam eder, ekranda görünmez.
+- Sağ üstteki düğme: **Videoyu göster → Büyüt → Gizle** (seçim hatırlanır).
+- Başlıkta tire yoksa sanatçı adı kanal adıyla ortak baş kelimelerden alınır (ör. "Hüseyin Altın Başım Dönüyor" → sanatçı HÜSEYİN ALTIN, şarkı BAŞIM DÖNÜYOR).
+
 ## 6.40 (04.12.2026) — YouTube çalma ekranına Afiş görünümü
 - YouTube çalma ekranının üst çubuğunda (⌄ ile ⋮ arasında) **Afiş** düğmesi: Klasik ↔ Afiş arasında geçer, seçim hatırlanır. **Klasik görünüm aynen duruyor.**
 - **Afiş görünümü:** videonun YouTube kapak resmi tam ekran zemin; üstte aralıklı harflerle sanatçı adı, altta büyük altın harflerle şarkı adı ve süs çizgisi; koyu zemin, sade kontroller (−10 · önceki · çal · sonraki · +10), altta renkli ekolayzır çubukları (çalarken hareketli, durunca söner).
