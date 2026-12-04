@@ -19,6 +19,15 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.40 (04.12.2026) — YouTube çalma ekranına Afiş görünümü
+- YouTube çalma ekranının üst çubuğunda (⌄ ile ⋮ arasında) **Afiş** düğmesi: Klasik ↔ Afiş arasında geçer, seçim hatırlanır. **Klasik görünüm aynen duruyor.**
+- **Afiş görünümü:** videonun YouTube kapak resmi tam ekran zemin; üstte aralıklı harflerle sanatçı adı, altta büyük altın harflerle şarkı adı ve süs çizgisi; koyu zemin, sade kontroller (−10 · önceki · çal · sonraki · +10), altta renkli ekolayzır çubukları (çalarken hareketli, durunca söner).
+- Sanatçı ve şarkı adı video başlığından ayrılır ("Sanatçı - Şarkı"); (Official Video), [HD], "| …" ekleri atılır. Tire yoksa sanatçı yerine kanal adı yazılır.
+- Ekranda YouTube düğmeleri yok (YouTube'da aç, YouTube Music'te sürdür, YouTube etiketi gizli). Hız seçimi Klasik görünümde.
+- Video köşede küçük pencerede kalır (YouTube oynatıcısı görünür olmak zorunda); **Büyüt / Küçült** ile genişler.
+- Resmin boş alanına dokun: **Doldur / Sığdır**; sağa-sola kaydır: önceki/sonraki şarkı.
+- Not: Ekolayzır çubukları görseldir — YouTube'un sesi tarayıcıda analiz edilemez.
+
 ## 6.39 (29.11.2026) — MYT: albüm/sanatçı/liste vitrini, düğmeler arama satırında
 - **Albümler:** üçlü ızgara, küçük kapaklar; her kapağın arkasından plak çıkar (dokununca plak döner).
 - **Sanatçılar:** üçlü ızgara, ana renkte halkalı yuvarlak resim.

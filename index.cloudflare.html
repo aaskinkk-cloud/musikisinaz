@@ -1352,6 +1352,58 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 :root[data-theme="myt"] body.myt-tam .mytTamB{background:var(--myt)!important;border-color:var(--myt)!important;color:var(--myt-on)!important}
 @media (prefers-reduced-motion:reduce){:root[data-theme="myt"] #mytCizgi{transition:none}}
 </style>
+<style id="afisCss">
+/* 6.40 — YouTube çalma ekranı: Afiş görünümü (Klasik görünüm aynen duruyor) */
+#ytnp .afis-zemin,#ytnp .afis-san,#ytnp .afis-buyut,#ytnp .afis-bos,#ytnp .afis-sus{display:none}
+#ytnpGor.on{color:#e9c46a}
+#ytnp.afis{background:#07080b;overflow:hidden;color:#f4ecd8}
+#ytnp.afis::before{display:none}
+#ytnp.afis .afis-zemin{display:block;position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#ytnp.afis .afis-zemin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transition:opacity .45s ease}
+#ytnp.afis .afis-zemin img.ok{opacity:1}
+#ytnp.afis .afis-zemin img.kutu{transform:scale(1.34)}
+#ytnp.afis.sig .afis-zemin img{object-fit:contain;object-position:center 38%;transform:none}
+#ytnp.afis .afis-ust{position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,rgba(5,6,10,.88),rgba(5,6,10,0))}
+#ytnp.afis .afis-alt{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(5,6,10,0) 0,rgba(5,6,10,.72) 34%,rgba(5,6,10,.94) 70%)}
+#ytnp.afis #ytnpEq{position:absolute;left:0;right:0;bottom:0;width:100%;height:118px}
+#ytnp.afis .np-in{position:relative;z-index:1;gap:8px}
+#ytnp.afis .np-top .ib,#ytnp.afis .np-ust span,#ytnp.afis .np-ust small{color:#f4ecd8}
+#ytnp.afis .np-ust span{font:600 12px/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+#ytnp.afis .np-ust small{opacity:.7}
+#ytnp.afis #ytnpGor{color:#e9c46a}
+#ytnp.afis .afis-san{display:block;text-align:center;font:600 19px/1.25 Georgia,"Noto Serif","Times New Roman",serif;letter-spacing:.3em;padding-left:.3em;color:#efe3c4;text-shadow:0 2px 12px rgba(0,0,0,.7);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+#ytnp.afis .ytnp-vw{flex:none;align-self:flex-end;width:150px;height:84px;min-height:0;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#ytnp.afis.buyuk .ytnp-vw{width:100%;height:auto;aspect-ratio:16/9}
+#ytnp.afis .ytnp-vid{border-radius:12px}
+#ytnp.afis .afis-buyut{display:block;align-self:flex-end;margin-top:-2px;border:0;border-radius:999px;background:rgba(0,0,0,.45);color:#efe3c4;font:600 12px/1 system-ui;padding:6px 12px;cursor:pointer}
+#ytnp.afis .afis-bos{display:block;flex:1 1 0;min-height:30px;touch-action:pan-y}
+#ytnp.afis .npk{background:transparent;border:0;box-shadow:none;border-radius:0}
+#ytnp.afis .np-bilgi{border-top:0;padding:0 2px}
+#ytnp.afis .np-title{display:block;text-align:center}
+#ytnp.afis .np-title p,#ytnp.afis #ytnpYt,#ytnp.afis .ytmgec,#ytnp.afis .np-ses{display:none!important}
+#ytnp.afis .np-title h2{font:700 var(--afs,36px)/1.08 Georgia,"Noto Serif","Times New Roman",serif;letter-spacing:.02em;-webkit-line-clamp:3;background:linear-gradient(180deg,#fff4cf 0,#f0cf7a 38%,#c99a3c 62%,#f6dc93 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.65));padding:0 4px}
+#ytnp.afis .afis-sus{display:flex;align-items:center;gap:10px;margin:8px auto 10px;max-width:80%;color:#d9b45e}
+#ytnp.afis .afis-sus i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#d9b45e)}
+#ytnp.afis .afis-sus i:last-child{background:linear-gradient(90deg,#d9b45e,transparent)}
+#ytnp.afis .afis-sus b{font:400 18px/1 Georgia,serif}
+#ytnp.afis #ytnpSeek{-webkit-appearance:none;appearance:none;height:26px;background:transparent;margin:0;width:100%}
+#ytnp.afis #ytnpSeek::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#e9c46a var(--p,0%),rgba(255,255,255,.25) var(--p,0%))}
+#ytnp.afis #ytnpSeek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5.5px;border-radius:50%;background:#f6dc93;border:0;box-shadow:0 0 0 4px rgba(233,196,106,.25)}
+#ytnp.afis #ytnpSeek::-moz-range-track{height:3px;background:rgba(255,255,255,.25)}
+#ytnp.afis #ytnpSeek::-moz-range-progress{height:3px;background:#e9c46a}
+#ytnp.afis #ytnpSeek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#f6dc93;border:0}
+#ytnp.afis .times{font:500 13px/1 system-ui;color:#efe3c4;opacity:.75;margin-top:0}
+#ytnp.afis .ctrl{background:transparent;padding:0 4px;justify-content:space-between}
+#ytnp.afis .ctrl .ib{color:#f4ecd8}
+#ytnp.afis .ctrl .ib .ico{width:30px;height:30px}
+#ytnp.afis .ctrl .sn{font:700 14px/1 system-ui;color:#f4ecd8}
+#ytnp.afis .ctrl .play{width:72px;height:72px;margin:0;border:0;background:linear-gradient(160deg,#f8e1a0,#d4a54a);color:#1a1408;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+#ytnp.afis .ctrl .play .ico{width:32px;height:32px}
+#ytnp.afis .sub.npk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:4px 0 0;border-top:0;background:transparent}
+#ytnp.afis .sub .ib{width:auto;min-height:44px;height:auto;color:rgba(244,236,216,.9);border-radius:12px}
+#ytnp.afis .sub .ib::after{color:rgba(244,236,216,.85)}
+#ytnp.afis .sub .ib.on{color:#e9c46a;background:rgba(233,196,106,.14)}
+</style>
 </head>
 <body>
 <noscript><h1>Tını</h1><p>Tını: telefondaki şarkılarını çalan ücretsiz müzik çalar. 10 bant ekolayzır, vokal azaltma (yalnız müzik), sessizlik atlama, uyku zamanlayıcısı, araç modu, çalma listeleri, YouTube ve Spotify listeleri.</p></noscript>
@@ -1598,7 +1650,7 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.39 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.40 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -1674,15 +1726,20 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 </div>
 
 <div class="np ytnp" id="ytnp" aria-label="YouTube şimdi çalıyor">
+  <div class="afis-zemin" id="ytnpAfis" aria-hidden="true"><img id="ytnpAfisImg" alt=""><i class="afis-ust"></i><i class="afis-alt"></i><canvas id="ytnpEq"></canvas></div>
   <div class="np-in">
     <div class="np-top">
       <button class="ib" id="ytnpX" aria-label="Kapat"><svg class="ico"><use href="#i-down"/></svg></button>
       <button class="np-ust" id="ytnpUst" aria-label="YouTube listesini aç"><span id="ytnpPos">YouTube</span><small id="ytnpSira"></small></button>
+      <button class="ib" id="ytnpGor" aria-label="Afiş görünümü" title="Afiş görünümü"><svg class="ico"><use href="#i-afis"/></svg></button>
       <button class="ib" id="ytnpMore" aria-label="Diğer seçenekler"><svg class="ico"><use href="#i-more"/></svg></button>
     </div>
+    <div class="afis-san" id="ytnpSan"></div>
     <div class="ytnp-vw"><div class="ytnp-vid" id="ytnpVid"></div></div>
+    <button class="afis-buyut" id="ytnpBuyut" aria-label="Videoyu büyüt">Büyüt</button>
+    <div class="afis-bos" id="ytnpBos"></div>
     <section class="npk np-bilgi" id="ytnpBilgi">
-      <div class="np-title"><div><h2 id="ytnpT"></h2><p><span id="ytnpS"></span><span class="fmt yt">YouTube</span></p></div><button class="ib" id="ytnpYt" aria-label="YouTube'da aç"><svg class="ico"><use href="#i-yt"/></svg></button></div>
+      <div class="np-title"><div><h2 id="ytnpT"></h2><div class="afis-sus" aria-hidden="true"><i></i><b>❦</b><i></i></div><p><span id="ytnpS"></span><span class="fmt yt">YouTube</span></p></div><button class="ib" id="ytnpYt" aria-label="YouTube'da aç"><svg class="ico"><use href="#i-yt"/></svg></button></div>
       <input type="range" id="ytnpSeek" min="0" max="1000" value="0" aria-label="Konum">
       <div class="times"><span id="ytnpCur">0:00</span><span id="ytnpDur">0:00</span></div>
     </section>
@@ -4685,6 +4742,68 @@ $('#ytnpHiz').addEventListener('click',e=>{const b=e.target.closest('[data-yhz]'
   w.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){ytStep(dx<0?1:-1);setTimeout(ytnpCiz,400)}});
   w.addEventListener('pointercancel',()=>on=false)})();
 {const _ys=ytState;ytState=function(){const r=_ys.apply(this,arguments);try{ytnpCiz()}catch(e){}return r}}
+/* ---------- 6.40 Afiş görünümü: YouTube çalma ekranına alternatif (Klasik aynen duruyor) ---------- */
+(function(){
+  const y=$('#ytnp'),img=$('#ytnpAfisImg'),cv=$('#ytnpEq'),tc=document.querySelector('meta[name="theme-color"]');
+  if(!y||!img||!cv)return;
+  const afisMi=()=>prefs.ytGor==='afis';
+  const ACIK=()=>y.classList.contains('open');
+  let tcEski=null,son='',imVid='',raf=0,N=0,v=[],hd=[],tm=0;
+  /* başlıktan "Sanatçı - Şarkı" ayır; (Official Video), [HD], | ekleri, #etiket atılır */
+  function temizle(t){return String(t||'').replace(/\s*[\(\[][^\)\]]*(official|video|klip|clip|lyric|sözleri|audio|\bhd\b|\bhq\b|4k|remaster|full|music|müzik|kalite)[^\)\]]*[\)\]]/gi,'').replace(/\s*[|｜].*$/,'').replace(/(^|\s)#\S+/g,' ').replace(/\s{2,}/g,' ').trim()}
+  function ayir(it){const t=temizle(it.title);const m=t.match(/^(.+?)\s+[-–—]\s+(.+)$/);
+    if(m)return{san:m[1].trim(),sar:m[2].trim()};
+    const a=String(it.author||'').replace(/\s*-\s*Topic$/i,'').replace(/\s*VEVO$/i,'').replace(/\s*Official$/i,'').trim();
+    return{san:a,sar:t||'YouTube videosu'}}
+  const TR=x=>String(x||'').toLocaleUpperCase('tr');
+  /* resim: yalnız YouTube'un kendi kapağı — maxres → sd → hq (sd/hq'daki siyah bantlar kırpılır) */
+  const KAL=['maxresdefault','sddefault','hqdefault'];
+  function resim(vid){imVid=vid;img.classList.remove('ok','kutu');let k=0;
+    img.onload=()=>{if(img.dataset.v!==vid)return;if(img.naturalWidth<=120&&k<KAL.length-1){k++;yukle();return}img.classList.toggle('kutu',KAL[k]!=='maxresdefault');img.classList.add('ok')};
+    img.onerror=()=>{if(img.dataset.v!==vid)return;if(k<KAL.length-1){k++;yukle()}};
+    const yukle=()=>{img.dataset.v=vid;img.src='https://i.ytimg.com/vi/'+vid+'/'+KAL[k]+'.jpg'};yukle()}
+  function afisCiz(){if(!ACIK()||!afisMi())return;const it=P.yt[ytCur];if(!it)return;
+    $('#ytnpPos').textContent='Şarkı '+(ytCur+1)+' / '+P.yt.length;
+    const ys=$('#ytnpSeek');ys.style.setProperty('--p',ys.value/10+'%');
+    if(it.vid&&it.vid!==imVid)resim(it.vid);
+    const a=ayir(it),k=it.id+'|'+a.sar;
+    const T=TR(a.sar),hT=$('#ytnpT'),hS=$('#ytnpSan');if(hT.textContent!==T)hT.textContent=T;if(hS.textContent!==TR(a.san))hS.textContent=TR(a.san);
+    if(y.dataset.afis!==k){y.dataset.afis=k;const n=T.length;y.style.setProperty('--afs',(n<=12?44:n<=20?38:n<=30?32:n<=44?27:23)+'px')}
+    eqBas()}
+  function afisDurum(){const ac=ACIK(),af=afisMi(),key=ac+'|'+af+'|'+!!prefs.afisSig;
+    y.classList.toggle('afis',af);y.classList.toggle('sig',!!prefs.afisSig);
+    const g=$('#ytnpGor');g.classList.toggle('on',af);g.setAttribute('aria-label',af?'Klasik görünüm':'Afiş görünümü');g.title=g.getAttribute('aria-label');
+    if(tc){if(ac&&af){if(tcEski===null)tcEski=tc.getAttribute('content');tc.setAttribute('content','#07080b')}else if(tcEski!==null){tc.setAttribute('content',tcEski);tcEski=null}}
+    if(key===son)return;son=key;y.dataset.afis='';
+    if(ac){try{ytnpCiz()}catch(e){}afisCiz();setTimeout(placeYT,60);setTimeout(placeYT,400)}}
+  new MutationObserver(()=>afisDurum()).observe(y,{attributes:true,attributeFilter:['class']});
+  /* ekolayzır çubukları: YouTube sesi analiz edilemez → çalarken canlı, durunca söner */
+  function eqBas(){if(!raf)raf=requestAnimationFrame(eqKare)}
+  function eqKare(t){raf=0;if(!ACIK()||!afisMi()||document.hidden)return;
+    const r=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+    if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+    const n=Math.max(24,Math.round(w/10));if(n!==N){N=n;v=new Array(n).fill(0);hd=new Array(n).fill(0)}
+    const cal=!!ytPlaying;
+    if(t-tm>110){tm=t;for(let i=0;i<N;i++){const x=i/(N-1),z=.3+.7*Math.pow(Math.sin(Math.PI*(.15+.85*x)),.7);hd[i]=cal?(.12+Math.random()*.88)*z:.03}}
+    const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+    const gr=g.createLinearGradient(0,0,cv.width,0);gr.addColorStop(0,'#38d6ff');gr.addColorStop(.42,'#4f7dff');gr.addColorStop(.72,'#b45cff');gr.addColorStop(1,'#ff5fb4');
+    g.fillStyle=gr;g.globalAlpha=.42;const bw=cv.width/N;let dur=!cal;
+    for(let i=0;i<N;i++){v[i]+=(hd[i]-v[i])*(hd[i]>v[i]?.35:.12);if(v[i]>.05)dur=false;const bh=Math.max(2*r,v[i]*cv.height);g.fillRect(i*bw+bw*.25,cv.height-bh,bw*.5,bh)}
+    if(!dur)raf=requestAnimationFrame(eqKare)}
+  $('#ytnpGor').addEventListener('click',()=>{prefs.ytGor=afisMi()?'klasik':'afis';savePrefs();afisDurum();
+    if(!afisMi()){try{ytnpCiz()}catch(e){}}toast(afisMi()?'Afiş görünümü':'Klasik görünüm')});
+  $('#ytnpBuyut').addEventListener('click',()=>{const b=y.classList.toggle('buyuk');$('#ytnpBuyut').textContent=b?'Küçült':'Büyüt';$('#ytnpBuyut').setAttribute('aria-label',b?'Videoyu küçült':'Videoyu büyüt');setTimeout(placeYT,30);setTimeout(placeYT,300)});
+  /* resmin boş alanı: dokun = Doldur/Sığdır, sağa-sola kaydır = önceki/sonraki */
+  {const b=$('#ytnpBos');let x0=0,y0=0,on=false;
+    b.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;y0=e.clientY});
+    b.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=e.clientX-x0,dy=e.clientY-y0;
+      if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){ytStep(dx<0?1:-1);setTimeout(ytnpCiz,400);return}
+      if(Math.abs(dx)<10&&Math.abs(dy)<10){prefs.afisSig=!prefs.afisSig;savePrefs();afisDurum();toast(prefs.afisSig?'Resim: sığdır':'Resim: doldur')}});
+    b.addEventListener('pointercancel',()=>on=false)}
+  {const _c=ytnpCiz;ytnpCiz=function(){_c.apply(this,arguments);try{afisCiz()}catch(e){}}}
+  afisDurum();
+})();
+
 window.addEventListener('resize',()=>{if(ytNpAcik)placeYT()});
 
 /* --- 4.5 basit mod --- */
@@ -5696,7 +5815,7 @@ async function ytGrupYenile(k,btn){
     lb.addEventListener('contextmenu',e=>{if(on()&&e.target.closest('.row[data-id]'))e.preventDefault()})}
 
   /* --- tam ekran (Kitaplık ve YouTube): başlık ve sekmeler gizlenir; aynı düğmeyle geri gelir --- */
-  {const d=document.querySelector('svg defs');if(d&&!$('#i-tam'))d.insertAdjacentHTML('beforeend','<symbol id="i-tam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-tamc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol>')}
+  {const d=document.querySelector('svg defs');if(d&&!$('#i-tam'))d.insertAdjacentHTML('beforeend','<symbol id="i-tam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-tamc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol><symbol id="i-afis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="9" r="2.6"/><path d="M7.5 17.5c1-2.4 2.6-3.5 4.5-3.5s3.5 1.1 4.5 3.5"/></g></symbol>')}
   $('#libMenu').insertAdjacentHTML('beforebegin','<button class="ib mytTamB" id="mytTam" aria-label="Tam ekran" title="Tam ekran">'+ico('tam')+'</button>');
   $('#ytSearch').insertAdjacentHTML('afterend','<button class="btn mytTamB" id="mytTam2" aria-label="Tam ekran" title="Tam ekran">'+ico('tam')+'</button>');
   function tamCiz(){const t=on()&&!!prefs.mytTam&&(ui.view==='lib'||ui.view==='yt');document.body.classList.toggle('myt-tam',t);
