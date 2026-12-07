@@ -19,6 +19,11 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.43 (07.12.2026) — Tam ekran YouTube: büyük kare görüntü + ekolayzır; Afiş yazı seçenekleri
+- **YouTube sekmesi, tam ekranda:** video kutusu büyük ve kare; görüntü kenarlardan kırpılır (siyah yan bantlar gider), altına Afiş'teki ekolayzır çubukları biner (çalarken hareketli, durunca söner).
+- Kutunun sağ üst köşesindeki küçük düğme: **Büyük kare ↔ Geniş (eski görünüm, kırpmasız)**; seçim hatırlanır. Tam ekran kapalıyken görünüm eskisi gibi.
+- **Afiş görünümü — yazıya dokun:** büyük ortada → küçük solda → küçük sağda → gizli (sanatçı adı, şarkı adı ve süs çizgisi kalkar; resim, ekolayzır ve düğmeler kalır). Gizliyken **Aa** düğmesi yazıyı geri getirir. Seçim hatırlanır.
+
 ## 6.42 (07.12.2026) — YouTube listeleri: asansör aç-kapa ve kilit
 - **Tek açık (asansör):** Liste başlığına dokununca o liste kayarak açılır, açık olan diğeri kapanır; aynı başlığa tekrar dokununca kapanır. Çalan liste de kapatılabilir (şarkı başka listeye geçince o liste bir kez kendiliğinden açılır).
 - **🔒 Yalnız bu liste:** Başlıktaki kilit düğmesi diğer listeleri tamamen gizler, ekranda yalnız o liste kalır. Üstteki "Yalnız: … · Tümünü göster" şeridine ya da kilide tekrar dokununca hepsi geri gelir. Seçim hatırlanır.
