@@ -19,6 +19,9 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.44 (07.12.2026) — Tam ekran YouTube: videoyu kapat
+- Tam ekrandayken arama satırında yeni **video** düğmesi (tam ekran düğmesinin yanında): video kutusunu ve altındaki çalma çubuğunu tamamen kapatır; ekran arama satırı ve listeyle başlar. Müzik çalmaya devam eder (oynatıcı görünmez hâle gelir), kontrol alttaki mini çalarda. Tekrar dokununca geri açılır; seçim hatırlanır.
+
 ## 6.43 (07.12.2026) — Tam ekran YouTube: büyük kare görüntü + ekolayzır; Afiş yazı seçenekleri
 - **YouTube sekmesi, tam ekranda:** video kutusu büyük ve kare; görüntü kenarlardan kırpılır (siyah yan bantlar gider), altına Afiş'teki ekolayzır çubukları biner (çalarken hareketli, durunca söner).
 - Kutunun sağ üst köşesindeki küçük düğme: **Büyük kare ↔ Geniş (eski görünüm, kırpmasız)**; seçim hatırlanır. Tam ekran kapalıyken görünüm eskisi gibi.

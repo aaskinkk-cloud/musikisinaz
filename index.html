@@ -1400,6 +1400,13 @@ body.myt-tam.yt-kare #v-yt #ytSlot{aspect-ratio:1/1;width:min(100%,62vh);margin-
 .yteq-kat canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%}
 .ytkare-b{position:fixed;z-index:37;display:none;width:36px;height:36px;border:0;border-radius:10px;background:rgba(0,0,0,.45);color:#fff;place-items:center;padding:0;cursor:pointer}
 .ytkare-b.on{display:grid}.ytkare-b .ico{width:18px;height:18px}
+/* 6.44: tam ekranda video kapalı */
+body:not(.myt-tam) .ytVidB{display:none!important}
+body.myt-tam #v-yt .ytVidB{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--raise);color:var(--muted)}
+body.myt-tam #v-yt .ytVidB .ico{width:19px;height:19px}
+body.myt-tam #v-yt .ytVidB.on{background:var(--myt,var(--accent));border-color:var(--myt,var(--accent));color:var(--myt-on,#fff)}
+body.myt-tam.yt-vkap #v-yt #ytSlot,body.myt-tam.yt-vkap #v-yt .ytctl{display:none!important}
+.ytbox.arka{z-index:-1!important;opacity:0!important;pointer-events:none;box-shadow:none}
 /* 6.43: Afiş yazısı — dokun: büyük orta → küçük sol → küçük sağ → gizli */
 #ytnp.afis.yz-sol .np-title,#ytnp.afis.yz-sol .afis-san{text-align:left}
 #ytnp.afis.yz-sag .np-title,#ytnp.afis.yz-sag .afis-san{text-align:right}
@@ -1687,7 +1694,7 @@ body.myt-tam.yt-kare #v-yt #ytSlot{aspect-ratio:1/1;width:min(100%,62vh);margin-
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.43 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.44 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -3189,19 +3196,21 @@ function ytApplyTrim(it){
 function placeYT(){
   const b=$('#ytBox');if(!b)return;
   const has=!!ytP&&ytCur>=0;
-  let r=null,flt=false,kare=false;
+  let r=null,flt=false,kare=false,arka=false;
   if(has&&!carOn&&window.ytNpAcik){const s=$('#ytnpVid').getBoundingClientRect();r={l:s.left,t:s.top,w:s.width,h:s.height};}
   else if(has&&carOn&&src==='yt'){
     const m=$('#carMeta').getBoundingClientRect();
     let w=m.width,h=w*9/16;if(h>m.height){h=m.height;w=h*16/9}
     r={l:m.left+(m.width-w)/2,t:m.top+(m.height-h)/2,w:w,h:h};
   }else if(has&&!carOn&&ui.view==='yt'&&!npOpen){
-    const s=$('#ytSlot').getBoundingClientRect();r={l:s.left,t:s.top,w:s.width,h:s.height};kare=ytKareMi();
+    if(ytVkapMi()){/* 6.44: video kapalı — oynatıcı alt çaların arkasına saklanır, çalmaya devam eder */
+      const mn=$('#mini'),m=mn&&mn.offsetWidth?mn.getBoundingClientRect():{width:0};r=m.width?{l:m.left,t:m.top,w:m.width,h:Math.max(m.height,90)}:{l:0,t:innerHeight-113,w:200,h:113};arka=true}
+    else{const s=$('#ytSlot').getBoundingClientRect();r={l:s.left,t:s.top,w:s.width,h:s.height};kare=ytKareMi()}
   }else if(has&&!carOn&&src==='yt'){
     const d=$('.dock').getBoundingClientRect(),w=Math.min(150,innerWidth*0.38),h=w*9/16;
     r={l:d.right-w,t:d.top-h-10,w:w,h:h};flt=true;
   }
-  b.classList.toggle('show',!!r);b.classList.toggle('float',flt);b.classList.toggle('kare',kare);
+  b.classList.toggle('show',!!r);b.classList.toggle('float',flt);b.classList.toggle('kare',kare);b.classList.toggle('arka',arka);
   if(r)Object.assign(b.style,{left:r.l+'px',top:r.t+'px',width:r.w+'px',height:r.h+'px'});
   try{ytEqYer(kare&&r&&!flt?r:null)}catch(e){}
 }
@@ -4878,6 +4887,7 @@ $('#ytnpHiz').addEventListener('click',e=>{const b=e.target.closest('[data-yhz]'
   afisDurum();
 })();
 /* ---------- 6.43 Tam ekran YouTube sekmesi: büyük kare görüntü (kenarlar kırpılır) + altta ekolayzır ---------- */
+function ytVkapMi(){return document.body.classList.contains('myt-tam')&&ui.view==='yt'&&prefs.ytVidKap===true}
 function ytKareMi(){return document.body.classList.contains('myt-tam')&&ui.view==='yt'&&prefs.ytKare!==false}
 const ytEq=(function(){const kat=$('#ytEqKat'),cv=$('#ytEqC'),kb=$('#ytKareB');let raf=0,N=0,v=[],hd=[],tm=0,acik=false;
   function kare(t){raf=0;if(!acik||document.hidden)return;const r=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
@@ -4889,13 +4899,17 @@ const ytEq=(function(){const kat=$('#ytEqKat'),cv=$('#ytEqC'),kb=$('#ytKareB');l
     const bw=cv.width/N;let dur=!cal;for(let i=0;i<N;i++){v[i]+=(hd[i]-v[i])*(hd[i]>v[i]?.35:.12);if(v[i]>.05)dur=false;const bh=Math.max(2*r,v[i]*cv.height);g.fillRect(i*bw+bw*.25,cv.height-bh,bw*.5,bh)}
     if(!dur)raf=requestAnimationFrame(kare)}
   function bas(){if(acik&&!raf)raf=requestAnimationFrame(kare)}
-  function yer(r){const tam=document.body.classList.contains('myt-tam')&&ui.view==='yt';document.body.classList.toggle('yt-kare',tam&&prefs.ytKare!==false);
+  function yer(r){const tam=document.body.classList.contains('myt-tam')&&ui.view==='yt',vk=tam&&prefs.ytVidKap===true;document.body.classList.toggle('yt-kare',tam&&prefs.ytKare!==false);document.body.classList.toggle('yt-vkap',vk);
+    {const vb=$('#ytVidB');if(vb){vb.classList.toggle('on',vk);vb.setAttribute('aria-label',vk?'Videoyu aç':'Videoyu kapat');vb.title=vb.getAttribute('aria-label')}}
     acik=!!r;kat.classList.toggle('on',acik);
-    kb.classList.toggle('on',tam&&$('#ytBox').classList.contains('show')&&!$('#ytBox').classList.contains('float')&&!window.ytNpAcik&&!carOn);
+    kb.classList.toggle('on',tam&&!vk&&$('#ytBox').classList.contains('show')&&!$('#ytBox').classList.contains('float')&&!window.ytNpAcik&&!carOn);
     if(kb.classList.contains('on')){const s=$('#ytBox').getBoundingClientRect();Object.assign(kb.style,{left:(s.right-44)+'px',top:(s.top+8)+'px'});const k=prefs.ytKare!==false;kb.innerHTML=ico(k?'tamc':'tam');kb.setAttribute('aria-label',k?'Geniş görünüm (kırpmasız)':'Büyük kare görünüm');kb.title=kb.getAttribute('aria-label')}
     if(acik){const h=Math.round(r.h*.34);Object.assign(kat.style,{left:r.l+'px',top:(r.t+r.h-h)+'px',width:r.w+'px',height:h+'px'});bas()}}
   kb.addEventListener('click',()=>{prefs.ytKare=prefs.ytKare===false;savePrefs();placeYT();setTimeout(placeYT,60);setTimeout(placeYT,350);toast(prefs.ytKare!==false?'Büyük kare görünüm':'Geniş görünüm')});
   setInterval(bas,500);
+  /* 6.44: tam ekranda video + çalma çubuğunu kapat/aç (arama satırında) */
+  $('#ytSearch').insertAdjacentHTML('afterend','<button class="btn ytVidB" id="ytVidB" aria-label="Videoyu kapat" title="Videoyu kapat">'+ico('yt')+'</button>');
+  $('#ytVidB').addEventListener('click',()=>{prefs.ytVidKap=!prefs.ytVidKap;savePrefs();placeYT();setTimeout(placeYT,60);setTimeout(placeYT,350);toast(prefs.ytVidKap?'Video kapalı — müzik çalmaya devam eder':'Video açık')});
   return {yer,bas}})();
 function ytEqYer(r){ytEq.yer(r)}
 /* tam ekran açılıp kapanınca ve sekme değişince kutu yeniden yerleşsin */
