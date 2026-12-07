@@ -19,6 +19,9 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.46 (07.12.2026) — Açılışta "Son çalınan"
+- Ayarlar › Çalma › Açılışta ne çalsın? → yeni **Son çalınan** seçeneği: en son yerel, YouTube ya da Spotify'dan hangisi çaldıysa açılışta o kaynaktan, o şarkıdan devam eder. YouTube'da kaldığı saniyeden sürer (5 sn'de bir kaydedilir; liste sırası değişse de şarkı videodan bulunur). Araç bağlantısıyla açılışta da geçerli.
+
 ## 6.45 (07.12.2026) — Sekme sırası, arama kutusu, dinle ≠ ekle, ekolayzır şeridi, renkli liste başlıkları
 - **Kaydırma sırası:** Kitaplık → YouTube → Kuyruk → … (Kuyruk YouTube'dan sonraya alındı; sekme çubuğu da aynı sırada).
 - **Arama kutusu:** dokununca genişler, sağda yalnız pano ve ara düğmesi kalır; aramadan çıkınca eski hâline döner.

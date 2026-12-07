@@ -1674,8 +1674,8 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
           <div class="chips" id="esikChips" style="margin-top:6px"><button class="chip" data-es="5">5 sn</button><button class="chip" data-es="8">8 sn</button><button class="chip" data-es="10">10 sn</button><button class="chip" data-es="15">15 sn</button></div></div></div>
         <div class="row2"><div>Normal çal<div class="muted small">Aralık, çalma içeriği ve süre sınırını tek dokunuşla kapatır; şarkılar baştan sona çalar. Şarkılara tek tek verdiğin kesitler korunur.</div></div><button class="btn sm" id="normalCal">Tümünü kapat</button></div>
         <div class="row2"><div>Yeni müzik hatırlatıcısı<div class="muted small">Birkaç günde bir "yeni indirdiğin müzik var mı?" diye sorar; seçtiklerinden yalnız yenileri eklenir. Dosyalar uygulamasında şarkıyı Paylaş → Musikisinaz ile de doğrudan ekleyebilirsin.</div></div><label class="sw"><input type="checkbox" id="yeniSorOn" aria-label="Yeni müzik hatırlatıcısı"><i></i></label></div>
-        <div class="row2" style="align-items:flex-start"><div style="flex:1">Açılışta ne çalsın?<div class="muted small">"Sor": her açılışta yerel / YouTube / Spotify listesinden hangisini çalacağını sorar. Araç bağlantısıyla (?car=1) açılınca soru sorulmaz.</div>
-          <div class="chips" id="acilisChips" style="margin-top:8px;flex-wrap:wrap"><button class="chip" data-ac="sor">Sor</button><button class="chip" data-ac="yerel">Yerel</button><button class="chip" data-ac="ytm">YT Music</button><button class="chip" data-ac="yt">YouTube</button><button class="chip" data-ac="sp">Spotify</button><button class="chip" data-ac="yok">Çalma</button></div></div></div>
+        <div class="row2" style="align-items:flex-start"><div style="flex:1">Açılışta ne çalsın?<div class="muted small">"Sor": her açılışta yerel / YouTube / Spotify listesinden hangisini çalacağını sorar. "Son çalınan": en son neyi çaldıysan (yerel, YouTube ya da Spotify) o şarkıdan, kaldığı yerden devam eder. Araç bağlantısıyla (?car=1) açılınca soru sorulmaz.</div>
+          <div class="chips" id="acilisChips" style="margin-top:8px;flex-wrap:wrap"><button class="chip" data-ac="sor">Sor</button><button class="chip" data-ac="son">Son çalınan</button><button class="chip" data-ac="yerel">Yerel</button><button class="chip" data-ac="ytm">YT Music</button><button class="chip" data-ac="yt">YouTube</button><button class="chip" data-ac="sp">Spotify</button><button class="chip" data-ac="yok">Çalma</button></div></div></div>
         <div class="row2" hidden><div>Açılınca kaldığı yerden çal<div class="muted small">Son şarkı, son saniyesinden başlar. Telefon izin vermezse büyük "Çal" düğmesi çıkar</div></div><label class="sw"><input type="checkbox" id="autoPlayOn" aria-label="Açılınca kaldığı yerden çal"><i></i></label></div>
       </div>
       <div class="panel">
@@ -1709,7 +1709,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.45 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.46 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -4174,7 +4174,7 @@ $('#acilisChips').addEventListener('click',e=>{const c=e.target.closest('[data-a
 acilisAyarCiz();
 function acilisBasla(carQ){const a=prefs.acilis||'sor';
   if(a==='yok')return;
-  if(carQ){acilisCal(a==='yt'||a==='sp'||a==='ytm'?a:'yerel');return}   /* araçta soru sorulmaz */
+  if(carQ){const a2=a==='son'?store.get('sonKaynak','yerel'):a;acilisCal(a2==='yt'||a2==='sp'||a2==='ytm'?a2:'yerel');return}   /* araçta soru sorulmaz */
   if(a==='sor'){if(lib.length+P.yt.length+P.sp.length)acilisSor();return}
   acilisCal(a)}
 
@@ -5753,6 +5753,17 @@ function ytmTekDokunus(){
   openSheet('<h3>YouTube Music hazır</h3><p class="muted small" style="margin:0 2px 12px">Telefon/tarayıcı sesli müziğin kendiliğinden başlamasına izin vermedi. Tek dokunuşla başlat.</p><button class="btn primary" id="ytmBasla" style="width:100%;justify-content:center;height:58px;font-size:18px">'+ico('play')+'Çal</button>');
   const b=$('#ytmBasla');if(b)b.addEventListener('click',()=>{closeSheet();try{if(!ytPlaying)ytToggle()}catch(e){}})}
 {const _ac=acilisCal;acilisCal=function(ne){if(ne==='ytm'){ytmAcilistaCal();return}return _ac.apply(this,arguments)}}
+/* 6.46: "Son çalınan" — en son çalan kaynağı (yerel / YouTube / Spotify) ve şarkıyı hatırla, açılışta oradan devam et */
+{const _yp=ytPlay;ytPlay=function(i){const r=_yp.apply(this,arguments);try{const it=P.yt[i];if(it&&it.vid&&!it.gec){store.set('sonKaynak','yt');store.set('ytSonV',it.vid)}}catch(e){}return r}}
+{const _sc=spCal;spCal=function(){const r=_sc.apply(this,arguments);try{store.set('sonKaynak','sp')}catch(e){}return r}}
+audio.addEventListener('play',()=>{try{if(src==='local')store.set('sonKaynak','yerel')}catch(e){}});
+/* YouTube'da kaldığı saniye (5 sn'de bir) */
+setInterval(()=>{try{if(src==='yt'&&ytPlaying&&ytP&&ytP.getCurrentTime){const it=P.yt[ytCur];if(it&&it.vid&&!it.gec)store.set('ytSonT',{v:it.vid,t:Math.floor(ytP.getCurrentTime()||0)})}}catch(e){}},5000);
+function ytSondanDevam(){if(!P.yt.length){toast('YouTube listen boş');return}showView('yt');
+  const v=store.get('ytSonV',''),T=store.get('ytSonT',null);let i=v?P.yt.findIndex(x=>x.vid===v&&!x.gec):-1;if(i<0){i=store.get('ytSon',0);if(!(i>=0&&i<P.yt.length))i=0}
+  ytPlay(i);const t=T&&T.v===P.yt[i].vid?T.t:0;
+  if(t>5){let n=0;const iv=setInterval(()=>{n++;try{if(ytP&&ytP.getPlayerState&&ytP.getPlayerState()===1){clearInterval(iv);const d=ytP.getDuration?ytP.getDuration():0;if(!d||t<d-5)ytP.seekTo(t,true)}}catch(e){}if(n>40)clearInterval(iv)},250)}}
+{const _ac=acilisCal;acilisCal=function(ne){if(ne==='son'){const k=store.get('sonKaynak','yerel');if(k==='yt'){ytSondanDevam();return}return _ac.call(this,k==='sp'?'sp':'yerel')}return _ac.apply(this,arguments)}}
 {const _as=acilisSor;acilisSor=function(){_as.apply(this,arguments);const n=YTM.icerik[ytmLikes()]?YTM.icerik[ytmLikes()].L.length:0;
   if(!YTM.kanal)return;const y=$('#sheet [data-acl="yt"]');if(y)y.insertAdjacentHTML('beforebegin','<button class="si" data-acl="ytm">'+ico('yt')+'<span>YouTube Music hesabım<br><span class="muted small">'+(store.get('ytmSon','')?'Son çalınan liste':'Beğendiklerim')+' · '+n+' beğeni</span></span></button>')}}
 
