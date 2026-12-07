@@ -19,6 +19,13 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.45 (07.12.2026) — Sekme sırası, arama kutusu, dinle ≠ ekle, ekolayzır şeridi, renkli liste başlıkları
+- **Kaydırma sırası:** Kitaplık → YouTube → Kuyruk → … (Kuyruk YouTube'dan sonraya alındı; sekme çubuğu da aynı sırada).
+- **Arama kutusu:** dokununca genişler, sağda yalnız pano ve ara düğmesi kalır; aramadan çıkınca eski hâline döner.
+- **Arama sonuçları:** şarkıya ya da ▶ düğmesine dokunmak yalnız **çalar, listeye eklemez**. Eklemek için **+** (ya da Seç → Ekle). Çalan sonuç + ile eklenirse listede kalır; eklenmeden başka şarkıya geçilirse kendiliğinden silinir. Oynatma listesi sonuçları çalmak için yine listeye aktarılır.
+- **Tam ekranda video kapalıyken** en üstte Afiş'teki ekolayzır şeridi görünür.
+- **Liste başlıkları renkli:** her listenin başlığı, listenin ilk şarkısının kapağındaki baskın renkte (kapak okunamazsa listenin adından üretilen sabit bir renk). Renk bir kez hesaplanıp hatırlanır.
+
 ## 6.44 (07.12.2026) — Tam ekran YouTube: videoyu kapat
 - Tam ekrandayken arama satırında yeni **video** düğmesi (tam ekran düğmesinin yanında): video kutusunu ve altındaki çalma çubuğunu tamamen kapatır; ekran arama satırı ve listeyle başlar. Müzik çalmaya devam eder (oynatıcı görünmez hâle gelir), kontrol alttaki mini çalarda. Tekrar dokununca geri açılır; seçim hatırlanır.
 
