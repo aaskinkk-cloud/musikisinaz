@@ -1709,7 +1709,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.46 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.47 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -5894,7 +5894,12 @@ async function ytGrupYenile(k,btn){
 /* 6.37: MYT görünümü — yalnız arayüz; bütün düğmeler var olan işlevleri çağırır (yeni özellik yok). Renkler: Ayarlar → Görünüm → MYT renkleri */
 (function(){
   const root=document.documentElement,app=$('#app'),nav=$('#nav'),top=$('.top'),dock=$('.dock'),mini=$('#mini');
-  const RENK=[['#2196f3','Mavi'],['#3949ab','Lacivert'],['#00897b','Turkuaz'],['#2e9d5b','Yeşil'],['#f57c00','Turuncu'],['#e53935','Kırmızı'],['#d81b60','Pembe'],['#8e24aa','Mor'],['#455a64','Grafit']];
+  const RENK=[['#2196f3','Mavi'],['#3949ab','Lacivert'],['#00897b','Turkuaz'],['#2e9d5b','Yeşil'],['#f57c00','Turuncu'],['#e53935','Kırmızı'],['#d81b60','Pembe'],['#8e24aa','Mor'],['#455a64','Grafit'],['#ff0000','YouTube']];
+  /* 6.47: sayfa sayfa renk — boş = genel renk; YouTube varsayılanı YouTube kırmızısı */
+  const SAYFA=[['genel','Genel'],['lib','Kitaplık'],['yt','YouTube'],['queue','Kuyruk'],['sp','Spotify'],['eq','Ekolayzır'],['set','Ayarlar']];
+  if(!prefs.mytSayfa||typeof prefs.mytSayfa!=='object')prefs.mytSayfa={yt:'#ff0000'};
+  let duzSayfa='genel';
+  const sayfaRengi=()=>{const v=prefs.mytSayfa[ui&&ui.view];return hexOk(v)?v:prefs.mytRenk};
   const hexOk=h=>/^#[0-9a-f]{6}$/i.test(h||'');
   if(!hexOk(prefs.mytRenk))prefs.mytRenk='#2196f3';
   if(prefs.mytZemin!=='koyu')prefs.mytZemin='acik';
@@ -5903,7 +5908,7 @@ async function ytGrupYenile(k,btn){
   const hx=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
   const kara=(c,k)=>hx(rgb(c).map(v=>v*k));
   /* renkler: ana, iki koyu ton, açık ton; çok açık ana renkte yazı koyu olur */
-  function renkYaz(){const c=prefs.mytRenk,[r,g,b]=rgb(c),L=(0.2126*r+0.7152*g+0.0722*b)/255;
+  function renkYaz(){const c=sayfaRengi(),[r,g,b]=rgb(c),L=(0.2126*r+0.7152*g+0.0722*b)/255;
     const s=root.style;s.setProperty('--myt',c);s.setProperty('--myt-d',kara(c,.84));s.setProperty('--myt-dd',kara(c,.7));
     s.setProperty('--myt-l','rgba('+r+','+g+','+b+','+(prefs.mytZemin==='koyu'?.22:.13)+')');s.setProperty('--myt-on',L>.68?'#15191f':'#fff');
     /* yazı olarak kullanılan ana renk: zeminde okunacak kadar koyu/açık */
@@ -6031,16 +6036,23 @@ async function ytGrupYenile(k,btn){
 
   /* --- Ayarlar → Görünüm: MYT renkleri (hazır renkler + serbest renk, açık/koyu zemin) --- */
   $('#themeChips').insertAdjacentHTML('beforeend','<button class="chip" data-theme-set="myt">MYT</button>');
-  $('#themeChips').insertAdjacentHTML('afterend','<div class="row2" style="margin-top:12px;align-items:flex-start"><div style="flex:1">MYT renkleri<div class="muted small">Dokununca MYT görünümü bu renkle açılır. Son kutu: istediğin renk.</div>'+
+  $('#themeChips').insertAdjacentHTML('afterend','<div class="row2" style="margin-top:12px;align-items:flex-start"><div style="flex:1">MYT renkleri<div class="muted small">Dokununca MYT görünümü bu renkle açılır. Son kutu: istediğin renk. Alttan bir sayfa seçersen yalnız o sayfanın rengini değiştirirsin.</div>'+
     '<div class="myt-renk" id="mytRenk">'+RENK.map(([c,ad])=>'<button type="button" data-mr="'+c+'" style="--c:'+c+'" aria-label="'+ad+'">'+ad+'</button>').join('')+'<label title="İstediğin renk">Özel<input type="color" id="mytOzel" aria-label="İstediğin renk"></label></div>'+
+    '<div class="chips" id="mytSayfa" style="padding-block:10px 4px;flex-wrap:wrap">'+SAYFA.map(([k,ad])=>'<button class="chip" data-ms="'+k+'">'+ad+'</button>').join('')+'</div><div class="muted small" id="mytSayfaN" style="margin-bottom:6px"></div>'+
     '<div class="chips" id="mytZemin" style="padding-block:10px 0"><button class="chip" data-mz="acik">Açık zemin</button><button class="chip" data-mz="koyu">Koyu zemin</button></div></div></div>');
-  function renkCiz(){$$('#mytRenk [data-mr]').forEach(b=>b.classList.toggle('on',on()&&b.dataset.mr===prefs.mytRenk));
-    const oz=!RENK.some(r=>r[0]===prefs.mytRenk),l=$('#mytRenk label');l.classList.toggle('on',on()&&oz);if(oz)l.style.background=prefs.mytRenk;else l.style.background='';
-    $('#mytOzel').value=prefs.mytRenk;$$('#mytZemin [data-mz]').forEach(b=>b.classList.toggle('on',b.dataset.mz===prefs.mytZemin))}
-  function sec(c){prefs.mytRenk=c;if(prefs.theme!=='myt'){if(waOn)waKapa();prefs.theme='myt';savePrefs();applyTheme();toast('MYT görünümü')}else{savePrefs();renkYaz();renkCiz()}}
+  function renkCiz(){const ay=duzSayfa==='genel'?prefs.mytRenk:(hexOk(prefs.mytSayfa[duzSayfa])?prefs.mytSayfa[duzSayfa]:'');
+    $$('#mytRenk [data-mr]').forEach(b=>b.classList.toggle('on',on()&&!!ay&&b.dataset.mr===ay));
+    const oz=!!ay&&!RENK.some(r=>r[0]===ay),l=$('#mytRenk label');l.classList.toggle('on',on()&&oz);if(oz)l.style.background=ay;else l.style.background='';
+    $('#mytOzel').value=ay||prefs.mytRenk;
+    $$('#mytSayfa [data-ms]').forEach(b=>{const k=b.dataset.ms,c=k==='genel'?prefs.mytRenk:prefs.mytSayfa[k];b.classList.toggle('on',k===duzSayfa);b.style.boxShadow=hexOk(c)?'inset 4px 0 0 '+c:''});
+    const n=$('#mytSayfaN');if(n){const ad=(SAYFA.find(x=>x[0]===duzSayfa)||[])[1];n.innerHTML=duzSayfa==='genel'?'Seçtiğin renk, kendi rengi olmayan bütün sayfalarda kullanılır.':esc(ad)+' sayfasının rengi: '+(ay?'kendi rengi':'genel renk')+(ay?' · <button class="btn sm" id="mytSayfaSil" type="button">Genel renge dön</button>':'')}$$('#mytZemin [data-mz]').forEach(b=>b.classList.toggle('on',b.dataset.mz===prefs.mytZemin))}
+  function sec(c){if(duzSayfa==='genel')prefs.mytRenk=c;else prefs.mytSayfa[duzSayfa]=c;if(prefs.theme!=='myt'){if(waOn)waKapa();prefs.theme='myt';savePrefs();applyTheme();toast('MYT görünümü')}else{savePrefs();renkYaz();renkCiz()}}
   $('#mytRenk').addEventListener('click',e=>{const b=e.target.closest('[data-mr]');if(b)sec(b.dataset.mr)});
   $('#mytOzel').addEventListener('input',e=>{if(hexOk(e.target.value))sec(e.target.value.toLowerCase())});
-  $('#mytZemin').addEventListener('click',e=>{const b=e.target.closest('[data-mz]');if(!b)return;prefs.mytZemin=b.dataset.mz;sec(prefs.mytRenk)});
+  $('#mytZemin').addEventListener('click',e=>{const b=e.target.closest('[data-mz]');if(!b)return;prefs.mytZemin=b.dataset.mz;savePrefs();if(prefs.theme!=='myt'){prefs.theme='myt';savePrefs();applyTheme()}else{renkYaz();renkCiz()}});
+  $('#mytSayfa').addEventListener('click',e=>{const b=e.target.closest('[data-ms]');if(!b)return;duzSayfa=b.dataset.ms;renkCiz()});
+  $('#mytSayfaN').addEventListener('click',e=>{if(!e.target.closest('#mytSayfaSil'))return;delete prefs.mytSayfa[duzSayfa];savePrefs();renkYaz();renkCiz();toast('Genel renk kullanılıyor')});
+  {const _sv=showView;showView=function(){const r=_sv.apply(this,arguments);try{if(on())renkYaz()}catch(e){}return r}}
   uygula();
 })();
 })();
