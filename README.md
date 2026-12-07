@@ -19,6 +19,12 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.42 (07.12.2026) — YouTube listeleri: asansör aç-kapa ve kilit
+- **Tek açık (asansör):** Liste başlığına dokununca o liste kayarak açılır, açık olan diğeri kapanır; aynı başlığa tekrar dokununca kapanır. Çalan liste de kapatılabilir (şarkı başka listeye geçince o liste bir kez kendiliğinden açılır).
+- **🔒 Yalnız bu liste:** Başlıktaki kilit düğmesi diğer listeleri tamamen gizler, ekranda yalnız o liste kalır. Üstteki "Yalnız: … · Tümünü göster" şeridine ya da kilide tekrar dokununca hepsi geri gelir. Seçim hatırlanır.
+- **Tek tek eklediklerim:** Hiçbir listeye ait olmayan (ya da tek şarkılık listeden gelen) şarkılar da artık bu adla kapanabilir bir listede; sırayla/karışık çal düğmeleri var, toplu sil yok (yanlışlıkla silmesin).
+- MYT görünümünde liste başlığındaki düğmelerin sağdan kesilmesi düzeltildi.
+
 ## 6.41 (04.12.2026) — Afiş: video arka planda
 - Afiş görünümünde YouTube videosu artık varsayılan olarak **arka planda**: çalmaya devam eder, ekranda görünmez.
 - Sağ üstteki düğme: **Videoyu göster → Büyüt → Gizle** (seçim hatırlanır).

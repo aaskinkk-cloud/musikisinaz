@@ -366,7 +366,21 @@ body.car-on .ytbox{z-index:51}
 .ytgrp-bas{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;text-align:left;padding:4px}
 .ytgrp-bas span{display:grid;min-width:0}.ytgrp-bas b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ytgrp-bas small{color:var(--muted);font-size:12px}
 .ytgrp .act{width:38px!important;height:38px!important;flex:0 0 38px}
-.ytgrp.acik{border-color:var(--accent)}.ytgrp-ic{padding-left:10px;border-left:2px solid color-mix(in srgb,var(--accent) 40%,transparent);margin:0 0 6px 14px}
+.ytgrp.acik{border-color:var(--accent)}.ytgrp-ic{padding-left:10px;border-left:2px solid color-mix(in srgb,var(--accent) 40%,transparent);margin:0 0 0 14px}
+/* 6.42 asansör */
+.ytgrp-ic{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .25s ease,margin .3s ease}
+.ytgrp-ic.acik{grid-template-rows:1fr;opacity:1;margin-bottom:6px}
+.ytgrp-icin{overflow:hidden;min-height:0}
+.ytgrp-ic:not(.acik) .ytgrp-icin{visibility:hidden;transition:visibility 0s .3s}
+.ytgrp-bas .ok{font-style:normal;display:inline-block;margin-left:6px;transition:transform .3s ease}
+.ytgrp.acik .ytgrp-bas .ok{transform:rotate(180deg)}
+.ytgrp.ygiz,.ytgrp-ic.ygiz,#ytList .row.yr.ygiz{display:none!important}
+#v-yt .ytgrp .act.ykil.on,#v-yt .ytgrp.kilit .act.ykil{color:var(--accent)!important;border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
+:root[data-theme="myt"] #v-yt .ytgrp .act.ykil.on{color:var(--myt)!important;border-color:var(--myt)!important}
+#v-yt .ytgrp{gap:4px}:root[data-theme="myt"] #v-yt .ytgrp{padding-right:14px}#v-yt .ytgrp .act{width:30px!important;height:30px!important;flex:0 0 30px}
+.ykilit-bar{display:flex;align-items:center;gap:8px;width:100%;margin:4px 0 6px;padding:9px 12px;border:0;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.ykilit-bar .ico{width:16px;height:16px;color:var(--accent)}.ykilit-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ykilit-bar u{text-decoration:none;font-weight:600;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.ytgrp-ic,.ytgrp-bas .ok{transition:none}}
 .ayarnav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;background:var(--bg);scrollbar-width:none}
 .ayarnav::-webkit-scrollbar{display:none}
 .ayarnav button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 12px;font:600 13px var(--f-body,system-ui)}
@@ -1653,7 +1667,7 @@ body.afis-vgiz #ytBox{z-index:1!important;pointer-events:none}
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.41 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.42 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -4163,16 +4177,38 @@ $('#sheet').addEventListener('click',e=>{
 });
 /* --- YouTube listeleri: liste başlığı altında şarkıları; sırayla / karışık çal, tek dokunuşla kaldır --- */
 const ytAcik=new Set(store.get('ytAcik',[]));
+/* 6.42: asansör listeler — tek açık (birine dokununca diğerleri kapanır), 🔒 "Yalnız bu liste" kilidi, tek eklenenler de bir liste */
+let ytKilit=store.get('ytKilit','')||'',ytSonKay=null;
+if(ytAcik.size>1){const s=[...ytAcik].pop();ytAcik.clear();ytAcik.add(s)}
+const ytTekMi=(it,say)=>it&&it.vid&&(!it.kay||(say.get(it.kay)||0)<2);
+function ytGrupOge(k){const say=new Map();P.yt.forEach(x=>{if(x.kay)say.set(x.kay,(say.get(x.kay)||0)+1)});return k==='__tek'?P.yt.filter(x=>ytTekMi(x,say)):P.yt.filter(x=>x.kay===k&&x.vid)}
 function ytGrupla(){
-  const b=$('#ytList');if(!b)return;const rows=[...b.querySelectorAll('.row.yr')],gr=new Map();
-  rows.forEach((r,i)=>{if(r.dataset.yi==null)r.dataset.yix=i;const it=P.yt[r.dataset.yi!=null?+r.dataset.yi:i];if(it&&it.kay){if(!gr.has(it.kay))gr.set(it.kay,[]);gr.get(it.kay).push(r)}});
-  const calan=P.yt[ytCur];
-  for(const [k,rs] of gr){if(rs.length<2)continue;const it0=P.yt[rs[0].dataset.yi!=null?+rs[0].dataset.yi:+rs[0].dataset.yix],ac=ytAcik.has(k)||(calan&&calan.kay===k);
-    const h=document.createElement('div');h.className='ytgrp'+(ac?' acik':'');
-    h.innerHTML='<button class="ytgrp-bas" data-gac="'+esc(k)+'" aria-expanded="'+ac+'">'+ico('list')+'<span><b>'+esc(it0.kayAd||'YouTube listesi')+'</b><small>'+rs.length+' şarkı '+(ac?'▴':'▾')+'</small></span></button>'+
-      '<button class="act" data-gcal="'+esc(k)+'" aria-label="Sırayla çal">'+ico('play')+'</button><button class="act" data-gkar="'+esc(k)+'" aria-label="Karışık çal">'+ico('shuffle')+'</button>'+(/^[\w-]{10,}$/.test(k)&&!/^ytm:/.test(k)?'<button class="act" data-gyen="'+esc(k)+'" aria-label="YouTube’dan yenile: yeni eklenen şarkıları al">'+ico('repeat')+'</button>':'')+'<button class="act" data-gsil="'+esc(k)+'" aria-label="Listeyi kaldır">'+ico('trash')+'</button>';
-    rs[0].before(h);const kap=document.createElement('div');kap.className='ytgrp-ic';kap.hidden=!ac;h.after(kap);rs.forEach(r=>kap.appendChild(r))}
+  const b=$('#ytList');if(!b)return;const rows=[...b.querySelectorAll('.row.yr')],gr=new Map(),say=new Map();
+  P.yt.forEach(x=>{if(x.kay)say.set(x.kay,(say.get(x.kay)||0)+1)});
+  rows.forEach((r,i)=>{if(r.dataset.yi==null)r.dataset.yix=i;const it=P.yt[r.dataset.yi!=null?+r.dataset.yi:i];if(!it||it.pl)return;const k=ytTekMi(it,say)?'__tek':it.kay;if(!gr.has(k))gr.set(k,[]);gr.get(k).push(r)});
+  if(ytAcik.size>1){const s=[...ytAcik].pop();ytAcik.clear();ytAcik.add(s);store.set('ytAcik',[...ytAcik])}
+  /* çalan şarkı başka bir listeye geçince o liste bir kez açılır; sonra istersen kapatırsın */
+  const calan=P.yt[ytCur],ck=calan&&calan.vid?(ytTekMi(calan,say)?'__tek':calan.kay):null;
+  if(ck&&ck!==ytSonKay&&gr.has(ck)){ytAcik.clear();ytAcik.add(ck);store.set('ytAcik',[...ytAcik])}ytSonKay=ck;
+  if(ytKilit&&!gr.has(ytKilit)){ytKilit='';store.set('ytKilit','')}
+  b.classList.toggle('ykilitli',!!ytKilit);
+  for(const [k,rs] of gr){const tek=k==='__tek',it0=P.yt[rs[0].dataset.yi!=null?+rs[0].dataset.yi:+rs[0].dataset.yix],kil=ytKilit===k,ac=kil||ytAcik.has(k),ad=tek?'Tek tek eklediklerim':(it0.kayAd||'YouTube listesi');
+    const h=document.createElement('div');h.className='ytgrp'+(ac?' acik':'')+(kil?' kilit':'')+(ytKilit&&!kil?' ygiz':'');h.dataset.gk=k;
+    h.innerHTML='<button class="ytgrp-bas" data-gac="'+esc(k)+'" aria-expanded="'+ac+'">'+ico('list')+'<span><b>'+esc(ad)+'</b><small>'+rs.length+' şarkı<i class="ok">▾</i></small></span></button>'+
+      '<button class="act ykil'+(kil?' on':'')+'" data-gkil="'+esc(k)+'" aria-label="'+(kil?'Kilidi aç: tüm listeleri göster':'Yalnız bu listeyi göster')+'" title="'+(kil?'Tümünü göster':'Yalnız bu liste')+'">'+ico('kilit')+'</button>'+
+      '<button class="act" data-gcal="'+esc(k)+'" aria-label="Sırayla çal">'+ico('play')+'</button><button class="act" data-gkar="'+esc(k)+'" aria-label="Karışık çal">'+ico('shuffle')+'</button>'+
+      (!tek&&/^[\w-]{10,}$/.test(k)&&!/^ytm:/.test(k)?'<button class="act" data-gyen="'+esc(k)+'" aria-label="YouTube’dan yenile: yeni eklenen şarkıları al">'+ico('repeat')+'</button>':'')+
+      (tek?'':'<button class="act" data-gsil="'+esc(k)+'" aria-label="Listeyi kaldır">'+ico('trash')+'</button>');
+    rs[0].before(h);const kap=document.createElement('div');kap.className='ytgrp-ic'+(ac?' acik':'')+(ytKilit&&!kil?' ygiz':'');kap.dataset.gk=k;
+    const ic=document.createElement('div');ic.className='ytgrp-icin';kap.appendChild(ic);h.after(kap);rs.forEach(r=>ic.appendChild(r))}
+  /* kilitliyken aktarılmamış oynatma listesi satırları da gizlenir */
+  b.querySelectorAll(':scope > .row.yr').forEach(r=>r.classList.toggle('ygiz',!!ytKilit));
+  let bar=$('#ytKilitBar');if(ytKilit){if(!bar){bar=document.createElement('button');bar.id='ytKilitBar';bar.className='ykilit-bar'}const g=b.querySelector('.ytgrp.kilit b');bar.innerHTML=ico('kilit')+'<span>Yalnız: <b>'+esc(g?g.textContent:'')+'</b></span><u>Tümünü göster</u>';b.prepend(bar)}else if(bar)bar.remove();
 }
+/* asansör: yeniden çizmeden aç/kapa (kayarak) */
+function ytAsansor(k){const b=$('#ytList');const ac=!ytAcik.has(k);ytAcik.clear();if(ac)ytAcik.add(k);store.set('ytAcik',[...ytAcik]);
+  b.querySelectorAll('.ytgrp[data-gk],.ytgrp-ic[data-gk]').forEach(x=>{const on=ytAcik.has(x.dataset.gk)||ytKilit===x.dataset.gk;x.classList.toggle('acik',on);if(x.classList.contains('ytgrp'))x.querySelector('.ytgrp-bas').setAttribute('aria-expanded',on)});
+  if(ac){const h=b.querySelector('.ytgrp[data-gk="'+CSS.escape(k)+'"]');if(h)setTimeout(()=>{const r=h.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.6)h.scrollIntoView({behavior:'smooth',block:'start'})},300)}}
 {const _r=renderYT;renderYT=function(){_r.apply(this,arguments);try{ytGrupla()}catch(e){console.warn(e)}}}
 /* 6.14: her şarkının önünde ✕ — ilk dokunuş "Sil?" der, 3 sn içinde ikinci dokunuş siler */
 {const _r=renderYT;renderYT=function(){_r.apply(this,arguments);try{if(!ytNoEmbed)$$('#ytList .row.yr[data-yi]').forEach(r=>{if(r.querySelector('.ysil'))return;const b=document.createElement('button');b.className='ysil';b.dataset.ysil=r.dataset.yi;b.setAttribute('aria-label','Listeden sil');b.textContent='✕';r.prepend(b)})}catch(e){}}}
@@ -4181,10 +4217,12 @@ $('#ytList').addEventListener('click',e=>{const b=e.target.closest('[data-ysil]'
   const i=+b.dataset.ysil;ytRemove(i)},true);
 $('#ytList').addEventListener('pointerdown',e=>{if(e.target.closest('[data-ysil]'))e.stopPropagation()},true);
 $('#ytList').addEventListener('click',e=>{
-  const g=e.target.closest('[data-gac],[data-gcal],[data-gkar],[data-gsil],[data-gyen]');if(!g)return;e.stopPropagation();e.preventDefault();
+  if(e.target.closest('#ytKilitBar')){e.stopPropagation();e.preventDefault();ytKilit='';store.set('ytKilit','');renderYT();toast('Tüm listeler gösteriliyor');return}
+  const g=e.target.closest('[data-gac],[data-gcal],[data-gkar],[data-gsil],[data-gyen],[data-gkil]');if(!g)return;e.stopPropagation();e.preventDefault();
+  if(g.dataset.gkil!=null){const k=g.dataset.gkil;ytKilit=ytKilit===k?'':k;store.set('ytKilit',ytKilit);if(ytKilit){ytAcik.clear();ytAcik.add(k);store.set('ytAcik',[...ytAcik])}renderYT();toast(ytKilit?'Yalnız bu liste gösteriliyor':'Tüm listeler gösteriliyor');return}
   if(g.dataset.gyen!=null){ytGrupYenile(g.dataset.gyen,g);return}
-  const k=g.dataset.gac||g.dataset.gcal||g.dataset.gkar||g.dataset.gsil,L=P.yt.filter(x=>x.kay===k&&x.vid);
-  if(g.dataset.gac!=null){ytAcik.has(k)?ytAcik.delete(k):ytAcik.add(k);store.set('ytAcik',[...ytAcik]);renderYT();return}
+  const k=g.dataset.gac||g.dataset.gcal||g.dataset.gkar||g.dataset.gsil,L=ytGrupOge(k);
+  if(g.dataset.gac!=null){ytAsansor(k);return}
   if(g.dataset.gsil!=null){ytToplusil(L.map(x=>x.id),L[0]&&L[0].kayAd);return}
   if(!L.length)return;let ids=L.map(x=>'y:'+x.id);
   if(g.dataset.gkar!=null){ids=shuffled(ids);toast('Liste karışık çalıyor')}else toast('Liste sırayla çalıyor');
@@ -5823,7 +5861,7 @@ async function ytGrupYenile(k,btn){
     lb.addEventListener('contextmenu',e=>{if(on()&&e.target.closest('.row[data-id]'))e.preventDefault()})}
 
   /* --- tam ekran (Kitaplık ve YouTube): başlık ve sekmeler gizlenir; aynı düğmeyle geri gelir --- */
-  {const d=document.querySelector('svg defs');if(d&&!$('#i-tam'))d.insertAdjacentHTML('beforeend','<symbol id="i-tam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-tamc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol><symbol id="i-afis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="9" r="2.6"/><path d="M7.5 17.5c1-2.4 2.6-3.5 4.5-3.5s3.5 1.1 4.5 3.5"/></g></symbol>')}
+  {const d=document.querySelector('svg defs');if(d&&!$('#i-tam'))d.insertAdjacentHTML('beforeend','<symbol id="i-tam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-tamc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol><symbol id="i-kilit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g></symbol><symbol id="i-afis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="9" r="2.6"/><path d="M7.5 17.5c1-2.4 2.6-3.5 4.5-3.5s3.5 1.1 4.5 3.5"/></g></symbol>')}
   $('#libMenu').insertAdjacentHTML('beforebegin','<button class="ib mytTamB" id="mytTam" aria-label="Tam ekran" title="Tam ekran">'+ico('tam')+'</button>');
   $('#ytSearch').insertAdjacentHTML('afterend','<button class="btn mytTamB" id="mytTam2" aria-label="Tam ekran" title="Tam ekran">'+ico('tam')+'</button>');
   function tamCiz(){const t=on()&&!!prefs.mytTam&&(ui.view==='lib'||ui.view==='yt');document.body.classList.toggle('myt-tam',t);
