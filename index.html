@@ -1244,7 +1244,8 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 :root[data-theme="myt"] .mini.show>#miniPlay{grid-column:4;grid-row:3}
 :root[data-theme="myt"] .mini.show>#miniNext{grid-column:5;grid-row:3}
 :root[data-theme="myt"] .mini.show>#miniRep{grid-column:6;grid-row:3}
-:root[data-theme="myt"] .mini.show>#mytMf{grid-column:7;grid-row:3}
+:root[data-theme="myt"] .mini.show>#mytMf{display:none!important}
+:root[data-theme="myt"] .mini.show>#mytMg{grid-column:7;grid-row:3}
 :root[data-theme="myt"] .mini.show>.ib{justify-self:center;align-self:center;width:44px;height:44px;border-radius:50%;color:var(--myt-on);background:transparent;margin:0;opacity:1}
 :root[data-theme="myt"] .mini.show>.ib .ico{width:25px;height:25px}
 :root[data-theme="myt"] .mini.show>.mx,:root[data-theme="myt"] .mini.show>#miniPrev,:root[data-theme="myt"] .mini.show>#miniPrev[hidden]{display:grid!important}
@@ -1431,10 +1432,15 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
 #ytnp.afis.yz-sag .afis-sus{margin-left:auto}
 #ytnp.afis.yz-giz .np-title h2,#ytnp.afis.yz-giz .afis-sus,#ytnp.afis.yz-giz .afis-san{display:none!important}
 #ytnp .afis-aa{display:none}
-#ytnp.afis.yz-giz .afis-aa{display:inline-grid;place-items:center;margin:0 0 8px;min-width:44px;height:32px;padding:0 12px;border:1px solid rgba(233,196,106,.5);border-radius:999px;background:rgba(0,0,0,.4);color:#e9c46a;font:700 14px/1 Georgia,serif;cursor:pointer}
+#ytnp.afis.yz-giz .afis-aa{display:grid;width:max-content;place-items:center;margin:0 0 8px auto;min-width:44px;height:32px;padding:0 12px;border:1px solid rgba(233,196,106,.5);border-radius:999px;background:rgba(0,0,0,.4);color:#e9c46a;font:700 14px/1 Georgia,serif;cursor:pointer}
 #ytnp.afis .np-title h2{cursor:pointer}
 #ytnp.afis .afis-buyut{display:block;align-self:flex-end;margin-top:-2px;border:0;border-radius:999px;background:rgba(0,0,0,.45);color:#efe3c4;font:600 12px/1 system-ui;padding:6px 12px;cursor:pointer}
 #ytnp.afis .afis-bos{display:block;flex:1 1 0;min-height:30px;touch-action:pan-y}
+/* 6.48: resim ayarı açıkken tüm ekran parmak hareketi alır */
+#ytnp.afis .afis-reskil{margin-top:4px}
+#ytnp.afis.resduz .afis-reskil{background:#e9c46a;color:#1a1408}
+#ytnp.afis.resduz .afis-bos{touch-action:none;outline:2px dashed rgba(233,196,106,.6);outline-offset:-6px;border-radius:14px}
+#ytnp.afis .afis-zemin img{transform-origin:50% 50%;will-change:transform}
 #ytnp.afis .npk{background:transparent;border:0;box-shadow:none;border-radius:0}
 #ytnp.afis .np-bilgi{border-top:0;padding:0 2px}
 #ytnp.afis .np-title{display:block;text-align:center}
@@ -1709,7 +1715,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.47 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.48 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -1796,6 +1802,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
     <div class="afis-san" id="ytnpSan"></div>
     <div class="ytnp-vw"><div class="ytnp-vid" id="ytnpVid"></div></div>
     <button class="afis-buyut" id="ytnpBuyut" aria-label="Videoyu göster">Videoyu göster</button>
+    <button class="afis-buyut afis-reskil" id="ytnpResKil" aria-label="Resmi ayarla">Resmi ayarla</button>
     <div class="afis-bos" id="ytnpBos"></div>
     <section class="npk np-bilgi" id="ytnpBilgi">
       <div class="np-title"><div><button class="afis-aa" id="ytnpAa" aria-label="Şarkı adını göster">Aa</button><h2 id="ytnpT"></h2><div class="afis-sus" aria-hidden="true"><i></i><b>❦</b><i></i></div><p><span id="ytnpS"></span><span class="fmt yt">YouTube</span></p></div><button class="ib" id="ytnpYt" aria-label="YouTube'da aç"><svg class="ico"><use href="#i-yt"/></svg></button></div>
@@ -4888,10 +4895,31 @@ $('#ytnpHiz').addEventListener('click',e=>{const b=e.target.closest('[data-yhz]'
   $('#ytnpGor').addEventListener('click',()=>{prefs.ytGor=afisMi()?'klasik':'afis';savePrefs();afisDurum();
     if(!afisMi()){try{ytnpCiz()}catch(e){}}toast(afisMi()?'Afiş görünümü':'Klasik görünüm')});
   $('#ytnpBuyut').addEventListener('click',()=>{const vm=prefs.afisVid||'gizli';prefs.afisVid={gizli:'kucuk',kucuk:'buyuk',buyuk:'gizli'}[vm];savePrefs();afisDurum();setTimeout(placeYT,30);setTimeout(placeYT,300)});
+  /* 6.48: resmi iki parmakla büyüt/küçült, tek parmakla kaydır; "Kilitle" ile sabitlenir (videoya göre hatırlanır) */
+  const AK=store.get('afisKonum',{})||{};let duz=false;
+  const tr=()=>{const v=P.yt[ytCur]&&P.yt[ytCur].vid,k=v&&AK[v]||{s:1,x:0,y:0},kb=img.classList.contains('kutu')&&!y.classList.contains('sig')?1.34:1;
+    img.style.transform='translate('+k.x+'px,'+k.y+'px) scale('+(kb*k.s)+')';return k};
+  const kaydet=()=>{const ks=Object.keys(AK);if(ks.length>400)delete AK[ks[0]];try{store.set('afisKonum',AK)}catch(e){}};
+  const rk=$('#ytnpResKil');
+  const duzAyar=d=>{duz=d;y.classList.toggle('resduz',d);rk.textContent=d?'Kilitle':'Resmi ayarla';rk.setAttribute('aria-label',d?'Resmi kilitle':'Resmi ayarla')};
+  rk.addEventListener('click',()=>{if(duz){duzAyar(false);kaydet();toast('Resim kilitlendi')}else{duzAyar(true);toast('İki parmakla büyüt/küçült, tek parmakla kaydır · çift dokun: sıfırla')}});
+  {const b=$('#ytnpBos'),pt=new Map();let bas=null,sonDok=0;
+    const al=()=>{const v=P.yt[ytCur]&&P.yt[ytCur].vid;if(!v)return null;if(!AK[v])AK[v]={s:1,x:0,y:0};return AK[v]};
+    const ort=()=>{const a=[...pt.values()];return a.length>1?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}:{x:a[0].x,y:a[0].y,d:0}};
+    b.addEventListener('pointerdown',e=>{if(!duz)return;e.stopPropagation();b.setPointerCapture(e.pointerId);pt.set(e.pointerId,{x:e.clientX,y:e.clientY});const k=al();if(!k)return;bas={o:ort(),k:{...k}};
+      if(pt.size===1){const t=Date.now();if(t-sonDok<300){k.s=1;k.x=0;k.y=0;tr();bas=null;toast('Resim sıfırlandı')}sonDok=t}},true);
+    b.addEventListener('pointermove',e=>{if(!duz||!pt.has(e.pointerId))return;pt.set(e.pointerId,{x:e.clientX,y:e.clientY});const k=al();if(!k||!bas)return;const o=ort();
+      if(pt.size>1&&bas.o.d>0){k.s=Math.min(6,Math.max(.5,bas.k.s*o.d/bas.o.d))}
+      k.x=bas.k.x+(o.x-bas.o.x);k.y=bas.k.y+(o.y-bas.o.y);tr()},true);
+    const bit=e=>{if(!pt.has(e.pointerId))return;pt.delete(e.pointerId);const k=al();bas=pt.size&&k?{o:ort(),k:{...k}}:null};
+    b.addEventListener('pointerup',e=>{if(duz){e.stopPropagation();bit(e)}},true);b.addEventListener('pointercancel',bit,true)}
+  /* resim değişince / doldur-sığdır değişince konumu uygula */
+  new MutationObserver(()=>tr()).observe(img,{attributes:true,attributeFilter:['class','src']});
+  new MutationObserver(()=>{tr();if(!y.classList.contains('open')&&duz){duzAyar(false);kaydet()}}).observe(y,{attributes:true,attributeFilter:['class']});
   /* resmin boş alanı: dokun = Doldur/Sığdır, sağa-sola kaydır = önceki/sonraki */
   {const b=$('#ytnpBos');let x0=0,y0=0,on=false;
-    b.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;y0=e.clientY});
-    b.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=e.clientX-x0,dy=e.clientY-y0;
+    b.addEventListener('pointerdown',e=>{if(duz)return;on=true;x0=e.clientX;y0=e.clientY});
+    b.addEventListener('pointerup',e=>{if(!on||duz)return;on=false;const dx=e.clientX-x0,dy=e.clientY-y0;
       if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){ytStep(dx<0?1:-1);setTimeout(ytnpCiz,400);return}
       if(Math.abs(dx)<10&&Math.abs(dy)<10){prefs.afisSig=!prefs.afisSig;savePrefs();afisDurum();toast(prefs.afisSig?'Resim: sığdır':'Resim: doldur')}});
     b.addEventListener('pointercancel',()=>on=false)}
@@ -5924,9 +5952,13 @@ async function ytGrupYenile(k,btn){
   /* --- alt çalar: kuyruk, büyüt, menü, favori düğmeleri ve süre çubuğu (MYT'de görünür) --- */
   const mb=(id,ic,ad)=>'<button class="ib myt-yalniz" id="'+id+'" aria-label="'+ad+'" title="'+ad+'">'+ico(ic)+'</button>';
   $('#miniYtm').insertAdjacentHTML('afterend',mb('mytMq','queue','Kuyruk')+mb('mytMx','up','Çalma ekranını aç'));
-  mini.insertAdjacentHTML('beforeend','<div class="mytZ myt-yalniz"><span id="mytMc">0:00</span><input type="range" id="mytMs" min="0" max="1000" value="0" aria-label="Konum"><span id="mytMd">0:00</span></div>'+mb('mytMm','list','Şarkı menüsü')+mb('mytMf','heart','Favori'));
+  mini.insertAdjacentHTML('beforeend','<div class="mytZ myt-yalniz"><span id="mytMc">0:00</span><input type="range" id="mytMs" min="0" max="1000" value="0" aria-label="Konum"><span id="mytMd">0:00</span></div>'+mb('mytMm','list','Şarkı menüsü')+mb('mytMf','heart','Favori')+mb('mytMg','yt','YouTube sayfası'));
+  /* 6.48: sağ alttaki yer sayfaya göre geçiş — Kitaplık'tayken YouTube, diğer sayfalarda Kitaplık (♥ Favori şarkı menüsünde) */
+  function gecCiz(){const g=$('#mytMg');if(!g)return;const k=ui.view==='lib',ic=k?'yt':'lib',ad=k?'YouTube sayfası':'Kitaplık';if(g.dataset.ic!==ic){g.dataset.ic=ic;g.innerHTML=ico(ic);g.setAttribute('aria-label',ad);g.title=ad}}
+  gecCiz();{const _sv=showView;showView=function(){const r=_sv.apply(this,arguments);try{gecCiz()}catch(e){}return r}}
   const yt=()=>miniMod==='yt';
-  mini.addEventListener('click',e=>{const b=e.target.closest('#mytMq,#mytMx,#mytMm,#mytMf,.mytZ');if(!b)return;e.stopPropagation();
+  mini.addEventListener('click',e=>{const b=e.target.closest('#mytMq,#mytMx,#mytMm,#mytMf,#mytMg,.mytZ');if(!b)return;e.stopPropagation();
+    if(b.id==='mytMg'){showView(ui.view==='lib'?'yt':'lib');return}
     if(b.id==='mytMq'){if(yt())showView('yt');else if(miniMod==='sp')showView('sp');else showView('queue')}
     else if(b.id==='mytMx')$('#miniMeta').click();
     else if(b.id==='mytMm'){if(yt()){if(ytCur>=0)ytMenu(ytCur)}else if(cur)trackMenu(cur.id)}

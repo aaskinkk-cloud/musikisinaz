@@ -19,6 +19,11 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.48 (11.12.2026) — Alt çalarda sayfa geçişi, Afiş resmini parmakla ayarlama
+- **Alt çalar (MYT):** sağ alttaki yerde sayfa geçiş simgesi — Kitaplık sayfasındayken **YouTube**, diğer sayfalarda **Kitaplık** simgesi; diğer simgelerle aynı stilde. ♥ Favori bu yerden kalktı, şarkı menüsünde (soldaki ☰) duruyor.
+- **Afiş görünümü:** sağ üstte **Resmi ayarla** düğmesi → iki parmakla büyüt/küçült, tek parmakla kaydır, çift dokunuş sıfırlar; **Kilitle** ile sabitlenir. Konum her video için ayrı hatırlanır. Kilitliyken eski davranış (dokun: doldur/sığdır, kaydır: önceki/sonraki).
+- Yazı gizliyken **Aa** düğmesi sağda.
+
 ## 6.47 (07.12.2026) — Sayfa sayfa renk (MYT)
 - Ayarlar › Görünüm › MYT renkleri altında sayfa seçimi: **Genel · Kitaplık · YouTube · Kuyruk · Spotify · Ekolayzır · Ayarlar**. Bir sayfa seçip renge dokununca yalnız o sayfanın rengi değişir; "Genel renge dön" ile kendi rengi kaldırılır. Sayfa değişince arayüz rengi de o sayfanın rengine geçer.
 - Varsayılan: **YouTube sayfası YouTube kırmızısı (#FF0000)**, diğerleri genel renk. Renk listesine "YouTube" kırmızısı eklendi.
