@@ -19,6 +19,12 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.49 (12.12.2026) — Ayarlarda "Müzik çalarken video çek"
+- Ayarlar › Çalma: **Müzik çalarken video çek → Kamerayı aç**. Kamera Tını'nın içinde açılır, çalan şarkı (yerel ya da YouTube) durmaz; ortam sesiyle ya da yerel şarkıyı videoya temiz karıştırarak kaydeder. (Aynı kamera yerel çalar ekranındaki 📷 düğmesinde de var.)
+- Ayarlar › Çalma: **Durdurulunca kendiliğinden sürdür** anahtarı — telefonun kamerası ya da başka bir uygulama müziği durdurursa Tını'ya dönünce kaldığı yerden devam eder. Artık YouTube için de geçerli (bildirimden / kilit ekranından / uyku zamanlayıcısıyla kendin durdurduysan sürdürmez).
+- Kamera açılınca YouTube durmuşsa yeniden başlatılır.
+- Depoya `CLAUDE.md` (çalışma kuralları) ve `tasks/lessons.md` (dersler) eklendi.
+
 ## 6.48 (11.12.2026) — Alt çalarda sayfa geçişi, Afiş resmini parmakla ayarlama
 - **Alt çalar (MYT):** sağ alttaki yerde sayfa geçiş simgesi — Kitaplık sayfasındayken **YouTube**, diğer sayfalarda **Kitaplık** simgesi; diğer simgelerle aynı stilde. ♥ Favori bu yerden kalktı, şarkı menüsünde (soldaki ☰) duruyor.
 - **Afiş görünümü:** sağ üstte **Resmi ayarla** düğmesi → iki parmakla büyüt/küçült, tek parmakla kaydır, çift dokunuş sıfırlar; **Kilitle** ile sabitlenir. Konum her video için ayrı hatırlanır. Kilitliyken eski davranış (dokun: doldur/sığdır, kaydır: önceki/sonraki).

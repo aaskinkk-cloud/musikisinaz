@@ -1683,7 +1683,9 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <div class="row2" style="align-items:flex-start"><div style="flex:1">Açılışta ne çalsın?<div class="muted small">"Sor": her açılışta yerel / YouTube / Spotify listesinden hangisini çalacağını sorar. "Son çalınan": en son neyi çaldıysan (yerel, YouTube ya da Spotify) o şarkıdan, kaldığı yerden devam eder. Araç bağlantısıyla (?car=1) açılınca soru sorulmaz.</div>
           <div class="chips" id="acilisChips" style="margin-top:8px;flex-wrap:wrap"><button class="chip" data-ac="sor">Sor</button><button class="chip" data-ac="son">Son çalınan</button><button class="chip" data-ac="yerel">Yerel</button><button class="chip" data-ac="ytm">YT Music</button><button class="chip" data-ac="yt">YouTube</button><button class="chip" data-ac="sp">Spotify</button><button class="chip" data-ac="yok">Çalma</button></div></div></div>
         <div class="row2" hidden><div>Açılınca kaldığı yerden çal<div class="muted small">Son şarkı, son saniyesinden başlar. Telefon izin vermezse büyük "Çal" düğmesi çıkar</div></div><label class="sw"><input type="checkbox" id="autoPlayOn" aria-label="Açılınca kaldığı yerden çal"><i></i></label></div>
-      </div>
+              <div class="row2"><div>Müzik çalarken video çek<div class="muted small">Kamera Tını'nın içinde açılır; çalan şarkı (yerel ya da YouTube) durmaz. Ortam sesiyle ya da yerel şarkıyı videoya temiz karıştırarak kaydeder. Telefonun kendi kamera uygulaması müziği durdurur, müzikli çekim için buradan aç.</div></div><button class="btn sm" id="setCam" type="button"><svg class="ico"><use href="#i-cam"/></svg> Kamerayı aç</button></div>
+        <div class="row2"><div>Durdurulunca kendiliğinden sürdür<div class="muted small">Telefonun kamerası ya da başka bir uygulama müziği durdurursa Tını'ya dönünce kaldığı yerden devam eder.</div></div><label class="sw"><input type="checkbox" id="kesintiOn" aria-label="Durdurulunca kendiliğinden sürdür"><i></i></label></div>
+</div>
       <div class="panel">
         <h2 style="font-size:19px">Görünüm</h2>
         <div class="chips" id="themeChips" style="padding-block:0">
@@ -1715,7 +1717,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.48 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.49 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -4507,6 +4509,7 @@ async function kmAkis(){
   try{KMR.st&&KMR.st.getTracks().forEach(t=>t.stop())}catch(e){}
   KMR.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:KMR.yuz,width:{ideal:1920},height:{ideal:1080}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   $('#kmVid').srcObject=KMR.st;try{if(cur&&src==='local'&&audio.paused&&KMR.calan)play()}catch(e){}
+  try{if(src==='yt'&&KMR.calan)setTimeout(()=>{try{if(!ytPlaying&&ytP&&ytP.playVideo)ytP.playVideo()}catch(e){}},600)}catch(e){}
 }
 async function kameraAc(){
   if(!navigator.mediaDevices||!window.MediaRecorder){toast('Bu tarayıcı video kaydı desteklemiyor');return}
@@ -4541,11 +4544,23 @@ function kmKayit(){
   KMR.t=setInterval(()=>{const s=Math.floor((Date.now()-KMR.bas)/1000);$('#kmSure').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
 }
 $('#npCam').addEventListener('click',kameraAc);
+/* 6.49: Ayarlar › Çalma — kamera ve kesintiden sonra sürdür */
+$('#setCam').addEventListener('click',kameraAc);
+{const k=$('#kesintiOn');k.checked=prefs.kesintiDevam!==false;k.addEventListener('change',()=>{prefs.kesintiDevam=k.checked;savePrefs();toast(k.checked?'Durdurulunca sürdürür':'Kapalı')})}
 /* --- Sistem müziği durdurursa (başka uygulama, kamera) geri dönünce kaldığı yerden sürdür --- */
 let kesinti=false;
 audio.addEventListener('pause',()=>{if(document.hidden&&!sleep.end&&!doneLock&&src==='local'&&cur&&!kendimDurdurdum)kesinti=true});
 let kendimDurdurdum=false;{const _p=pause;pause=function(){kendimDurdurdum=true;setTimeout(()=>kendimDurdurdum=false,500);return _p.apply(this,arguments)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&kesinti&&prefs.kesintiDevam!==false){kesinti=false;if(audio.paused&&cur&&src==='local')play()}});
+/* 6.49: YouTube da — arka plandayken çalarken durduysa (kamera vb.), dönünce sürdür */
+{let ytKes=false,ytCaliyordu=false;
+  /* kullanıcı (bildirim, kilit ekranı, uyku zamanlayıcısı) durdurduysa sürdürme */
+  {const _t=ytToggle;ytToggle=function(){if(ytPlaying)ytKes=true;return _t.apply(this,arguments)}}
+  {const _p=ytPauseIfPlaying;ytPauseIfPlaying=function(){ytKes=true;return _p.apply(this,arguments)}}
+  document.addEventListener('visibilitychange',()=>{try{
+  if(document.hidden){ytCaliyordu=src==='yt'&&!!ytPlaying;ytKes=false;return}
+  if(ytKes){ytKes=false;ytCaliyordu=false;return}
+  if(ytCaliyordu&&src==='yt'&&!ytPlaying&&prefs.kesintiDevam!==false&&ytP&&ytP.playVideo)setTimeout(()=>{try{if(!ytPlaying)ytP.playVideo()}catch(e){}},400);ytCaliyordu=false}catch(e){}})}
 
 /* ================= 4.1 ================= */
 /* --- Benzer adlı sanatçılar tek sanatçıda toplanır (Neşet Ertaş = NEŞET ERTAŞ = Neset Ertas = Neşet Ertaş feat. X) --- */
