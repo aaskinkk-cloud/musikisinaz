@@ -1003,6 +1003,16 @@ body.wa-on .toast{z-index:62}
 .libbar>#libTabs{flex:1;min-width:0;padding-block:0;gap:6px;mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:14px}
 .libbar .chip{padding:7px 11px}
 #libBody>.actions{gap:8px;padding:10px}
+/* 6.50 kitaplık seçim çubuğu */
+.lsec{position:sticky;top:0;z-index:5;display:flex;flex-direction:column;gap:6px;padding:8px 10px;margin:0 0 6px;border-radius:14px;background:var(--raise,var(--surface));border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.lsec[hidden]{display:none}
+.lsec-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.lsec-r b{text-align:center;font-size:14px}
+.lsec .btn{justify-content:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:8px}
+.lsec .btn:disabled{opacity:.4}
+.lsec .btn.danger{color:var(--danger)}
+#libBody.secim .row[data-id] .thumb{position:relative;outline:2px dashed color-mix(in srgb,var(--muted) 60%,transparent);outline-offset:1px}
+#libBody.secim .row[data-id] .more{visibility:hidden}
 #libBody>.actions .btn{padding:9px 14px;font-size:14px;min-width:0}
 .libbar>.ib{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg)}
 .libbar>.ib .ico{width:19px;height:19px}
@@ -1717,7 +1727,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.49 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.50 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -6037,14 +6047,38 @@ async function ytGrupYenile(k,btn){
   function aramaYer(){if(!on()){qEl.placeholder=qYer;return}const n=ui.tab==='songs'&&!ui.detail?ui.ctxIds.length:lib.length;qEl.placeholder=(ui.q?lib.length:n)+' parça içinde ara…'}
   ['#libBody','#queueBody'].forEach(s=>{const b=$(s);if(b)new MutationObserver(()=>{listeDuz();aramaYer();try{akCiz()}catch(e){}}).observe(b,{childList:true})});
 
-  /* --- kitaplıkta şarkıya basılı tut: şarkı menüsü (MYT gibi; ⋮ bu görünümde gizli) --- */
+  /* --- 6.50: kitaplıkta şarkıya basılı tut → seçim (Tümünü seç / İptal; toplu Listeden kaldır, Cihazdan sil; 1 seçiliyken Şarkı menüsü) --- */
+  const LS=new Set();let lsAcik=false,lsOnay=0;
+  const lb0=$('#libBody');
+  lb0.insertAdjacentHTML('beforebegin','<div class="lsec" id="libSec" hidden><div class="lsec-r"><button class="btn sm" data-ls="iptal">'+ico('close')+'İptal</button><b id="libSecN">0 seçili</b><button class="btn sm" data-ls="hepsi">Tümünü seç</button></div>'+
+    '<div class="lsec-r"><button class="btn sm" data-ls="menu">'+ico('more')+'Menü</button><button class="btn sm" data-ls="kaldir">'+ico('list')+'Listeden kaldır</button><button class="btn sm danger" data-ls="sil">'+ico('trash')+'Cihazdan sil</button></div></div>');
+  function lsCiz(){const v=new Set([...lb0.querySelectorAll('.row[data-id]')].map(r=>r.dataset.id));
+    for(const id of [...LS])if(!byId.has(id))LS.delete(id);
+    lb0.querySelectorAll('.row[data-id]').forEach(r=>r.classList.toggle('sel',lsAcik&&LS.has(r.dataset.id)));
+    lb0.classList.toggle('secim',lsAcik);const bar=$('#libSec');bar.hidden=!lsAcik;
+    if(lsAcik){$('#libSecN').textContent=LS.size+' seçili';const t=bar.querySelector('[data-ls="hepsi"]');const hep=v.size&&[...v].every(id=>LS.has(id));t.textContent=hep?'Seçimi kaldır':'Tümünü seç';
+      bar.querySelector('[data-ls="menu"]').disabled=LS.size!==1;bar.querySelectorAll('[data-ls="kaldir"],[data-ls="sil"]').forEach(b=>b.disabled=!LS.size);
+      if(Date.now()-lsOnay>3000)bar.querySelector('[data-ls="kaldir"]').lastChild.textContent='Listeden kaldır'}}
+  function lsBasla(id){lsAcik=true;LS.clear();if(id)LS.add(id);lsCiz()}
+  function lsBitir(){lsAcik=false;LS.clear();lsCiz()}
+  new MutationObserver(()=>{if(lsAcik)lsCiz()}).observe(lb0,{childList:true});
+  /* seçimdeyken satıra dokunmak seçer/bırakır (çalmaz) */
+  lb0.addEventListener('click',e=>{if(!lsAcik)return;const r=e.target.closest('.row[data-id]');if(!r)return;e.stopPropagation();e.preventDefault();const id=r.dataset.id;LS.has(id)?LS.delete(id):LS.add(id);lsCiz()},true);
+  $('#libSec').addEventListener('click',async e=>{const b=e.target.closest('[data-ls]');if(!b||b.disabled)return;const k=b.dataset.ls;
+    if(k==='iptal'){lsBitir();return}
+    if(k==='hepsi'){const v=[...lb0.querySelectorAll('.row[data-id]')].map(r=>r.dataset.id);const hep=v.length&&v.every(id=>LS.has(id));if(hep)LS.clear();else v.forEach(id=>LS.add(id));lsCiz();return}
+    if(k==='menu'){const id=[...LS][0];lsBitir();trackMenu(id);return}
+    if(k==='kaldir'){if(Date.now()-lsOnay>3000){lsOnay=Date.now();b.lastChild.textContent='Emin misin? ('+LS.size+')';setTimeout(()=>{if(Date.now()-lsOnay>=3000)lsCiz()},3100);return}
+      lsOnay=0;const ids=[...LS];for(const id of ids){try{await removeTrack(id,{sessiz:true})}catch(x){}}lsBitir();renderLib();toast(ids.length+' şarkı listeden kaldırıldı · dosyalar cihazda duruyor');return}
+    if(k==='sil'){const ids=[...LS];cihazSil(ids);return}});
+  /* silme bittiğinde (şarkılar kitaplıktan düşünce) seçim kendiliğinden temizlenir */
   {const lb=$('#libBody');let tm=0,x0=0,y0=0,yut=0;
-    lb.addEventListener('pointerdown',e=>{yut=0;if(!on())return;const r=e.target.closest('.row[data-id]');if(!r||e.target.closest('button,[data-act]'))return;x0=e.clientX;y0=e.clientY;clearTimeout(tm);
-      tm=setTimeout(()=>{yut=1;try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}trackMenu(r.dataset.id)},480)});
+    lb.addEventListener('pointerdown',e=>{yut=0;const r=e.target.closest('.row[data-id]');if(!r||e.target.closest('button,[data-act]'))return;x0=e.clientX;y0=e.clientY;clearTimeout(tm);
+      tm=setTimeout(()=>{yut=1;try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}if(lsAcik){const id=r.dataset.id;LS.has(id)?LS.delete(id):LS.add(id);lsCiz()}else lsBasla(r.dataset.id)},480)});
     ['pointerup','pointercancel','pointerleave'].forEach(v=>lb.addEventListener(v,()=>clearTimeout(tm)));
     lb.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10)clearTimeout(tm)});
     lb.addEventListener('click',e=>{if(yut){yut=0;e.stopPropagation();e.preventDefault()}},true);
-    lb.addEventListener('contextmenu',e=>{if(on()&&e.target.closest('.row[data-id]'))e.preventDefault()})}
+    lb.addEventListener('contextmenu',e=>{if(e.target.closest('.row[data-id]'))e.preventDefault()})}
 
   /* --- tam ekran (Kitaplık ve YouTube): başlık ve sekmeler gizlenir; aynı düğmeyle geri gelir --- */
   {const d=document.querySelector('svg defs');if(d&&!$('#i-tam'))d.insertAdjacentHTML('beforeend','<symbol id="i-tam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-tamc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol><symbol id="i-kilit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g></symbol><symbol id="i-afis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="9" r="2.6"/><path d="M7.5 17.5c1-2.4 2.6-3.5 4.5-3.5s3.5 1.1 4.5 3.5"/></g></symbol>')}

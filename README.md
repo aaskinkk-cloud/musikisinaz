@@ -19,6 +19,13 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.50 (16.12.2026) — Kitaplıkta toplu seçim: listeden kaldır / cihazdan sil
+- Kitaplıkta bir şarkıya **basılı tut** → seçim başlar. Üstte çubuk: **İptal · N seçili · Tümünü seç (Seçimi kaldır)** ve **Menü · Listeden kaldır · Cihazdan sil**.
+- Seçimdeyken satıra dokunmak seçer/bırakır (çalmaz). **Tümünü seç** o an listede görünen bütün şarkıları seçer (arama/sekme süzgecine göre).
+- **Listeden kaldır:** iki dokunuşla onaylanır; şarkılar kitaplıktan çıkar, dosyalar cihazda kalır.
+- **Cihazdan sil:** mevcut "Cihazdan sil" onay ekranı seçilen bütün şarkılar için açılır (Android uygulamasında telefondaki asıl dosya; bilgisayarda klasör izniyle asıl dosya; dosya seçiciyle eklenenlerde Tını'daki kopya).
+- **Menü:** tek şarkı seçiliyken o şarkının menüsünü açar (eskiden basılı tutunca açılan menü).
+
 ## 6.49 (12.12.2026) — Ayarlarda "Müzik çalarken video çek"
 - Ayarlar › Çalma: **Müzik çalarken video çek → Kamerayı aç**. Kamera Tını'nın içinde açılır, çalan şarkı (yerel ya da YouTube) durmaz; ortam sesiyle ya da yerel şarkıyı videoya temiz karıştırarak kaydeder. (Aynı kamera yerel çalar ekranındaki 📷 düğmesinde de var.)
 - Ayarlar › Çalma: **Durdurulunca kendiliğinden sürdür** anahtarı — telefonun kamerası ya da başka bir uygulama müziği durdurursa Tını'ya dönünce kaldığı yerden devam eder. Artık YouTube için de geçerli (bildirimden / kilit ekranından / uyku zamanlayıcısıyla kendin durdurduysan sürdürmez).
