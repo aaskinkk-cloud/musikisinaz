@@ -12,6 +12,8 @@ import android.content.res.AssetFileDescriptor;
 import android.database.ContentObserver;
 import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.hardware.camera2.CameraManager;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -27,6 +29,7 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ServiceWorkerClient;
 import android.webkit.ServiceWorkerController;
 import android.webkit.ValueCallback;
@@ -66,7 +69,7 @@ public class MainActivity extends Activity {
     private static final String ADRES = "https://aaskinkk-cloud.github.io/musikisinaz/";
     private static final String YEDEK = "https://ahmet-uygulamalar.pages.dev/musikisinaz/";
     static final String MEDYA_HOST = "appassets.androidplatform.net";
-    private static final int DOSYA_SEC = 41, IZIN = 42, SIL = 43, SIL_YAZ = 44;
+    private static final int DOSYA_SEC = 41, IZIN = 42, SIL = 43, SIL_YAZ = 44, KAMERA = 45;
     private static final int ZEMIN = 0xFF0D1118;
 
     static WeakReference<MainActivity> ornek = new WeakReference<>(null);
@@ -160,7 +163,11 @@ public class MainActivity extends Activity {
                 });
             } catch (Exception e) { }
         }
+        kameraIzle();
         web.setWebChromeClient(new WebChromeClient() {
+            /* 6.51: sayfa kamera/mikrofon isterse Android izni sorulur; yalnız Tını'nın kendi adreslerine verilir */
+            @Override public void onPermissionRequest(PermissionRequest r) { ana.post(() -> kameraIzni(r)); }
+            @Override public void onPermissionRequestCanceled(PermissionRequest r) { if (r == izinIstek) izinIstek = null; }
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (dosyaCb != null) dosyaCb.onReceiveValue(null);
                 dosyaCb = cb;
@@ -218,6 +225,55 @@ public class MainActivity extends Activity {
         ytmAl(i);
     }
 
+    /* ---------- 6.51: Kamera ---------- */
+    private PermissionRequest izinIstek = null;
+    private static String androidIzni(String k) {
+        if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(k)) return Manifest.permission.CAMERA;
+        if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(k)) return Manifest.permission.RECORD_AUDIO;
+        return null;
+    }
+    private void kameraIzni(PermissionRequest r) {
+        String h = r.getOrigin() == null || r.getOrigin().getHost() == null ? "" : r.getOrigin().getHost();
+        if (!h.equals(Uri.parse(ADRES).getHost()) && !h.equals(Uri.parse(YEDEK).getHost())) { r.deny(); return; }
+        java.util.ArrayList<String> eksik = new java.util.ArrayList<>();
+        for (String k : r.getResources()) {
+            String p = androidIzni(k);
+            if (p == null) { r.deny(); return; }
+            if (checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) eksik.add(p);
+        }
+        if (eksik.isEmpty()) { r.grant(r.getResources()); return; }
+        if (izinIstek != null) izinIstek.deny();
+        izinIstek = r;
+        requestPermissions(eksik.toArray(new String[0]), KAMERA);
+    }
+    private void kameraIzinSonuc() {
+        PermissionRequest r = izinIstek; izinIstek = null;
+        if (r == null) return;
+        for (String k : r.getResources()) {
+            if (checkSelfPermission(androidIzni(k)) != PackageManager.PERMISSION_GRANTED) {
+                r.deny();
+                if (!shouldShowRequestPermissionRationale(androidIzni(k))) { /* kalıcı ret: Android artık sormaz, ayar sayfası açılır */
+                    Toast.makeText(this, "İzinler › Kamera ve Mikrofon › İzin ver", Toast.LENGTH_LONG).show();
+                    try { startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception e) { }
+                }
+                return;
+            }
+        }
+        r.grant(r.getResources());
+    }
+
+    /** Başka bir uygulamanın (telefonun kamerası) kamerayı kullanıp kullanmadığı izlenir; izin gerektirmez. */
+    private final java.util.Set<String> doluKamera = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+    private volatile boolean onde = false;
+    private CameraManager.AvailabilityCallback kameraGozcu;
+    private void kameraIzle() {
+        kameraGozcu = new CameraManager.AvailabilityCallback() {
+            @Override public void onCameraAvailable(String id) { doluKamera.remove(id); }
+            @Override public void onCameraUnavailable(String id) { doluKamera.add(id); }
+        };
+        try { getSystemService(CameraManager.class).registerAvailabilityCallback(kameraGozcu, ana); } catch (Exception e) { }
+    }
+
     /** Samsung pil tasarrufu arka plandaki çalmayı durdurmasın: bir kez "Kısıtlama yok" izni istenir. */
     private void pilSor() {
         try {
@@ -259,14 +315,15 @@ public class MainActivity extends Activity {
 
     @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) tamEkran(); }
     @Override protected void onResume() {
-        super.onResume(); tamEkran();
+        super.onResume(); onde = true; tamEkran();
         if (web != null) { web.onResume(); web.resumeTimers(); js("window.nativeBridgeEvent&&nativeBridgeEvent('resume')"); }
     }
     /* Bilerek web.onPause() çağrılmaz: müzik arka planda sürer. */
-    @Override protected void onPause() { super.onPause(); }
+    @Override protected void onPause() { onde = false; super.onPause(); }
     @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); if (web != null) web.saveState(o); }
     @Override protected void onDestroy() {
         try { getContentResolver().unregisterContentObserver(gozcu); } catch (Exception e) { }
+        try { getSystemService(CameraManager.class).unregisterAvailabilityCallback(kameraGozcu); } catch (Exception e) { }
         if (isFinishing()) { try { stopService(new Intent(this, CalmaServisi.class)); } catch (Exception e) { } }
         super.onDestroy();
     }
@@ -320,6 +377,7 @@ public class MainActivity extends Activity {
     @Override public void onRequestPermissionsResult(int req, String[] p, int[] g) {
         super.onRequestPermissionsResult(req, p, g);
         if (req == IZIN) js("window.nativeBridgeEvent&&nativeBridgeEvent('permission'," + izinVar() + ")");
+        if (req == KAMERA) kameraIzinSonuc();
         if (req == SIL_YAZ) {
             boolean ok = g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED;
             if (ok) silEski(); else silBitir(false, "Depolama (yazma) izni verilmedi");
@@ -636,6 +694,49 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void setPlaying(boolean p, String baslik, String sanatci) {
             if (p) caliyor = true; /* false'a çalma hizmeti uzun duraklamada çevirir */
             ana.post(() -> CalmaServisi.guncelle(MainActivity.this, p, baslik, sanatci));
+        }
+        /** 6.51: Tını arkadayken başka uygulama kamerayı kullanıyor mu? Telefon ya da görüntülü görüşmede hep false (müzik görüşmeye karışmasın). */
+        @JavascriptInterface public boolean kameraCekiyor() {
+            if (onde || doluKamera.isEmpty()) return false;
+            try { return getSystemService(AudioManager.class).getMode() == AudioManager.MODE_NORMAL; } catch (Exception e) { return false; }
+        }
+        @JavascriptInterface public boolean arkada() { return !onde; }
+        /** 6.51: çekilen video parça parça yazılır (uzun video belleğe sığmayabilir) → Galeri, "Tını" albümü */
+        private Uri videoUri; private OutputStream videoCikis; private File videoDosya;
+        @JavascriptInterface public synchronized boolean videoBasla(String ad, String tur) {
+            try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues cv = new ContentValues();
+                    cv.put(MediaStore.Video.Media.DISPLAY_NAME, ad);
+                    cv.put(MediaStore.Video.Media.MIME_TYPE, tur);
+                    cv.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/Tını");
+                    cv.put(MediaStore.Video.Media.IS_PENDING, 1);
+                    videoUri = getContentResolver().insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, cv);
+                    videoCikis = getContentResolver().openOutputStream(videoUri);
+                } else {
+                    File k = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Tını"); k.mkdirs();
+                    videoDosya = new File(k, ad); videoCikis = new FileOutputStream(videoDosya);
+                }
+                return videoCikis != null;
+            } catch (Exception e) { videoBitir(false); return false; }
+        }
+        @JavascriptInterface public synchronized boolean videoParca(String b64) {
+            try { videoCikis.write(Base64.decode(b64, Base64.DEFAULT)); return true; } catch (Exception e) { return false; }
+        }
+        @JavascriptInterface public synchronized boolean videoBitir(boolean tamam) {
+            boolean ok = tamam;
+            try { if (videoCikis != null) videoCikis.close(); } catch (Exception e) { ok = false; }
+            try {
+                if (videoUri != null) {
+                    if (ok) { ContentValues cv = new ContentValues(); cv.put(MediaStore.Video.Media.IS_PENDING, 0); getContentResolver().update(videoUri, cv, null, null); }
+                    else getContentResolver().delete(videoUri, null, null);
+                } else if (videoDosya != null) {
+                    if (ok) android.media.MediaScannerConnection.scanFile(MainActivity.this, new String[]{ videoDosya.getPath() }, null, null);
+                    else videoDosya.delete();
+                }
+            } catch (Exception e) { ok = false; }
+            videoUri = null; videoCikis = null; videoDosya = null;
+            return ok;
         }
         @JavascriptInterface public void kaydet(String ad, String tur, String b64) {
             try {

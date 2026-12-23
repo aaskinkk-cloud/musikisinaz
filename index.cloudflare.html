@@ -1693,8 +1693,8 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <div class="row2" style="align-items:flex-start"><div style="flex:1">Açılışta ne çalsın?<div class="muted small">"Sor": her açılışta yerel / YouTube / Spotify listesinden hangisini çalacağını sorar. "Son çalınan": en son neyi çaldıysan (yerel, YouTube ya da Spotify) o şarkıdan, kaldığı yerden devam eder. Araç bağlantısıyla (?car=1) açılınca soru sorulmaz.</div>
           <div class="chips" id="acilisChips" style="margin-top:8px;flex-wrap:wrap"><button class="chip" data-ac="sor">Sor</button><button class="chip" data-ac="son">Son çalınan</button><button class="chip" data-ac="yerel">Yerel</button><button class="chip" data-ac="ytm">YT Music</button><button class="chip" data-ac="yt">YouTube</button><button class="chip" data-ac="sp">Spotify</button><button class="chip" data-ac="yok">Çalma</button></div></div></div>
         <div class="row2" hidden><div>Açılınca kaldığı yerden çal<div class="muted small">Son şarkı, son saniyesinden başlar. Telefon izin vermezse büyük "Çal" düğmesi çıkar</div></div><label class="sw"><input type="checkbox" id="autoPlayOn" aria-label="Açılınca kaldığı yerden çal"><i></i></label></div>
-              <div class="row2"><div>Müzik çalarken video çek<div class="muted small">Kamera Tını'nın içinde açılır; çalan şarkı (yerel ya da YouTube) durmaz. Ortam sesiyle ya da yerel şarkıyı videoya temiz karıştırarak kaydeder. Telefonun kendi kamera uygulaması müziği durdurur, müzikli çekim için buradan aç.</div></div><button class="btn sm" id="setCam" type="button"><svg class="ico"><use href="#i-cam"/></svg> Kamerayı aç</button></div>
-        <div class="row2"><div>Durdurulunca kendiliğinden sürdür<div class="muted small">Telefonun kamerası ya da başka bir uygulama müziği durdurursa Tını'ya dönünce kaldığı yerden devam eder.</div></div><label class="sw"><input type="checkbox" id="kesintiOn" aria-label="Durdurulunca kendiliğinden sürdür"><i></i></label></div>
+              <div class="row2"><div>Müzik çalarken video çek<div class="muted small">Kamera Tını'nın içinde açılır; çalan şarkı (yerel ya da YouTube) durmaz. Ortam sesiyle ya da yerel şarkıyı videoya temiz karıştırarak kaydeder. Android uygulamasında telefonun kendi kamerası müziği durdurursa Tını hemen sürdürür (aşağıdaki anahtar).</div></div><button class="btn sm" id="setCam" type="button"><svg class="ico"><use href="#i-cam"/></svg> Kamerayı aç</button></div>
+        <div class="row2"><div>Durdurulunca kendiliğinden sürdür<div class="muted small">Telefonun kamerası ya da başka bir uygulama müziği durdurursa kaldığı yerden devam eder: Android uygulamasında çekim sürerken, diğerlerinde Tını'ya dönünce.</div></div><label class="sw"><input type="checkbox" id="kesintiOn" aria-label="Durdurulunca kendiliğinden sürdür"><i></i></label></div>
 </div>
       <div class="panel">
         <h2 style="font-size:19px">Görünüm</h2>
@@ -1727,7 +1727,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.50 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.51 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -4533,9 +4533,18 @@ async function kameraAc(){
       else if(b.dataset.km==='cevir'){if(KMR.rec&&KMR.rec.state==='recording'){toast('Kayıt sırasında kamera değiştirilemez');return}KMR.yuz=KMR.yuz==='user'?'environment':'user';kmAkis().catch(x=>toast('Kamera açılamadı'))}
       else if(b.dataset.kmm){if(KMR.rec&&KMR.rec.state==='recording')return;KMR.mod=b.dataset.kmm;store.set('kmMod',KMR.mod);kmModCiz()}return}
     if(e.target.closest('#kmKayit'))kmKayit()});
-  try{await kmAkis()}catch(e){toast('Kamera/mikrofon izni verilmedi');kmKapat()}
+  try{await kmAkis()}catch(e){toast(NATIVE&&!window.Android.videoBasla?'Kamera için yeni Tını Çalar APK\'sını kur':e&&e.name==='NotAllowedError'?'Kamera/mikrofon izni verilmedi':'Kamera açılamadı'+(e&&e.name?' ('+e.name+')':''),4000);kmKapat()}
 }
 function kmModCiz(){$$('#kamera [data-kmm]').forEach(b=>b.classList.toggle('on',b.dataset.kmm===KMR.mod));const n=$('#kmNot');if(n)n.textContent=KMR.mod==='temiz'?'Çalan şarkı videoya kayıpsız karışır; sesin de mikrofondan alınır':'Telefonun duyduğu her şey kaydedilir (hoparlördeki müzik dahil)'}
+/* 6.51 APK: video 1,5 MB'lık parçalarla Galeri'ye (Tını albümü) yazılır */
+async function kmGaleri(f,tur){
+  const A=window.Android,B=1572864;let ok=false;toast('Video kaydediliyor…');
+  try{ok=A.videoBasla(f.name,tur);
+    for(let i=0;ok&&i<f.size;i+=B){const u=await new Promise((c,h)=>{const r=new FileReader();r.onload=()=>c(String(r.result));r.onerror=()=>h(r.error);r.readAsDataURL(f.slice(i,i+B))});ok=A.videoParca(u.slice(u.indexOf(',')+1))}
+  }catch(e){ok=false}
+  try{ok=A.videoBitir(ok)&&ok}catch(e){ok=false}
+  toast(ok?'Video Galeri\'de, Tını albümünde':'Video kaydedilemedi (telefonda yer var mı?)',3500);
+}
 function kmKayit(){
   if(KMR.rec&&KMR.rec.state==='recording'){KMR.rec.stop();return}
   if(!KMR.st){toast('Kamera hazır değil');return}
@@ -4548,6 +4557,7 @@ function kmKayit(){
   KMR.rec.ondataavailable=e=>{if(e.data&&e.data.size)KMR.par.push(e.data)};
   KMR.rec.onstop=async()=>{clearInterval(KMR.t);$('#kmKayit').classList.remove('on');try{KMR.bag&&KMR.bag.disconnect()}catch(e){}KMR.bag=null;
     const uz=/mp4/.test(KMR.rec.mimeType)?'mp4':'webm',f=new File(KMR.par,'Tını video '+new Date().toLocaleString('tr-TR').replace(/[/:]/g,'.').replace(/,/,'')+'.'+uz,{type:KMR.rec.mimeType||'video/'+uz});
+    if(NATIVE&&window.Android.videoBasla){kmGaleri(f,'video/'+uz);return}
     if(navigator.canShare&&navigator.canShare({files:[f]})&&confirm('Video hazır ('+Math.round(f.size/1048576)+' MB). Paylaş / Galeriye kaydet ekranı açılsın mı?\n(Hayır: İndirilenler klasörüne kaydedilir)')){try{await navigator.share({files:[f]});return}catch(e){}}
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Video İndirilenler klasörüne kaydedildi',3000)};
   KMR.rec.start(1000);KMR.bas=Date.now();$('#kmKayit').classList.add('on');
@@ -4571,6 +4581,26 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&kesinti&&
   if(document.hidden){ytCaliyordu=src==='yt'&&!!ytPlaying;ytKes=false;return}
   if(ytKes){ytKes=false;ytCaliyordu=false;return}
   if(ytCaliyordu&&src==='yt'&&!ytPlaying&&prefs.kesintiDevam!==false&&ytP&&ytP.playVideo)setTimeout(()=>{try{if(!ytPlaying)ytP.playVideo()}catch(e){}},400);ytCaliyordu=false}catch(e){}})}
+
+/* 6.51 APK: telefonun kendi kamerası çekerken müziği durdurursa beklemeden sürdür. Kullanıcı durdurduysa, telefon ya da görüntülü görüşmede sürdürmez. */
+if(NATIVE&&window.Android.kameraCekiyor){
+  let ben=0,bekler='',den=[];const isaret=()=>{ben=Date.now();bekler=''};
+  {const _p=pause;pause=function(){isaret();return _p.apply(this,arguments)}}
+  {const _t=ytToggle;ytToggle=function(){if(ytPlaying)isaret();return _t.apply(this,arguments)}}
+  {const _y=ytPauseIfPlaying;ytPauseIfPlaying=function(){if(ytPlaying)isaret();return _y.apply(this,arguments)}}
+  const surdur=k=>{if(bekler!==k||src!==k)return;bekler='';try{if(k==='local'){if(audio.paused&&cur)play()}else if(!ytPlaying&&ytP)ytP.playVideo()}catch(e){}};
+  const kesildi=k=>{
+    if(prefs.kesintiDevam===false||Date.now()-ben<1500||!window.Android.arkada())return;
+    bekler=k;
+    [500,1500,3000].forEach(ms=>setTimeout(()=>{
+      if(bekler!==k||!window.Android.kameraCekiyor())return;
+      const n=Date.now();den=den.filter(x=>n-x<20000);if(den.length>=4)return; /* kamera ısrarla durduruyorsa çekişme; Tını'ya dönünce sürer */
+      den.push(n);surdur(k)},ms))};
+  audio.addEventListener('playing',()=>{if(bekler==='local')bekler=''});
+  audio.addEventListener('pause',()=>{if(src==='local'&&cur&&!audio.ended&&!doneLock)kesildi('local')});
+  {const _ys=ytState;ytState=function(e){const once=ytPlaying,r=_ys.apply(this,arguments);if(e&&e.data===1)bekler='';else if(e&&e.data===2&&once&&src==='yt')kesildi('yt');return r}}
+  {const _n=window.nativeBridgeEvent;window.nativeBridgeEvent=function(t){const r=_n.apply(this,arguments);if(t==='resume'&&bekler)setTimeout(()=>surdur(bekler),400);return r}}
+}
 
 /* ================= 4.1 ================= */
 /* --- Benzer adlı sanatçılar tek sanatçıda toplanır (Neşet Ertaş = NEŞET ERTAŞ = Neset Ertas = Neşet Ertaş feat. X) --- */

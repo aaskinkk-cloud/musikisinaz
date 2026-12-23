@@ -19,6 +19,11 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.51 (23.12.2026) — Video çekerken müzik (yeni APK gerekir)
+- **Tını'nın içindeki kamera APK'da açılıyor:** APK'da kamera ve mikrofon izni hiç tanımlı değildi, bu yüzden her zaman "izni verilmedi" diyordu. Artık ilk açılışta Android sorar.
+- **Telefonun kendi kamerası:** çekim müziği durdurursa Tını arka planda hemen sürdürür (yerel ve YouTube). Kendin durdurduysan ya da telefon / görüntülü görüşmedeysen sürdürmez. Anahtar: Ayarlar › Çalma › **Durdurulunca kendiliğinden sürdür**.
+- APK'da çekilen video Galeri'de **Tını** albümüne kaydedilir.
+
 ## 6.50 (16.12.2026) — Kitaplıkta toplu seçim: listeden kaldır / cihazdan sil
 - Kitaplıkta bir şarkıya **basılı tut** → seçim başlar. Üstte çubuk: **İptal · N seçili · Tümünü seç (Seçimi kaldır)** ve **Menü · Listeden kaldır · Cihazdan sil**.
 - Seçimdeyken satıra dokunmak seçer/bırakır (çalmaz). **Tümünü seç** o an listede görünen bütün şarkıları seçer (arama/sekme süzgecine göre).
