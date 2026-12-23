@@ -1536,7 +1536,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
 
   <div class="views">
     <section class="view active" id="v-lib" aria-label="Kitaplık">
-      <div class="search"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Şarkı, sanatçı veya albüm ara" autocomplete="off"></div>
+      <div class="search"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Şarkı, sanatçı veya albüm ara"></div>
       <div class="chips" id="libTabs" role="tablist">
         <button class="chip on" data-tab="songs">Şarkılar</button>
         <button class="chip" data-tab="albums">Albümler</button>
@@ -1573,7 +1573,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <button class="ib yk" id="ytBg" aria-label="YouTube uygulamasında arka planda çal (Premium)" title="YouTube uygulamasında çal"><svg class="ico"><use href="#i-yt"/></svg></button>
       </div>
       <div class="ytadd ytara">
-        <input id="ytQ" type="search" placeholder="Ara ya da bağlantı yapıştır" autocomplete="off" aria-label="YouTube'da ara ya da bağlantı ekle" enterkeyhint="search">
+        <input id="ytQ" type="search" placeholder="Ara ya da bağlantı yapıştır" aria-label="YouTube'da ara ya da bağlantı ekle" enterkeyhint="search">
         <button class="btn" id="ytPaste" aria-label="Panodan yapıştır"><svg class="ico"><use href="#i-paste"/></svg></button>
         <button class="btn primary" id="ytSearch" aria-label="Ara"><svg class="ico"><use href="#i-search"/></svg></button>
       </div>
@@ -1609,7 +1609,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
       <button class="btn" id="spApp" style="width:100%;margin:6px 0">Spotify uygulamasında aç · ekran kapalıyken de çalar</button>
       <div class="sphesap" id="spHesap"></div>
       <div class="ytadd">
-        <input id="spQ" type="search" placeholder="Spotify'da şarkı, sanatçı, albüm ara" autocomplete="off" aria-label="Spotify'da ara" enterkeyhint="search">
+        <input id="spQ" type="search" placeholder="Spotify'da şarkı, sanatçı, albüm ara" aria-label="Spotify'da ara" enterkeyhint="search">
         <button class="btn primary" id="spSearch"><svg class="ico"><use href="#i-search"/></svg>Ara</button>
       </div>
       <div class="ytres" id="spRes"></div>
@@ -1727,7 +1727,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.51 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.52 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -2983,7 +2983,7 @@ function webLinks(q){
 }
 function webSheet(prefill){
   openSheet('<h3>İnternette müzik ara</h3>'+
-    '<div class="search" style="margin-top:0">'+ico('search')+'<input id="oq" type="search" placeholder="Sanatçı, şarkı veya albüm" autocomplete="off" value="'+esc(prefill||'')+'"></div>'+
+    '<div class="search" style="margin-top:0">'+ico('search')+'<input id="oq" type="search" placeholder="Sanatçı, şarkı veya albüm" value="'+esc(prefill||'')+'"></div>'+
     '<div class="chips" id="omChips">'+OM.map(o=>'<button class="chip'+(o[0]===om?' on':'')+'" data-om="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+
     '<div class="muted small" id="omHint">'+OMHINT[om]+'</div>'+
     '<div class="weblinks" id="webLinks">'+webLinks(prefill)+'</div>'+
@@ -3286,7 +3286,7 @@ async function ytApiGet(q){
   if(!r.ok){
     const why=((d.error&&d.error.errors&&d.error.errors[0])||{}).reason||'';
     const msg=(d.error&&d.error.message)||'';
-    if(why==='quotaExceeded'||why==='dailyLimitExceeded')throw new Error('Günlük arama hakkı doldu (yaklaşık 100 arama). Yarın sıfırlanır.');
+    if(why==='quotaExceeded'||why==='dailyLimitExceeded')throw new Error('Günlük arama hakkı doldu (yaklaşık 50 arama). Yarın sıfırlanır.');
     if(/referer|referrer/i.test(msg+why))throw new Error('Anahtar bu adrese izin vermiyor. Google Cloud\'da web sitesi kısıtlamasına '+location.origin+'/* ekle.');
     if(why==='keyInvalid'||r.status===400)throw new Error('Anahtar geçersiz. Ayarlar\'da doğru kopyalandığını kontrol et.');
     if(/not been used|disabled/i.test(msg))throw new Error('Projede "YouTube Data API v3" etkin değil. Kitaplıktan etkinleştir.');
@@ -3310,10 +3310,53 @@ async function ytSearch(){
   if(!prefs.ytKey){keySheet();return}
   const box=$('#ytRes');box.innerHTML='<p class="muted small" style="padding:8px 4px">Aranıyor…</p>';
   if(SEC.mod==='res')secKapat();
-  try{ytResults=await ytApiGet(q)}catch(e){box.innerHTML='<p class="small" style="padding:8px 4px;color:var(--danger)">'+esc(e.message)+'</p>';return}
-  if(!ytResults.length){box.innerHTML='<p class="muted small" style="padding:8px 4px">Sonuç bulunamadı.</p>';return}
-  ytResCiz();
+  const no=++ytAraNo,alb=albumAra(q);ytAlb=[];
+  let R;try{R=await ytApiGet(q)}catch(e){if(no!==ytAraNo)return;ytResults=[];box.innerHTML='<p class="small" style="padding:8px 4px;color:var(--danger)">'+esc(e.message)+'</p>';return}
+  /* 6.52: albümler sonuçlarla birlikte ve en üstte gelsin; albüm araması uzarsa şarkılar bekletilmez */
+  const A=await Promise.race([alb,new Promise(r=>setTimeout(r,2500,null))]);
+  if(no!==ytAraNo)return;
+  ytResults=R;ytAlb=A||[];
+  const ciz=()=>{ytResCiz();if(!ytResults.length&&!ytAlb.length)box.innerHTML='<p class="muted small" style="padding:8px 4px">Sonuç bulunamadı.</p>'};
+  ciz();
+  if(!A)alb.then(x=>{if(no===ytAraNo&&x.length){ytAlb=x;ciz()}});
 }
+/* --- 6.52: aramada albüm önce — bütün şarkılarıyla; dokununca liste açılır, istenenler seçilip eklenir --- */
+let ytAlb=[],ytAraNo=0;
+const albAd=t=>String(t||'').replace(/^Album\s*-\s*/i,'').trim();
+async function albumAra(q){
+  const ws=aramaSoz(q);if(!ws.length||/\b(liste|listesi|playlist)\b/i.test(q))return [];
+  const anah=ws.join(' '),K=store.get('albAra',{})||{},GUN30=30*864e5;
+  if(K[anah]&&Date.now()-K[anah].t<GUN30)return K[anah].A;
+  try{
+    const d=await ytJson('search?part=snippet&type=playlist&maxResults=15&q='+encodeURIComponent(/alb[uü]m/i.test(q)?q:q+' albüm'));
+    const L=(d.items||[]).map(x=>{const s_=x.snippet||{};return {pl:x.id&&x.id.playlistId,title:decodeHtml(s_.title),kanal:decodeHtml(s_.channelTitle).replace(/ - Topic$/,''),foto:s_.thumbnails&&s_.thumbnails.default&&s_.thumbnails.default.url||''}}).filter(x=>x.pl);
+    /* önce YouTube'un resmî albümleri (OLAK5uy_), sonra adında "albüm" geçen listeler */
+    const resmi=x=>/^OLAK5uy_/.test(x.pl),aday=L.filter(resmi).concat(L.filter(x=>!resmi(x)&&/alb[uü]m/i.test(x.title))).slice(0,5);
+    const dolu=await Promise.all(aday.map(async c=>{
+      const S=await ytListeOge(c.pl);if(S.length<2||S.length>80)return null;
+      /* aranan sözcüklerin hepsi albümün adında/sanatçısında ya da içindeki tek bir şarkıda geçmeli */
+      if(!S.some(y=>{const m=fold(c.title+' '+c.kanal+' '+y.title+' '+y.author);return ws.every(w=>m.indexOf(w)>=0)}))return null;
+      const say={};S.forEach(y=>{if(y.author)say[y.author]=(say[y.author]||0)+1});const en=Object.keys(say).sort((a,b)=>say[b]-say[a])[0];
+      return {pl:c.pl,ad:albAd(c.title),sanatci:en&&say[en]>=S.length/2?en:(resmi(c)?'':c.kanal),foto:c.foto,L:S}}));
+    const gor=new Set(),A=dolu.filter(a=>{if(!a)return false;const k=fold(a.ad)+'|'+a.L.length;if(gor.has(k))return false;gor.add(k);return true}).slice(0,3);
+    K[anah]={t:Date.now(),A};Object.keys(K).sort((a,b)=>K[b].t-K[a].t).slice(40).forEach(k=>delete K[k]);store.set('albAra',K);
+    return A;
+  }catch(e){return []}
+}
+function ytAlbHTML(){return '<div class="sh" style="margin-top:6px"><h2 style="font-size:16px">Albümler</h2><span class="muted small">'+ytAlb.length+'</span>'+(ytResults.length?'':'<button class="btn sm" data-rclose="1" style="margin-left:auto">Kapat</button>')+'</div>'+ytAlb.map((a,i)=>
+  '<div class="row" data-ralb="'+i+'" role="button" tabindex="0" style="grid-template-columns:56px minmax(0,1fr) auto"><div class="thumb yt" style="background:#111">'+(a.foto?'<img src="'+esc(a.foto)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div>'+
+  '<div style="min-width:0"><div class="t"><span class="tag">'+ico('list')+'Albüm</span>'+esc(a.ad)+'</div><div class="s">'+(a.sanatci?esc(a.sanatci)+' · ':'')+a.L.length+' şarkı</div></div>'+
+  '<button class="btn sm">Şarkıları seç</button></div>').join('')}
+async function ytAlbAc(i){
+  const a=ytAlb[i];if(!a)return;
+  const var_=new Set(P.yt.filter(x=>x.vid&&!x.gec).map(x=>x.vid));
+  const sec=await secimSheet('Albüm: '+a.ad,(a.sanatci?esc(a.sanatci)+' · ':'')+a.L.length+' şarkı. Eklemek istediklerini işaretle.',
+    a.L.map((y,k)=>({v:y.vid,ad:(k+1)+'. '+(y.title||'Şarkı'),not:var_.has(y.vid)?'listede':'',sec:false,kal:var_.has(y.vid)})),'Seçilenleri ekle');
+  if(!sec)return;if(!sec.length){toast('Şarkı seçilmedi');return}
+  const S_=new Set(sec);P.yt.forEach(x=>{if(x.gec&&S_.has(x.vid))delete x.gec}); /* dinlenmekte olan geçici kayıt kalıcı olur */
+  albumEkle(a,null,S_)}
+$('#ytRes').addEventListener('click',e=>{if(e.target.closest('[data-rclose]')){ytAlb=[];ytAraNo++;return}
+  const r=e.target.closest('[data-ralb]');if(!r)return;e.stopPropagation();ytAlbAc(+r.dataset.ralb)},true);
 function ytResCiz(){const box=$('#ytRes');if(!box)return;if(!ytResults.length){box.innerHTML='';return}
   box.innerHTML='<div class="sh" style="margin-top:6px"><h2 style="font-size:16px">Arama sonuçları</h2><span class="muted small">'+ytResults.length+'</span><button class="btn sm" data-rsec="1" style="margin-left:auto">Seç</button><button class="btn sm" data-rclose="1">Kapat</button></div>'+ytResults.map((x,i)=>
     '<div class="row'+(SEC.mod==='res'&&SEC.res.has(i)?' sel':'')+'" data-ri="'+i+'" role="button" tabindex="0"><div class="thumb yt" style="background:#111">'+(x.thumb?'<img src="'+esc(x.thumb)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div>'+
@@ -5141,6 +5184,8 @@ function ytUyar(q,x){const ws=aramaSoz(q);if(!ws.length)return true;const tk=fol
 {const _ag=ytApiGet;ytApiGet=async function(q){const r=await _ag.apply(this,arguments);const uy=r.filter(x=>ytUyar(q,x)),di=r.filter(x=>!ytUyar(q,x));ytDiger=uy.length?di:[];return uy.length?uy:r}}
 {const _rc=ytResCiz;ytResCiz=function(){_rc.apply(this,arguments);const box=$('#ytRes');if(box&&ytDiger.length&&ytResults.length)box.insertAdjacentHTML('beforeend','<button class="btn sm" data-ydiger="1" style="margin:8px 4px">Diğer sonuçları da göster ('+ytDiger.length+') — aradığın sözcüklerin hepsi geçmeyenler</button>')}}
 $('#ytRes').addEventListener('click',e=>{if(!e.target.closest('[data-ydiger]'))return;e.stopPropagation();ytResults=ytResults.concat(ytDiger);ytDiger=[];ytResCiz()},true);
+/* 6.52: albümler sonuçların üstünde */
+{const _rc=ytResCiz;ytResCiz=function(){_rc.apply(this,arguments);const box=$('#ytRes');if(box&&ytAlb.length)box.insertAdjacentHTML('afterbegin',ytAlbHTML())}}
 /* --- 5.4: Bilgisayarda Tını küçültülünce / arkada kalınca YouTube'dan çalan şarkı YouTube Music'te (görev çubuğundaki) kaldığı yerden sürer --- */
 const MASA=!NATIVE&&!IS_ANDROID&&!/Mobi|iPhone|iPad/i.test(navigator.userAgent||'')&&!!(window.matchMedia&&matchMedia('(pointer:fine)').matches);
 let ytmT=0,ytmOldu=0;
@@ -5211,7 +5256,7 @@ function waKur(){
    '<section class="waw" id="waPl"><header class="wat"><i class="ln"></i><b>TINI ÇALMA LİSTESİ</b><i class="ln"></i></header>'+
     '<div class="wa-liste"><div class="wa-list" id="waList"></div><div class="wa-asan" id="waAsan" aria-label="Listeyi kaydır"><i></i></div></div>'+
     '<div class="wa-plbar" id="waBar"><button class="wa-tg n" data-wa="ej">+ EKLE</button><button class="wa-tg n" data-wa="ara">ARA</button><button class="wa-tg n" data-wa="hep">TÜMÜ</button><button class="wa-tg n" data-wa="sec">SEÇ</button>'+
-    '<input class="wa-q a" id="waQ" type="search" placeholder="Listede ara…" autocomplete="off"><button class="wa-tg a" data-wa="arakapa" aria-label="Aramayı kapat">✕</button>'+
+    '<input class="wa-q a" id="waQ" type="search" placeholder="Listede ara…"><button class="wa-tg a" data-wa="arakapa" aria-label="Aramayı kapat">✕</button>'+
     '<button class="wa-tg s on" data-wa="islem" id="waSecN">İŞLEM</button><button class="wa-tg s" data-wa="hepsec">TÜMÜNÜ SEÇ</button><button class="wa-tg s" data-wa="bitti">BİTTİ</button>'+
     '<span class="wa-tot" id="waTot">0:00/0:00</span></div></section>'+
   '</div><div class="wa-ipucu">Klasik görünüm · aynı kitaplık ve kuyruk<br><button id="waGeri">Modern görünüme dön</button></div>';
@@ -5890,13 +5935,8 @@ function ytmYerlestir(k){
   else if(hedef&&once&&k.nextSibling!==once&&k!==once)hedef.insertBefore(k,once)}
 function ytmAkor(ic,alt){const ac=!!store.get('ytmAk',false);
   return '<button class="ytm-akor" data-ytm="akor" aria-expanded="'+ac+'">'+ico('yt')+'<span><b>'+(YTM.kanal?'YouTube Music · '+esc(YTM.kanal.ad):'YouTube Music hesabı')+'</b><small>'+alt+'</small></span>'+ico('down','ok')+'</button>'+(ac?'<div class="ytm-ic">'+ic+'</div>':'')}
-function ytmCiz(){
-  const k=$('#ytmKut');if(!k)return;ytmYerlestir(k);
-  const idVar=/^[\w.-]+\.apps\.googleusercontent\.com$/.test(String(prefs.ytmId||''));
-  if(!YTM.kanal){
-    k.innerHTML=ytmAkor('<div class="ytm-kart ytm-giris"><div class="ytm-logo">'+ico('yt')+'</div><div style="min-width:0"><b>YouTube Music hesabım</b><span class="muted small">Beğendiklerin, kendi listelerin (gizli ve liste dışı dahil), aboneliklerin ve yüklediklerin Tını’da.</span></div>'+
-      '<button class="btn primary sm" data-ytm="bag">'+(idVar?'Google ile bağlan':'Kur ve bağlan')+'</button></div>','İsteğe bağlı · Google hesabıyla gizli listeler ve beğeniler');return}
-  const bag=ytmBagli(),sek=[['begen','Beğendiklerim'],['liste','Listelerim'],['abone','Sanatçılar'],['yukle','Yüklediklerim']];
+/* 6.52: gövde ayrı üretilir; arama yazılırken yalnız gövde yenilenir (kutu yeniden kurulunca klavyenin yazmakta olduğu harf / sesli yazma kayboluyordu) */
+function ytmGovde(){
   let govde='';
   if(ytmAcik){govde='<button class="back" data-ytm="geri">'+ico('back')+esc(ytmListeAdi(ytmAcik))+'</button>'+ytmParcaHTML(ytmAcik)}
   else if(ytmSek==='begen')govde=ytmParcaHTML(ytmLikes());
@@ -5905,11 +5945,19 @@ function ytmCiz(){
     govde=L.length?'<div class="ytm-grid">'+L.map(l=>'<button class="ytm-pl" data-ytmpl="'+esc(l.id)+'"><span class="ytm-kap">'+(l.foto?'<img src="'+esc(l.foto)+'" alt="" loading="lazy">':ico('list'))+(YTM_GIZ[l.giz]?'<i>'+YTM_GIZ[l.giz]+'</i>':'')+'</span><b>'+esc(l.ad)+'</b><small>'+l.adet+' video'+(P.yt.some(x=>x.kay==='ytm:'+l.id)?' · Listem’de':'')+'</small></button>').join('')+'</div>':'<p class="muted small ytm-bos">'+(q?'Eşleşen liste yok.':'Hesabında oluşturduğun liste yok.')+'</p>'}
   else{const q=fold(ytmQ.trim()),L=YTM.abone.filter(a=>!q||fold(a.ad).indexOf(q)>=0);
     govde=L.length?'<div class="ytm-ab">'+L.map(a=>'<button data-ytmab="'+esc(a.id)+'"><span>'+(a.foto?'<img src="'+esc(a.foto)+'" alt="" loading="lazy">':esc(initial(a.ad)))+'</span><b>'+esc(a.ad)+'</b></button>').join('')+'</div>':'<p class="muted small ytm-bos">Abone olduğun kanal yok.</p>'}
+  return govde}
+function ytmCiz(){
+  const k=$('#ytmKut');if(!k)return;ytmYerlestir(k);
+  const idVar=/^[\w.-]+\.apps\.googleusercontent\.com$/.test(String(prefs.ytmId||''));
+  if(!YTM.kanal){
+    k.innerHTML=ytmAkor('<div class="ytm-kart ytm-giris"><div class="ytm-logo">'+ico('yt')+'</div><div style="min-width:0"><b>YouTube Music hesabım</b><span class="muted small">Beğendiklerin, kendi listelerin (gizli ve liste dışı dahil), aboneliklerin ve yüklediklerin Tını’da.</span></div>'+
+      '<button class="btn primary sm" data-ytm="bag">'+(idVar?'Google ile bağlan':'Kur ve bağlan')+'</button></div>','İsteğe bağlı · Google hesabıyla gizli listeler ve beğeniler');return}
+  const bag=ytmBagli(),sek=[['begen','Beğendiklerim'],['liste','Listelerim'],['abone','Sanatçılar'],['yukle','Yüklediklerim']];
   k.innerHTML=ytmAkor('<div class="ytm-kart">'+
     '<div class="ytm-ses">'+ico('vol')+'<input type="range" id="ytmSes" min="0" max="100" value="'+(prefs.vol==null?80:prefs.vol)+'" aria-label="Ses"><button class="ib'+(ytmYuk?' don':'')+'" data-ytm="esitle" aria-label="Eşitle" title="'+(bag?'Eşitle':'Bağlan ve eşitle')+'">'+ico('repeat')+'</button><button class="ib" data-ytm="menu" aria-label="Hesap seçenekleri">'+ico('more')+'</button></div>'+
     '<div class="chips ytm-sek">'+sek.map(s=>'<button class="chip'+(!ytmAcik&&ytmSek===s[0]?' on':'')+'" data-ytmsek="'+s[0]+'">'+s[1]+'</button>').join('')+'</div>'+
-    '<div class="search ytm-ara">'+ico('search')+'<input id="ytmQ" type="search" placeholder="Kitaplığımda ara" value="'+esc(ytmQ)+'" autocomplete="off"></div>'+
-    '<div class="ytm-govde">'+govde+'</div></div>',(ytmYuk?'Eşitleniyor…':(bag?'Bağlı':'Kopyadan')+' · eşitleme '+ytmZaman(YTM.t)))}
+    '<div class="search ytm-ara">'+ico('search')+'<input id="ytmQ" type="search" placeholder="Kitaplığımda ara" value="'+esc(ytmQ)+'"></div>'+
+    '<div class="ytm-govde">'+ytmGovde()+'</div></div>',(ytmYuk?'Eşitleniyor…':(bag?'Bağlı':'Kopyadan')+' · eşitleme '+ytmZaman(YTM.t)))}
 async function ytmAc(id,ad){ytmAcik=id;ytmAcikAd=ad||'';ytmGoster=200;ytmCiz();
   if(!YTM.icerik[id]&&ytmBagli()){try{await ytmListeYukle(id)}catch(e){toast(e.message==='BAG'?'Bağlantı süresi doldu — Bağlan':'Yüklenemedi: '+e.message)}ytmCiz()}}
 async function ytmSekmeYukle(){if(ytmYuk)return;const id=ytmSek==='begen'?ytmLikes():ytmSek==='yukle'?(YTM.kanal&&YTM.kanal.uploads):'';
@@ -5941,7 +5989,7 @@ $('#ytmKut').addEventListener('click',e=>{
   else if(k==='geri'){ytmAcik=null;ytmCiz()}else if(k==='daha'){ytmGoster+=300;ytmCiz()}
   else if(aktif&&k==='cal')ytmCal(aktif,null,false);else if(aktif&&k==='karis')ytmCal(aktif,null,true);else if(aktif&&k==='ekle')ytmEkle(aktif)});
 $('#ytmKut').addEventListener('input',e=>{
-  if(e.target.id==='ytmQ'){ytmQ=e.target.value;const pos=e.target.selectionStart;ytmCiz();const q=$('#ytmQ');if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}}
+  if(e.target.id==='ytmQ'){ytmQ=e.target.value;const g=$('#ytmKut .ytm-govde');if(g)g.innerHTML=ytmGovde()}
   else if(e.target.id==='ytmSes'){const v=$('#vol');if(v){v.value=e.target.value;v.dispatchEvent(new Event('input'))}}});
 {const _sv=showView;showView=function(v){const r=_sv.apply(this,arguments);if(v==='yt'){try{ytmCiz();ytmSekmeYukle()}catch(e){}}return r}}
 /* acilis seçenekleri: araç bağlantısıyla açılışta da YT Music */

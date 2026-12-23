@@ -19,6 +19,12 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.52 (23.12.2026) — YouTube aramasında albüm önce; arama kutularında klavye düzeltmesi
+- **Albümler en üstte:** YouTube aramasında, bulunabilirse albüm bütün şarkılarıyla sonuçların üstünde gelir. **Şarkıları seç** → liste açılır, yalnız işaretlenenler eklenir (Tümünü seç de var).
+- Albüm araması ayrı bir istek kullanır: günlük yeni arama hakkı yaklaşık 100'den 50'ye iner. Bulunan albüm 30 gün hatırlanır; aynı arama tekrarında ek istek gitmez.
+- **Arama kutuları (Kitaplık, YouTube, Spotify, klasik, web araması):** klavyeye "öneri verme" bildiren ayar kaldırıldı.
+- **YouTube Music › Kitaplığımda ara:** kutu her harfte yeniden kurulduğu için Türkçe harfler bozuluyordu ("ş" → "şşa…"); artık yalnız liste yenilenir.
+
 ## 6.51 (23.12.2026) — Video çekerken müzik (yeni APK gerekir)
 - **Tını'nın içindeki kamera APK'da açılıyor:** APK'da kamera ve mikrofon izni hiç tanımlı değildi, bu yüzden her zaman "izni verilmedi" diyordu. Artık ilk açılışta Android sorar.
 - **Telefonun kendi kamerası:** çekim müziği durdurursa Tını arka planda hemen sürdürür (yerel ve YouTube). Kendin durdurduysan ya da telefon / görüntülü görüşmedeysen sürdürmez. Anahtar: Ayarlar › Çalma › **Durdurulunca kendiliğinden sürdür**.
