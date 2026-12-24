@@ -19,6 +19,10 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.53 (24.12.2026) — Çal/durdur ve süre çubuğu ikon renginde (MYT görünümü)
+- **Çal/durdur:** beyaz daire kalktı; işaret diğer düğmelerle aynı renkte, boyutu aynı. Alt oynatıcıda (Kitaplık, YouTube), YouTube videosunun altında ve büyük çalma ekranında geçerli.
+- **Süre çubuğu:** çizgi inceldi (6 → 3 px), tutamak küçük yuvarlak oldu; ikisi de ikon renginde. Dokunma alanı aynı. Afiş görünümü değişmedi.
+
 ## 6.52 (23.12.2026) — YouTube aramasında albüm önce; arama kutularında klavye düzeltmesi
 - **Albümler en üstte:** YouTube aramasında, bulunabilirse albüm bütün şarkılarıyla sonuçların üstünde gelir. **Şarkıları seç** → liste açılır, yalnız işaretlenenler eklenir (Tümünü seç de var).
 - Albüm araması ayrı bir istek kullanır: günlük yeni arama hakkı yaklaşık 100'den 50'ye iner. Bulunan albüm 30 gün hatırlanır; aynı arama tekrarında ek istek gitmez.
