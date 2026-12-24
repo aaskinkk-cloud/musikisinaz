@@ -19,6 +19,12 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.55 (24.12.2026) — Düz oynatıcı düğmeleri, tam yuvarlak çal/durdur (MYT görünümü)
+- **Çal/durdur:** iç renk ve çevre çizgisi seçili tema renginin bir iki tık açık tonu; beyaz/koyu çizgi kalktı.
+- **Oval sorunu:** dar ekranda satır sığmayınca yalnız çal düğmesi sıkışıyordu; artık sıkışmaz, kenar payı daralır (300–412 px genişlikte denendi).
+- **Diğer düğmeler düz:** alt oynatıcıda ve büyük çalma ekranında arkalarındaki açık renkli bant kaldırıldı; dokununca açık zemin kalmaz.
+- **Kırmızı YouTube simgeleri** (video altı ve alt oynatıcı) diğer simgelerle aynı renkte.
+
 ## 6.54 (24.12.2026) — Çal/durdur yeniden yuvarlak (MYT görünümü)
 - Düğmenin çevresinde ikon renginde tek ince çizgi, içinde sayfa renginin hafif açığı var; sayfa rengi değişince o da değişir. Boyutlar aynı.
 - Alt oynatıcıda (Kitaplık, YouTube), YouTube videosunun altında ve büyük çalma ekranında geçerli. Afiş görünümü değişmedi.

@@ -5,3 +5,5 @@
 - 07.12.2026 · "Yayında" demeden önce GitHub Pages yayınının bittiği kontrol edilir (`gh api repos/aaskinkk-cloud/musikisinaz/actions/runs`). Sırada bekliyorsa bunu açıkça söyle. (Kullanıcı uygulamada eski sürümü gördü.)
 - 11.12.2026 · Yeri belirsiz arayüz isteğinde (ör. "boşluğa simge") ekran görüntüsündeki tüm durumlar (yerel / YouTube çalarken) kontrol edilir, çakışma varsa seçenekli sorulur.
 - 24.12.2026 · Renk/biçim değişikliği istenince düğme ve işaret boyutlarına dokunulmaz; boyut ancak açıkça istenirse değişir. (Örnekte çal/durdur işareti büyütülmüştü, kullanıcı "boyut aynı kalsın" dedi.)
+- 24.12.2026 · Oynatıcı düzeni 412 px'e ek olarak 300–320 px genişlikte de denenir: kullanıcının telefonunda büyük ekran/yazı ayarıyla sayfa yaklaşık 317 px. Yuvarlak düğmeye `flex:none` verilir, yoksa ovalleşir.
+- 24.12.2026 · Renkli bant üzerinde kırmızı simge kullanılmaz (simgeler `--myt-on`); vurgu çizgileri tema renginin bir iki tık açık tonu olur, tam beyaz/siyah değil. Düğme arkasına kabartma/açık bant konmaz.
