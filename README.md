@@ -19,6 +19,10 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.54 (24.12.2026) — Çal/durdur yeniden yuvarlak (MYT görünümü)
+- Düğmenin çevresinde ikon renginde tek ince çizgi, içinde sayfa renginin hafif açığı var; sayfa rengi değişince o da değişir. Boyutlar aynı.
+- Alt oynatıcıda (Kitaplık, YouTube), YouTube videosunun altında ve büyük çalma ekranında geçerli. Afiş görünümü değişmedi.
+
 ## 6.53 (24.12.2026) — Çal/durdur ve süre çubuğu ikon renginde (MYT görünümü)
 - **Çal/durdur:** beyaz daire kalktı; işaret diğer düğmelerle aynı renkte, boyutu aynı. Alt oynatıcıda (Kitaplık, YouTube), YouTube videosunun altında ve büyük çalma ekranında geçerli.
 - **Süre çubuğu:** çizgi inceldi (6 → 3 px), tutamak küçük yuvarlak oldu; ikisi de ikon renginde. Dokunma alanı aynı. Afiş görünümü değişmedi.
