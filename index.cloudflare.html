@@ -1006,9 +1006,14 @@ body.wa-on .toast{z-index:62}
 /* 6.50 kitaplık seçim çubuğu */
 .lsec{position:sticky;top:0;z-index:5;display:flex;flex-direction:column;gap:6px;padding:8px 10px;margin:0 0 6px;border-radius:14px;background:var(--raise,var(--surface));border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .lsec[hidden]{display:none}
-.lsec-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.lsec-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+/* işlem düğmeleri: yazı kesilmez, sığmazsa satır sağa sola kayar (kenar solması devamı olduğunu gösterir) */
+.lsec-k{display:flex;gap:8px;margin-inline:-10px;padding-inline:10px 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y;-webkit-mask:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 16px),transparent);mask:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 16px),transparent)}
+.lsec-k::-webkit-scrollbar{display:none}
+.lsec-k .btn{flex:1 0 auto}
 .lsec-r b{text-align:center;font-size:14px}
-.lsec .btn{justify-content:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:8px}
+.lsec .btn{justify-content:center;white-space:nowrap;padding-inline:12px;gap:7px}
+.lsec .btn .ico{width:17px;height:17px;flex:none}
 .lsec .btn:disabled{opacity:.4}
 .lsec .btn.danger{color:var(--danger)}
 #libBody.secim .row[data-id] .thumb{position:relative;outline:2px dashed color-mix(in srgb,var(--muted) 60%,transparent);outline-offset:1px}
@@ -1746,7 +1751,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.58 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.59 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -6170,7 +6175,7 @@ async function ytGrupYenile(k,btn){
   const LS=new Set();let lsAcik=false,lsOnay=0;
   const lb0=$('#libBody');
   lb0.insertAdjacentHTML('beforebegin','<div class="lsec" id="libSec" hidden><div class="lsec-r"><button class="btn sm" data-ls="iptal">'+ico('close')+'İptal</button><b id="libSecN">0 seçili</b><button class="btn sm" data-ls="hepsi">Tümünü seç</button></div>'+
-    '<div class="lsec-r"><button class="btn sm" data-ls="menu">'+ico('more')+'Menü</button><button class="btn sm" data-ls="kaldir">'+ico('list')+'Listeden kaldır</button><button class="btn sm danger" data-ls="sil">'+ico('trash')+'Cihazdan sil</button></div></div>');
+    '<div class="lsec-k" data-noswipe><button class="btn sm" data-ls="menu">'+ico('more')+'Menü</button><button class="btn sm" data-ls="kaldir">'+ico('list')+'Listeden kaldır</button><button class="btn sm danger" data-ls="sil">'+ico('trash')+'Cihazdan sil</button></div></div>');
   function lsCiz(){const v=new Set([...lb0.querySelectorAll('.row[data-id]')].map(r=>r.dataset.id));
     for(const id of [...LS])if(!byId.has(id))LS.delete(id);
     lb0.querySelectorAll('.row[data-id]').forEach(r=>r.classList.toggle('sel',lsAcik&&LS.has(r.dataset.id)));
@@ -6196,7 +6201,9 @@ async function ytGrupYenile(k,btn){
       tm=setTimeout(()=>{yut=1;try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}if(lsAcik){const id=r.dataset.id;LS.has(id)?LS.delete(id):LS.add(id);lsCiz()}else lsBasla(r.dataset.id)},480)});
     ['pointerup','pointercancel','pointerleave'].forEach(v=>lb.addEventListener(v,()=>clearTimeout(tm)));
     lb.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10)clearTimeout(tm)});
-    lb.addEventListener('click',e=>{if(yut){yut=0;e.stopPropagation();e.preventDefault()}},true);
+    /* basılı tutunca çubuk parmağın altına açılır; parmak kalkarken oluşan dokunuş İptal'e ya da satıra gitmesin diye belge düzeyinde yutulur */
+    document.addEventListener('pointerdown',()=>{yut=0},true);
+    document.addEventListener('click',e=>{if(yut){yut=0;e.stopPropagation();e.preventDefault()}},true);
     lb.addEventListener('contextmenu',e=>{if(e.target.closest('.row[data-id]'))e.preventDefault()})}
 
   /* --- tam ekran (Kitaplık ve YouTube): başlık ve sekmeler gizlenir; aynı düğmeyle geri gelir --- */

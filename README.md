@@ -19,6 +19,10 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.59 (25.12.2026) — Seçim çubuğu düğmeleri kesilmez
+- Kitaplıkta çoklu seçimde Menü · Listeden kaldır · Cihazdan sil düğmeleri yazısı kadar geniş; sığmazsa satır sağa sola kayar. Bu satırı kaydırmak sekme değiştirmez.
+- Basılı tutarak seçimi başlatınca parmağı kaldırmak seçimi bozmaz, çubuğu kapatmaz.
+
 ## 6.58 (25.12.2026) — Çalan satır açık tonda (MYT görünümü)
 - Çalan şarkının zemini karışık çal düğmesindeki açık tema tonunda; üstteki ve alttaki çizgi 1 px ve zeminden iki tık koyu. Kitaplık, Kuyruk ve YouTube listesinde aynı.
 
