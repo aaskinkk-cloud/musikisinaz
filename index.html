@@ -1361,7 +1361,22 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 :root[data-theme="myt"] #v-yt .row.yr .t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:500 16px/1.3 var(--f-body);color:var(--fg)}
 :root[data-theme="myt"] #v-yt .row.yr .s{font-size:13.5px;margin-top:2px}
 :root[data-theme="myt"] #v-yt .row.yr.cur .t{color:var(--myt-t)}
+/* çalan şarkı: tema renginde satır, üstte ve altta bir tık koyu ince çizgi, hareketli ekolayzır */
+:root[data-theme="myt"] #libBody .row.cur:not(.yr),:root[data-theme="myt"] #queueBody .row.cur:not(.yr){background:var(--myt)!important;box-shadow:inset 0 2px 0 var(--myt-dd),inset 0 -2px 0 var(--myt-dd)!important}
+:root[data-theme="myt"] #libBody .row.cur:not(.yr)>div:not(.thumb),:root[data-theme="myt"] #queueBody .row.cur:not(.yr)>div:not(.thumb){color:var(--myt-on);font-weight:600}
+:root[data-theme="myt"] #libBody .row.cur:not(.yr) .d,:root[data-theme="myt"] #queueBody .row.cur:not(.yr) .d,:root[data-theme="myt"] #queueBody .row.cur:not(.yr) .more{color:var(--myt-on);opacity:.85}
+:root[data-theme="myt"] #libBody .row.cur:not(.yr) .thumb::before,:root[data-theme="myt"] #queueBody .row.cur:not(.yr) .thumb::before{background:var(--myt-on)}
+:root[data-theme="myt"] #libBody .row.cur:not(.yr) .bars i,:root[data-theme="myt"] #queueBody .row.cur:not(.yr) .bars i{background:var(--myt-on)}
+:root[data-theme="myt"] #v-yt .row.yr.cur{background:var(--myt);box-shadow:inset 0 2px 0 var(--myt-dd),inset 0 -2px 0 var(--myt-dd);border-radius:0}
+:root[data-theme="myt"] #v-yt .row.yr.cur .t,:root[data-theme="myt"] #v-yt .row.yr.cur .s,:root[data-theme="myt"] #v-yt .row.yr.cur .more,:root[data-theme="myt"] #v-yt .row.yr.cur .ysil,:root[data-theme="myt"] #v-yt .row.yr.cur .tut{color:var(--myt-on)}
+:root[data-theme="myt"] #v-yt .row.yr.cur .bars i{background:#fff}
+:root[data-theme="myt"] .app.playing .row.cur:not(.yr) .bars i,:root[data-theme="myt"] .app.ytplaying #v-yt .row.yr.cur .bars i{animation:mytBar 1.1s ease-in-out infinite}
+:root[data-theme="myt"] .row.cur .bars i:nth-child(1){animation-duration:.9s!important}:root[data-theme="myt"] .row.cur .bars i:nth-child(2){animation-duration:1.25s!important}:root[data-theme="myt"] .row.cur .bars i:nth-child(3){animation-duration:1.05s!important}
+@keyframes mytBar{0%,100%{transform:scaleY(.3)}25%{transform:scaleY(.95)}50%{transform:scaleY(.5)}75%{transform:scaleY(1)}}
 :root[data-theme="myt"] #v-yt .ysil{width:22px;height:22px;font-size:10px}
+/* taşıma tutamağı ile ✕ yan yana (satır soldan 8px taştığı için tutamak içeri alınır) */
+:root[data-theme="myt"] #v-yt .row.yr.sirali:has(.ysil){padding-left:25px;gap:6px}
+:root[data-theme="myt"] #v-yt .row.yr.sirali:has(.ysil)>.tut{left:8px;width:16px}
 :root[data-theme="myt"] #v-yt .row.yr .more{width:30px;height:30px}
 :root[data-theme="myt"] #v-yt .ytbas h2,:root[data-theme="myt"] #v-yt .sh h2{color:var(--myt-t)}
 /* EQ ve ayar sayfaları ana renge uyar */
@@ -1733,7 +1748,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.56 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.57 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -5537,6 +5552,25 @@ function waAyarCiz(){const c=$('#waAcOn');if(c)c.checked=!!prefs.waAc}
 /* --- 6.1: sanatçı fotoğrafları — liste her çizildiğinde eksikler sırayla bulunur --- */
 {const _rl=renderLib;renderLib=function(){const r=_rl.apply(this,arguments);try{srSira()}catch(e){}return r}}
 {const _ut=UI.track;UI.track=function(){const r=_ut.apply(this,arguments);try{srSira()}catch(e){}return r}}
+/* 6.57: çalan şarkı listede hep görünür — şarkı değişince, sekmeye ve uygulamaya dönünce satır ekrana getirilir.
+   Parmakla gezilirken (son 8 sn), arama, çoklu seçim ya da açık menü varken liste yerinden oynatılmaz. */
+(function(){let son=0,eski='',t=0;
+  ['touchstart','touchmove','wheel','pointerdown'].forEach(k=>document.addEventListener(k,e=>{if(e.target&&e.target.closest&&e.target.closest('#v-lib,#v-yt,#v-queue'))son=Date.now()},{passive:true,capture:true}));
+  const satir=()=>{const v=document.getElementById('v-'+ui.view);if(!v||!/^(lib|yt|queue)$/.test(ui.view))return null;const r=[...v.querySelectorAll('.row.cur')].find(x=>x.getClientRects().length);return r?[v,r]:null};
+  const git=(zorla,yumusak)=>{try{
+    if(document.hidden||(!zorla&&Date.now()-son<8000))return;
+    if($('#sheet').classList.contains('open')||document.querySelector('.secim')||(ui.view==='lib'&&ui.q))return;
+    const x=satir();if(!x)return;const [v,r]=x,a=v.getBoundingClientRect(),b=r.getBoundingClientRect();
+    let ust=a.top+60;v.querySelectorAll('.ytslot,.libbar,.ytctl').forEach(e=>{if(getComputedStyle(e).position==='sticky'){const q=e.getBoundingClientRect();if(q.height)ust=Math.max(ust,a.top+q.height+8)}}); /* üstte sabit duran oynatıcı/araç çubuğu satırı örtmesin */
+    if(b.top>=ust&&b.bottom<=a.bottom-20)return;
+    v.scrollTo({top:Math.max(0,v.scrollTop+b.top-ust-Math.max(0,a.bottom-ust-b.height)/2),behavior:yumusak?'smooth':'auto'})}catch(e){}};
+  const iste=(z,y,ms)=>{clearTimeout(t);t=setTimeout(()=>git(z,y),ms)};
+  const bak=()=>{const k=carIsYT()?'y'+ytCur:'l'+(cur?cur.id:'');if(k===eski)return;eski=k;iste(false,true,250)};
+  setInterval(bak,700);
+  {const _sv=showView;showView=function(){const r=_sv.apply(this,arguments);iste(true,false,120);return r}}
+  ['np','ytnp'].forEach(id=>{const n=document.getElementById(id);if(!n)return;let a=false;new MutationObserver(()=>{const y=n.classList.contains('open');if(a&&!y)iste(true,false,60);a=y}).observe(n,{attributes:true,attributeFilter:['class']})});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)iste(true,false,200)});
+})();
 {const _uq=UI.queue;UI.queue=function(){const r=_uq.apply(this,arguments);try{srSira()}catch(e){}return r}}
 window.addEventListener('online',()=>srSira());
 /* --- 5.6: Kuyruk / Spotify sekmesini gizle (varsayılan gizli) --- */
@@ -6062,7 +6096,7 @@ async function ytGrupYenile(k,btn){
 
   /* --- alt çalar: kuyruk, büyüt, menü, favori düğmeleri ve süre çubuğu (MYT'de görünür) --- */
   const mb=(id,ic,ad)=>'<button class="ib myt-yalniz" id="'+id+'" aria-label="'+ad+'" title="'+ad+'">'+ico(ic)+'</button>';
-  $('#miniYtm').insertAdjacentHTML('afterend',mb('mytMq','queue','Kuyruk')+mb('mytMx','up','Çalma ekranını aç'));
+  $('#miniYtm').insertAdjacentHTML('afterend',mb('mytMq','tam','Tam ekran')+mb('mytMx','up','Çalma ekranını aç'));
   mini.insertAdjacentHTML('beforeend','<div class="mytZ myt-yalniz"><span id="mytMc">0:00</span><input type="range" id="mytMs" min="0" max="1000" value="0" aria-label="Konum"><span id="mytMd">0:00</span></div>'+mb('mytMm','list','Şarkı menüsü')+mb('mytMf','heart','Favori')+mb('mytMg','yt','YouTube sayfası'));
   /* 6.48: sağ alttaki yer sayfaya göre geçiş — Kitaplık'tayken YouTube, diğer sayfalarda Kitaplık (♥ Favori şarkı menüsünde) */
   function gecCiz(){const g=$('#mytMg');if(!g)return;const k=ui.view==='lib',ic=k?'yt':'lib',ad=k?'YouTube sayfası':'Kitaplık';if(g.dataset.ic!==ic){g.dataset.ic=ic;g.innerHTML=ico(ic);g.setAttribute('aria-label',ad);g.title=ad}}
@@ -6070,7 +6104,8 @@ async function ytGrupYenile(k,btn){
   const yt=()=>miniMod==='yt';
   mini.addEventListener('click',e=>{const b=e.target.closest('#mytMq,#mytMx,#mytMm,#mytMf,#mytMg,.mytZ');if(!b)return;e.stopPropagation();
     if(b.id==='mytMg'){showView(ui.view==='lib'?'yt':'lib');return}
-    if(b.id==='mytMq'){if(yt())showView('yt');else if(miniMod==='sp')showView('sp');else showView('queue')}
+    /* 6.57: tam ekran aç/kapat (önce Kuyruk'u açıyor, o sayfa tam ekran olmadığı için ekrandan çıkarıyordu; Kuyruk çalma ekranında) */
+    if(b.id==='mytMq'){const ac=!document.body.classList.contains('myt-tam');prefs.mytTam=ac;savePrefs();if(ac&&ui.view!=='lib'&&ui.view!=='yt')showView(yt()?'yt':'lib');else tamCiz()}
     else if(b.id==='mytMx')$('#miniMeta').click();
     else if(b.id==='mytMm'){if(yt()){if(ytCur>=0)ytMenu(ytCur)}else if(cur)trackMenu(cur.id)}
     else if(b.id==='mytMf'){if(cur&&!miniMod)toggleFav(cur.id);zamanCiz()}},true);
@@ -6171,7 +6206,7 @@ async function ytGrupYenile(k,btn){
   $('#libMenu').insertAdjacentHTML('beforebegin','<button class="ib mytTamB" id="mytTam" aria-label="Tam ekran" title="Tam ekran">'+ico('tam')+'</button>');
   $('#ytSearch').insertAdjacentHTML('afterend','<button class="btn mytTamB" id="mytTam2" aria-label="Tam ekran" title="Tam ekran">'+ico('tam')+'</button>');
   function tamCiz(){const t=on()&&!!prefs.mytTam&&(ui.view==='lib'||ui.view==='yt');document.body.classList.toggle('myt-tam',t);
-    ['#mytTam','#mytTam2'].forEach(k=>{const b=$(k);if(!b)return;b.innerHTML=ico(t?'tamc':'tam');b.setAttribute('aria-label',t?'Tam ekrandan çık':'Tam ekran');b.title=b.getAttribute('aria-label')});
+    ['#mytTam','#mytTam2','#mytMq'].forEach(k=>{const b=$(k);if(!b)return;b.innerHTML=ico(t?'tamc':'tam');b.setAttribute('aria-label',t?'Tam ekrandan çık':'Tam ekran');b.title=b.getAttribute('aria-label')});
     requestAnimationFrame(()=>{try{placeYT()}catch(e){}})}
   ['#mytTam','#mytTam2'].forEach(k=>$(k).addEventListener('click',()=>{prefs.mytTam=!prefs.mytTam;savePrefs();tamCiz()}));
   /* Tümünü çal / Karıştır arama satırında (şarkılar sekmesi); asıl düğmelere tıklar */

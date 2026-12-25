@@ -8,3 +8,4 @@
 - 24.12.2026 · Oynatıcı düzeni 412 px'e ek olarak 300–320 px genişlikte de denenir: kullanıcının telefonunda büyük ekran/yazı ayarıyla sayfa yaklaşık 317 px. Yuvarlak düğmeye `flex:none` verilir, yoksa ovalleşir.
 - 24.12.2026 · Renkli bant üzerinde kırmızı simge kullanılmaz (simgeler `--myt-on`); vurgu çizgileri tema renginin bir iki tık açık tonu olur, tam beyaz/siyah değil. Düğme arkasına kabartma/açık bant konmaz.
 - 25.12.2026 · Tema rengi yazı olarak sabit beyaz zemine konmaz: sarı gibi açık renkte okunmaz. Seçili düğmede zemin `--myt-on`, yazı `--myt-sec` kullanılır; renk değişikliği sarı, pembe, turuncu ve beyaz temada denenir.
+- 25.12.2026 · Bir düğme tam ekrandan habersiz çıkarmamalı: tam ekranı desteklemeyen sayfaya götüren düğme alt oynatıcıya konmaz; aç/kapat düğmesinin simgesi duruma göre değişir.

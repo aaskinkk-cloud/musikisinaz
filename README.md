@@ -19,6 +19,12 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.57 (25.12.2026) — Çalan şarkı listede belirgin ve hep görünür (MYT görünümü)
+- **Çalan satır:** tema renginde zemin, üstte ve altta bir tık koyu ince çizgi, hareketli ekolayzır (Kitaplık, Kuyruk, YouTube listesi).
+- **Listede takip:** şarkı değişince, sekmeye / uygulamaya dönünce ya da çalma ekranı kapanınca liste çalan satıra kayar. Liste parmakla gezildikten sonraki 8 saniyede, aramada, çoklu seçimde ve menü açıkken kaymaz.
+- **Alt oynatıcıdaki düğme** (üç çizgi + ok) artık **tam ekran aç/kapat**; simgesi duruma göre değişir. Kuyruk, çalma ekranındaki **Kuyruk** düğmesinden açılır.
+- **YouTube listesi:** taşıma işareti (⋮⋮) ile ✕ dar ekranda üst üste binmez.
+
 ## 6.56 (25.12.2026) — Okunmayan seçili yazı, çalma ekranında büyük kapak (MYT görünümü)
 - **Seçili düğmeler okunur:** İçerik (Tümü…), Vokal ve Hız seçimlerinde açık temada (sarı gibi) koyu zemin üzerinde tema rengi; koyu temalarda beyaz zemin. Ayarlar → Renk → **Özel** ve YouTube listesindeki kilit düğmesi de düzeltildi.
 - **Kapak / sanatçı resmi gizlenmez:** İçerik/Hız/Ses bölümü açıkken de ekolayzırın üstünde büyük durur; alttaki düğmeler için ekran aşağı kaydırılır.
