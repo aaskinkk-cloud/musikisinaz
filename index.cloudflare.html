@@ -1188,6 +1188,22 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 :root[data-theme="myt"] #libBody .row:not(.yr) .thumb>:not(.bars),:root[data-theme="myt"] #queueBody .row:not(.yr) .thumb>:not(.bars){display:none}
 :root[data-theme="myt"] #libBody .row:not(.yr) .thumb::before,:root[data-theme="myt"] #queueBody .row:not(.yr) .thumb::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--muted) 85%,var(--myt));-webkit-mask:var(--myt-nota) center/contain no-repeat;mask:var(--myt-nota) center/contain no-repeat}
 :root[data-theme="myt"] #libBody .row:not(.yr):has(.tag.alb) .thumb::before{-webkit-mask-image:var(--myt-alb);mask-image:var(--myt-alb)}
+/* 6.62: kaset (6 dk+ kayıt) listede açılır; içindeki şarkılar alt alta */
+.ks-kap{border-left:2px solid rgba(127,151,178,.55);margin:0 0 8px 2px;padding:6px 0 4px 6px}
+.ks-bar{display:flex;gap:8px;padding:2px 2px 6px}
+.ks-bar .btn{flex:1 1 0;justify-content:center;white-space:nowrap;gap:7px;padding-inline:8px}.ks-bar .btn.ks-m{flex:0 0 42px}
+.ks-bar .ico{width:17px;height:17px;flex:none}
+.ks-not{padding:4px 6px 8px;margin:0}
+.kprc{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:42px;padding:4px 10px 4px 4px;background:none;border:0;color:var(--fg);text-align:left;font-size:15px}
+.kprc>i{font-style:normal;color:var(--muted);text-align:center;font-size:13px}.kprc>em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.kprc .bars{display:none;position:static;background:none;height:18px;width:22px;margin:auto;gap:3px;align-items:flex-end;justify-content:center;padding:0}.kprc .bars i{width:4px;height:18px}
+.kprc.cal{background:color-mix(in srgb,var(--accent) 13%,transparent);font-weight:600}.kprc.cal>i{display:none}.kprc.cal .bars{display:flex}
+.kprc:active{background:rgba(127,151,178,.2)}
+.ks-ok{font-style:normal;display:inline-block;margin-left:6px;transition:transform .25s}.row.ks-acik .ks-ok{transform:rotate(180deg)}
+:root[data-theme="myt"] .kprc.cal{background:var(--myt-l);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--myt-t) 32%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--myt-t) 32%,transparent)}
+:root[data-theme="myt"] .kprc.cal .bars i{background:var(--myt-t)}
+:root[data-theme="myt"] .app.playing .kprc.cal .bars i{animation:mytBar 1.1s ease-in-out infinite}
+:root[data-theme="myt"] .kprc.cal .bars i:nth-child(2){animation-duration:1.25s!important}
 /* albüm (6 dk+) satırları: toz mavi zemin ve simge; çalan ve seçili satırın kendi görünümü geçerli */
 :root[data-theme="myt"] #libBody .row:not(.yr):not(.cur):not(.sel):has(.tag.alb){background:rgba(127,151,178,.17)}
 :root[data-theme="myt"] #libBody .row:not(.yr):not(.cur):not(.sel):has(.tag.alb):active{background:rgba(127,151,178,.32)}
@@ -1755,7 +1771,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.61 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.62 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -2422,13 +2438,14 @@ async function coz(t,rate){const OC=window.OfflineAudioContext||window.webkitOff
 function rmsDb(L,R,a,b){let x=0;for(let i=a;i<b;i++){const m=(L[i]+R[i])*0.5;x+=m*m}return 10*Math.log10(x/Math.max(1,b-a)+1e-12)}
 const medyan=a=>{const b=Array.from(a).sort((x,y)=>x-y);return b.length?b[Math.floor(b.length/2)]:0};
 /* Uzun kayıt: 1,2 sn'den uzun sessizliklerde yeni şarkı başlar (en kısa şarkı 40 sn) */
-async function parcaBul(t){
+const ANH=new Set();   /* hassas arama istenen kayıtlar: daha kısa ve daha az belirgin araları da kabul eder */
+async function parcaBul(t){const H=ANH.has(t.id);
   const b=await coz(t,4000),sr=b.sampleRate,L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):L,w=Math.round(sr*0.1),n=Math.floor(L.length/w);
   const db=new Float32Array(n);for(let i=0;i<n;i++)db[i]=rmsDb(L,R,i*w,i*w+w);
-  const thr=Math.min(-40,medyan(db)-26),st=[0];let run=0;
+  const thr=H?Math.min(-30,medyan(db)-15):Math.min(-40,medyan(db)-26),st=[0];let run=0;
   for(let i=0;i<=n;i++){
     if(i<n&&db[i]<thr){run++;continue}
-    if(run>=12){const bas=(i-run)*0.1,son=i*0.1;if(bas>20&&son<n*0.1-20){const yeni=Math.max(0,son-0.25);if(yeni-st[st.length-1]>=40)st.push(+yeni.toFixed(2))}}
+    if(run>=(H?6:12)){const bas=(i-run)*0.1,son=i*0.1;if(bas>20&&son<n*0.1-20){const yeni=Math.max(0,son-0.25);if(yeni-st[st.length-1]>=40)st.push(+yeni.toFixed(2))}}
     run=0;
   }
   return st;
@@ -3740,6 +3757,7 @@ function trackMenu(id){
     {icon:'list',label:'Çalma listesine ekle',fn:()=>plSheet([id])},
     {icon:'cut',label:hasTrim(id)?'Başlangıç ve bitiş ('+trimTxt(id)+')':'Başlangıç ve bitiş',fn:()=>trimSheet('t',id)},
     {icon:'info',label:'Şarkı bilgisi',fn:()=>infoSheet(t)},
+    ...(isLong(byId.get(id))?[{icon:'search',label:'Kasetteki şarkıları yeniden ara (hassas)',fn:()=>{const a=AN[id];if(a)delete a.p;ANH.add(id);AK.id=null;toast('Şarkı araları aranıyor…');analiz(byId.get(id),'p').then(()=>{const n=((AN[id]||{}).p||[]).length;renderLib();toast(n>1?n+' şarkı bulundu':'Şarkı arası yine bulunamadı')})}}]:[]),
     {icon:'search',label:'Sözlü yerleri yeniden incele',fn:()=>{const a=AN[id];if(a){delete a.v;anKaydet()}analiz(t,'v').then(()=>{const b=AN[id];toast(b&&b.v&&b.v.length?'Sözlü bölümler güncellendi':'Bu şarkıda sözlü yer bulunamadı')})}},
     {icon:'search',label:'İnternette ara',fn:()=>webSheet((t.artist.indexOf('Bilinmeyen')===0?'':t.artist+' ')+t.title)}
   ];
@@ -4290,27 +4308,28 @@ function albumSheet(t){
 }
 function albBasla(t,saniye){
   const git=()=>{try{audio.currentTime=saniye}catch(e){}clipBase=saniye;doneLock=false;if(audio.paused)play();try{parcaCiz()}catch(e){}};
-  if(cur&&cur.id===t.id&&src==='local'){git();return}
-  {const c=ui.ctxIds||[];playList(c.indexOf(t.id)>=0?c:[t.id],t.id)}let n=0;const bek=setInterval(()=>{n++;if(cur&&cur.id===t.id&&audio.readyState>=1){clearInterval(bek);git()}else if(n>40)clearInterval(bek)},100);
+  if(cur&&cur.id===t.id&&src==='local'&&audio.readyState>=1){git();return}
+  AK.bek=true;
+  {const c=ui.ctxIds||[];playList(c.indexOf(t.id)>=0?c:[t.id],t.id)}let n=0;const bek=setInterval(()=>{n++;if(cur&&cur.id===t.id&&audio.readyState>=1){clearInterval(bek);AK.bek=false;git()}else if(n>80||!cur||cur.id!==t.id){clearInterval(bek);AK.bek=false}},100);
 }
 function akKontrol(){
   if(!AK.id)return;if(!cur||cur.id!==AK.id||src!=='local'){AK.id=null;return}
-  if(audio.paused)return;const p=parcalar();if(!p)return;
+  if(audio.paused||AK.bek||audio.seeking)return;const p=parcalar();if(!p)return;
   const h=AK.sira[AK.i],bit=h+1<p.length?p[h+1]:Infinity,t=audio.currentTime;
   if(t<p[h]-1.5||t>bit+3){const k=parcaNo(p),j=AK.sira.indexOf(k);if(j>=0)AK.i=j;return}   /* elle başka yere gidildi */
-  if(t>=bit-0.15){AK.i++;if(AK.i>=AK.sira.length){AK.id=null;trackDone()}else albBasla(cur,p[AK.sira[AK.i]])}
+  if(t>=bit-0.15){if(prefs.repeat===2)parcaGit(p[h]);else if(sleep.after)trackDone();else kasetAdim(1,true)}
 }
 audio.addEventListener('timeupdate',akKontrol);
-{const _td=trackDone;trackDone=function(){if(AK.id&&cur&&cur.id===AK.id&&AK.i<AK.sira.length-1){const p=parcalar();if(p){AK.i++;doneLock=false;albBasla(cur,p[AK.sira[AK.i]]);return}}AK.id=null;return _td.apply(this,arguments)}}
+{const _td=trackDone;trackDone=function(){if(prefs.repeat===2&&!sleep.after&&AK.id&&cur&&cur.id===AK.id){const p=parcalar();if(p){parcaGit(p[AK.sira[AK.i]]);return}}return _td.apply(this,arguments)}}
 $('#libBody').addEventListener('click',e=>{if(e.target.closest('[data-more],[data-act]'))return;const r=e.target.closest('.row[data-id]');if(!r)return;const t=byId.get(r.dataset.id);
-  if(t&&!t.yt&&isLong(t)){e.stopPropagation();albumSheet(t)}},true);
+  if(t&&!t.yt&&isLong(t)&&!document.querySelector('.secim')){const a=AN[t.id];if(a&&a.p&&a.p.length<=1)return;e.stopPropagation();KSA=KSA===t.id?'':t.id;store.set('ksAcik',KSA);ksCiz()}},true);
 $('#sheet').addEventListener('click',e=>{
   const b=e.target.closest('[data-alb],[data-albp]');if(!b||!albAcik)return;const t=byId.get(albAcik);if(!t)return;const a=AN[t.id],p=a&&a.p&&a.p.length>1?a.p:null;
-  if(b.dataset.albp!=null){const k=+b.dataset.albp;if(AK.id===t.id){const j=AK.sira.indexOf(k);if(j>=0)AK.i=j}closeSheet();albBasla(t,p[k]);return}
+  if(b.dataset.albp!=null){const k=+b.dataset.albp;closeSheet();kasetCal(t,null,k);return}
   const v=b.dataset.alb;
   if(v==='menu'){closeSheet();trackMenu(t.id);return}
-  if(v==='sira'){AK.id=null;closeSheet();albBasla(t,0);toast('Albüm sırayla çalıyor');return}
-  if(v==='karis'&&p){const s=shuffled(p.map((_,k)=>k));AK.id=t.id;AK.sira=s;AK.i=0;closeSheet();albBasla(t,p[s[0]]);toast('Albüm kendi içinde karışık çalıyor ('+p.length+' şarkı)')}
+  if(v==='sira'){closeSheet();kasetCal(t,false);toast('Albüm sırayla çalıyor');return}
+  if(v==='karis'&&p){closeSheet();kasetCal(t,true);toast('Albüm kendi içinde karışık çalıyor ('+p.length+' şarkı)')}
 });
 /* --- YouTube listeleri: liste başlığı altında şarkıları; sırayla / karışık çal, tek dokunuşla kaldır --- */
 const ytAcik=new Set(store.get('ytAcik',[]));
@@ -4768,6 +4787,7 @@ audio.addEventListener('timeupdate',()=>{if(npOpen&&cur&&isLong(cur))parcaCiz()}
 function npUstCiz(){const p=$('#npPos'),s=$('#npSira');if(!p||!s)return;
   if(src==='yt'&&!ytFromQ){p.textContent='YouTube · '+(ytCur+1)+' / '+P.yt.length;const n=P.yt[ytCur+1];s.textContent=n?'Sıradaki: '+(n.title||''):'';return}
   if(!cur||!queue.length){p.textContent='Şimdi çalıyor';s.textContent='';return}
+  {const ks=parcalar();if(ks){const kar=AK.id===cur.id,i=kar?AK.i:parcaNo(ks),nx=kar?AK.sira[i+1]:(i+1<ks.length?i+1:null);p.textContent='Kaset · Şarkı '+(ksNo(ks)+1)+' / '+ks.length;s.textContent=nx!=null?'Sıradaki: Şarkı '+(nx+1):'Kasetin sonu';return}}
   p.textContent='Sıra '+(qi+1)+' / '+queue.length;const n=byId.get(queue[qi+1]||(prefs.repeat===1?queue[0]:''));
   s.textContent=n?'Sıradaki: '+n.title+(bilinmez(n.artist)?'':' — '+sanatciAd(n.artist)):'Listenin sonu';}
 $('#npUst').addEventListener('click',()=>{closeNP();showView('queue')});
@@ -5559,12 +5579,68 @@ function waAyarCiz(){const c=$('#waAcOn');if(c)c.checked=!!prefs.waAc}
 /* --- 6.1: sanatçı fotoğrafları — liste her çizildiğinde eksikler sırayla bulunur --- */
 {const _rl=renderLib;renderLib=function(){const r=_rl.apply(this,arguments);try{srSira()}catch(e){}return r}}
 {const _ut=UI.track;UI.track=function(){const r=_ut.apply(this,arguments);try{srSira()}catch(e){}return r}}
+/* ================= 6.62: kaset ================= */
+/* Çalma sırası: ileri/geri/karıştır (alt oynatıcı, kilit ekranı, araç, direksiyon) kaset çalarken kasetin içinde kalır.
+   prefs.shuffle açıksa sıra AK.sira (karışık), kapalıysa doğal sıra. Kaset bitince "Liste bitince" ayarına göre baştan çalar ya da durur. */
+const ksKar=(p,ilk)=>{AK.id=cur.id;AK.sira=shuffled(p.map((_,k)=>k),ilk);AK.i=0};
+const ksNo=p=>AK.id===cur.id?AK.sira[AK.i]:parcaNo(p);
+function kasetAdim(dir,auto){
+  const p=parcalar();if(!p||audio.error||audio.readyState<1)return false;
+  if(prefs.shuffle){if(AK.id!==cur.id)ksKar(p,parcaNo(p))}else AK.id=null;
+  const kar=AK.id===cur.id,i=kar?AK.i:parcaNo(p),k=kar?AK.sira[i]:i;
+  if(dir<0&&audio.currentTime-p[k]>3){parcaGit(p[k]);ksIsaret();return true}
+  let n=i+dir;
+  if(n>=p.length){if(auto&&prefs.repeat!==1&&prefs.listeSonu==='dur'){AK.id=null;stopAtEnd();return true}
+    if(kar){do{ksKar(p)}while(p.length>1&&AK.sira[0]===k)}n=0}
+  if(n<0)n=p.length-1;
+  if(kar)AK.i=n;parcaGit(p[kar?AK.sira[n]:n]);ksIsaret();return true}
+{const _st=step;step=function(dir,auto){
+  if(cur&&src==='local'&&isLong(cur)&&!audio.error){
+    if(kasetAdim(dir,auto))return;
+    const a=AN[cur.id];
+    if(!auto&&!document.hidden&&!(a&&a.p)){const id=cur.id;toast('Kasetteki şarkılar aranıyor, bulununca geçilecek');
+      const son=()=>{if(cur&&cur.id===id&&src==='local'&&!kasetAdim(dir))_st(dir,auto)};
+      if(anIs.has(id+'p')){let n=0;const t=setInterval(()=>{if(!anIs.has(id+'p')||++n>240){clearInterval(t);son()}},500)}else analiz(cur,'p').then(son);return}}
+  return _st.apply(this,arguments)}}
+{const _s=setShuffle;setShuffle=function(on){const r=_s.apply(this,arguments);const p=parcalar();if(p){if(on)ksKar(p,parcaNo(p));else AK.id=null}ksIsaret();return r}}
+parcaAdim=function(dir){return kasetAdim(dir)};
+/* karis: true/false = karışık/sırayla düğmesi; k = dokunulan şarkı */
+function kasetCal(t,karis,k){const a=AN[t.id],p=a&&a.p&&a.p.length>1?a.p:null;
+  if(karis!=null&&prefs.shuffle!==karis)setShuffle(karis);
+  AK.id=null;let s=0;
+  if(p){if(prefs.shuffle){AK.id=t.id;AK.sira=shuffled(p.map((_,j)=>j),k==null?undefined:k);AK.i=0;s=p[AK.sira[0]]}else s=p[k||0]}
+  albBasla(t,s);setTimeout(ksIsaret,60)}
+/* listede açılır bölüm: tek kaset açık kalır */
+let KSA=store.get('ksAcik','')||'',ksSon='';
+function ksIcHTML(t){const a=AN[t.id],p=a&&a.p&&a.p.length>1?a.p:null,D=t.duration||0;
+  return '<div class="ks-bar"><button class="btn sm primary" data-ks="sira">'+ico('play')+'Sırayla</button><button class="btn sm" data-ks="karis"'+(p?'':' disabled')+'>'+ico('shuffle')+'Karışık</button><button class="btn sm ks-m" data-ks="menu" aria-label="Diğer seçenekler">'+ico('more')+'</button></div>'+
+    (p?p.map((s,k)=>'<button class="kprc" data-kp="'+k+'"><i>'+(k+1)+'</i><span class="bars"><i></i><i></i><i></i></span><span>Şarkı '+(k+1)+'</span><em>'+fmt((k+1<p.length?p[k+1]:D)-s)+'</em></button>').join(''):
+      '<p class="muted small ks-not">'+(a&&a.p?'Bu kayıtta şarkı arası bulunamadı, tek parça çalar.':'Kasetteki şarkılar aranıyor…')+'</p>')}
+function ksCiz(){const b=$('#libBody');b.querySelectorAll('.ks-kap').forEach(x=>x.remove());
+  b.querySelectorAll('.row[data-id]').forEach(r=>{const t=byId.get(r.dataset.id);if(!t||t.yt||!isLong(t))return;
+    const a=AN[t.id];if(a&&a.p&&a.p.length<=1)return;
+    if(!r.querySelector('.ks-ok')){const d=r.querySelector('.d');if(d)d.insertAdjacentHTML('beforeend','<i class="ks-ok">▾</i>')}
+    const ac=KSA===t.id;r.classList.toggle('ks-acik',ac);r.setAttribute('aria-expanded',ac);if(!ac)return;
+    const k=document.createElement('div');k.className='ks-kap';k.dataset.ks0=t.id;k.innerHTML=ksIcHTML(t);r.after(k);
+    if(!(a&&a.p)&&!anIs.has(t.id+'p'))analiz(t,'p').then(()=>{if(KSA===t.id)ksCiz()})});
+  ksIsaret()}
+function ksIsaret(){try{const p=parcalar(),k=p?ksNo(p):-1;$$('#libBody .ks-kap').forEach(x=>{const bu=cur&&src==='local'&&x.dataset.ks0===cur.id;x.querySelectorAll('.kprc').forEach(q=>q.classList.toggle('cal',!!bu&&+q.dataset.kp===k))})}catch(e){}}
+{const _l=renderLib;renderLib=function(){_l.apply(this,arguments);try{ksCiz()}catch(e){console.warn(e)}}}
+{const _t=UI.track;UI.track=function(){const r=_t.apply(this,arguments);try{
+  /* çalan kaset değişince listede bir kez kendiliğinden açılır */
+  const id=cur&&src==='local'&&isLong(cur)?cur.id:'';if(id&&id!==ksSon&&KSA!==id){KSA=id;store.set('ksAcik',id);ksCiz()}ksSon=id;ksIsaret()}catch(e){}return r}}
+audio.addEventListener('timeupdate',()=>{if(!document.hidden&&cur&&isLong(cur))ksIsaret()});
+$('#libBody').addEventListener('click',e=>{const b=e.target.closest('.ks-kap');if(!b)return;e.stopPropagation();e.preventDefault();if(document.querySelector('.secim'))return;
+  const t=byId.get(b.dataset.ks0);if(!t)return;const q=e.target.closest('[data-kp]');if(q){kasetCal(t,null,+q.dataset.kp);return}
+  const d=e.target.closest('[data-ks]');if(!d||d.disabled)return;const v=d.dataset.ks;
+  if(v==='menu'){trackMenu(t.id);return}
+  kasetCal(t,v==='karis');toast(v==='karis'?'Kaset karışık çalıyor':'Kaset sırayla çalıyor')},true);
 /* 6.60: çalan şarkı listede hep görünür.
    Oynatma düğmesine basınca (ileri, geri, karıştır, çal) hemen; şarkı kendiliğinden değişince, sekmeye ve uygulamaya dönünce de satır ekrana getirilir.
    Liste parmakla gezilirken (son 4 sn), çoklu seçimde ya da açık menüde beklenir; istek atılmaz, engel kalkınca yapılır. */
 (function(){let son=0,eski='',is=null,t=0;
   ['touchstart','touchmove','wheel','pointerdown'].forEach(k=>document.addEventListener(k,e=>{if(e.target&&e.target.closest&&e.target.closest('#v-lib,#v-yt,#v-queue')&&!e.target.closest('.ytctl'))son=Date.now()},{passive:true,capture:true}));
-  const satir=()=>{if(!/^(lib|yt|queue)$/.test(ui.view))return null;const v=document.getElementById('v-'+ui.view),r=v&&[...v.querySelectorAll('.row.cur')].find(x=>x.getClientRects().length);return r?[v,r]:null};
+  const satir=()=>{if(!/^(lib|yt|queue)$/.test(ui.view))return null;const v=document.getElementById('v-'+ui.view),r=v&&[...v.querySelectorAll('.kprc.cal'),...v.querySelectorAll('.row.cur')].find(x=>x.getClientRects().length);return r?[v,r]:null};
   const engel=()=>document.hidden||$('#sheet').classList.contains('open')||!!document.querySelector('.secim')||!!(SEC&&SEC.mod);
   /* satır görünüyorsa true; değilse kaydırır ve false döner */
   const git=yumusak=>{const x=satir();if(!x)return true;const [v,r]=x,a=v.getBoundingClientRect(),b=r.getBoundingClientRect();
@@ -5579,7 +5655,7 @@ function waAyarCiz(){const c=$('#waAcOn');if(c)c.checked=!!prefs.waAc}
     if(git(is.y&&is.n<1)||is.n>=3){is=null;return}
     is.n++;t=setTimeout(calis,650)}catch(e){is=null}};
   const iste=(zorla,y,ms)=>{is={zorla,y,n:0,b:Date.now()};clearTimeout(t);t=setTimeout(calis,ms)};
-  setInterval(()=>{const k=carIsYT()?'y'+ytCur:'l'+(cur?cur.id:'');if(k===eski)return;eski=k;iste(!!(is&&is.zorla),true,200)},400);
+  setInterval(()=>{const ks=carIsYT()?null:parcalar(),k=carIsYT()?'y'+ytCur:'l'+(cur?cur.id:'')+(ks?':'+ksNo(ks):'');if(k===eski)return;eski=k;iste(!!(is&&is.zorla),true,200)},400);
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#miniPrev,#miniNext,#miniPlay,#miniShuf,#btnPrev,#btnNext,#ytPrev,#ytNext,#ytPlayBtn,#ytnpPrev,#ytnpNext'))iste(true,true,300)},true);
   {const _sv=showView;showView=function(){const r=_sv.apply(this,arguments);iste(true,false,120);return r}}
   ['np','ytnp'].forEach(id=>{const n=document.getElementById(id);if(!n)return;let a=false;new MutationObserver(()=>{const y=n.classList.contains('open');if(a&&!y)iste(true,false,60);a=y}).observe(n,{attributes:true,attributeFilter:['class']})});
@@ -6159,6 +6235,7 @@ async function ytGrupYenile(k,btn){
     const nid=queue[qi+1]||(prefs.repeat===1?queue[0]:''),n=nid&&byId.get(nid);
     $('#mytSiraT').textContent=n?((n.artist&&n.artist.indexOf('Bilinmeyen')!==0?n.artist+'  ':'')+n.title):'Sırada şarkı yok';
     $('#mytSiraN').textContent=queue.length?queue.length+' şarkı':'';
+    {const ks=parcalar();if(ks){const kar=AK.id===cur.id,i=kar?AK.i:parcaNo(ks),nx=kar?AK.sira[i+1]:(i+1<ks.length?i+1:null);$('#mytSiraT').textContent=nx!=null?'Şarkı '+(nx+1):'Kasetin sonu';$('#mytSiraN').textContent=ks.length+' şarkı';npUstCiz()}}
     const fv=!!cur&&P.favs.has(cur.id),f=$('#mytNf');f.classList.toggle('on',fv);
     const fi='#i-'+(fv?'heart-f':'heart');if(f.querySelector('use').getAttribute('href')!==fi)f.innerHTML=ico(fv?'heart-f':'heart');
     const h=$('#hizRow .on');$('#mytNh b').textContent=h?h.textContent.replace(/×?$/,'×'):'1×';

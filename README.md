@@ -19,6 +19,12 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.62 (25.12.2026) — Kasetler listede açılır, kendi içinde çalar
+- **Liste:** Kitaplıkta 6 dk+ kayda (kaset) dokununca şarkıları altında açılır; **Sırayla**, **Karışık** ve ⋮ düğmeleri var. Şarkıya dokununca oradan çalar, çalan şarkı işaretlenir.
+- **İleri / geri / karıştır** (alt oynatıcı, çalma ekranı, kilit ekranı, araç) kaset çalarken kasetin içinde kalır; önceden listedeki başka dosyaya geçiyordu.
+- Kaset bitince baştan başlar; "Liste bitince durur" seçiliyse durur.
+- Şarkı araları bulunamayan kayıt: şarkı menüsü → **Kasetteki şarkıları yeniden ara (hassas)**.
+
 ## 6.61 (25.12.2026) — Albüm satırları toz mavi (MYT görünümü)
 - Kitaplıkta albüm simgeli (6 dk ve uzun) kayıtlar açık toz mavi zemin ve toz mavi simgeyle ayrılır. Çalan satırın görünümü önceliklidir.
 
@@ -448,7 +454,7 @@ Tını: telefondaki şarkılarını çalan ücretsiz müzik çalar. 10 bant ekol
 
 | | |
 |---|---|
-| **Kitaplık** | Telefondaki şarkılar; şarkı, albüm, sanatçı ve liste görünümü. 6 dakikadan uzun kayıtlar **Albüm** olur: dokununca içindeki şarkılar açılır, sırayla ya da kendi içinde karışık çalar |
+| **Kitaplık** | Telefondaki şarkılar; şarkı, albüm, sanatçı ve liste görünümü. 6 dakikadan uzun kayıtlar **Albüm** olur: dokununca içindeki şarkılar listede alt alta açılır, sırayla ya da kendi içinde karışık çalar |
 | **Ekolayzır** | 10 bant, ön yükseltme, bas güçlendirici, stereo denge |
 | **Vokal** | Tümü · Yalnız müzik (vokali azalt/kapat) · Yalnız sözler |
 | **Şarkı bölümleri** | Sözlü yerleri ya da müzik aralarını atlayarak çalma (bölümleri şarkının kendisinden bulur) |

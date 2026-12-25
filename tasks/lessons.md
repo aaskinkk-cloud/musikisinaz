@@ -12,3 +12,4 @@
 - 25.12.2026 · Listede vurgu zemini tam doygun tema rengi değil, açık tonu (`--myt-l`) olur; çizgiler 1 px ve zeminden iki tık koyu.
 - 25.12.2026 · Düğmeler eşit kutuya sıkıştırılıp yazısı/simgesi kesilmez: genişlik yazıya göre, sığmazsa satır yatay kayar (`data-noswipe`); 317 px genişlikte denenir.
 - 25.12.2026 · "Şu durumda yapma" koşulu isteği silmemeli, ertelemeli; kullanıcının bastığı düğme bekleme kuralına takılmaz. Kaydırma davranışı `cur` elle atanarak değil, liste gezilip gerçek ileri/geri/karıştır düğmelerine dokunularak denenir.
+- 25.12.2026 · Bir çalma modu (kaset karışık gibi) eklenince ileri/geri/karıştır, kendiliğinden bitiş ve kilit ekranı aynı sıraya bağlanır (`step`, `setShuffle`, `trackDone`); gerçek uzun kayıtla düğmelere basılarak denenir.
