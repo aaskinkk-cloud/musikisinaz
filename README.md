@@ -19,6 +19,10 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.56 (25.12.2026) — Okunmayan seçili yazı, çalma ekranında büyük kapak (MYT görünümü)
+- **Seçili düğmeler okunur:** İçerik (Tümü…), Vokal ve Hız seçimlerinde açık temada (sarı gibi) koyu zemin üzerinde tema rengi; koyu temalarda beyaz zemin. Ayarlar → Renk → **Özel** ve YouTube listesindeki kilit düğmesi de düzeltildi.
+- **Kapak / sanatçı resmi gizlenmez:** İçerik/Hız/Ses bölümü açıkken de ekolayzırın üstünde büyük durur; alttaki düğmeler için ekran aşağı kaydırılır.
+
 ## 6.55 (24.12.2026) — Düz oynatıcı düğmeleri, tam yuvarlak çal/durdur (MYT görünümü)
 - **Çal/durdur:** iç renk ve çevre çizgisi seçili tema renginin bir iki tık açık tonu; beyaz/koyu çizgi kalktı.
 - **Oval sorunu:** dar ekranda satır sığmayınca yalnız çal düğmesi sıkışıyordu; artık sıkışmaz, kenar payı daralır (300–412 px genişlikte denendi).

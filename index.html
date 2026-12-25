@@ -376,7 +376,7 @@ body.car-on .ytbox{z-index:51}
 .ytgrp.acik .ytgrp-bas .ok{transform:rotate(180deg)}
 .ytgrp.ygiz,.ytgrp-ic.ygiz,#ytList .row.yr.ygiz{display:none!important}
 #v-yt .ytgrp .act.ykil.on,#v-yt .ytgrp.kilit .act.ykil{color:var(--accent)!important;border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
-:root[data-theme="myt"] #v-yt .ytgrp .act.ykil.on{color:var(--myt)!important;border-color:var(--myt)!important}
+:root[data-theme="myt"] #v-yt .ytgrp .act.ykil.on{color:var(--myt-t)!important;border-color:var(--myt-t)!important}
 #v-yt .ytgrp{gap:4px}:root[data-theme="myt"] #v-yt .ytgrp{padding-right:14px}#v-yt .ytgrp .act{width:30px!important;height:30px!important;flex:0 0 30px}
 .ykilit-bar{display:flex;align-items:center;gap:8px;width:100%;margin:4px 0 6px;padding:9px 12px;border:0;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
 .ykilit-bar .ico{width:16px;height:16px;color:var(--accent)}.ykilit-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ykilit-bar u{text-decoration:none;font-weight:600;color:var(--accent)}
@@ -1282,6 +1282,9 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 :root[data-theme="myt"] .np .np-top .ib{color:var(--myt-on)}
 :root[data-theme="myt"] .np .np-top .ib .ico{width:28px;height:28px}
 :root[data-theme="myt"] .np .np-art{border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+/* İçerik/Hız/Ses bölümü açıkken kapak gizlenmez: en az 190px yer tutar, ekran aşağı kayar */
+:root[data-theme="myt"] #np .np-in:has(>.np-ses.acik){height:auto;min-height:100%!important}
+:root[data-theme="myt"] #np .np-in:has(>.np-ses.acik)>.np-artw{flex:1 0 190px;min-height:190px!important}
 :root[data-theme="myt"] .np .npk{background:transparent;border:0;box-shadow:none;border-radius:0}
 :root[data-theme="myt"] .np .np-bilgi{border-top:0;padding:0 2px}
 :root[data-theme="myt"] .np .np-title h2{font:700 28px/1.15 var(--f-display);color:var(--myt-on)}
@@ -1302,7 +1305,7 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 :root[data-theme="myt"] .np .np-ozet button{background:rgba(255,255,255,.12);border:0;color:var(--myt-on)}
 :root[data-theme="myt"] .np .np-ses>*+*{border-top-color:rgba(255,255,255,.16)}
 :root[data-theme="myt"] .np .vokseg button,:root[data-theme="myt"] .np .hizrow button,:root[data-theme="myt"] .np .vokalt button{color:var(--myt-on)}
-:root[data-theme="myt"] .np .vokseg button.on,:root[data-theme="myt"] .np .vokseg button[aria-checked=true],:root[data-theme="myt"] .np .hizrow button.on,:root[data-theme="myt"] .np .vokalt button.on{background:#fff;color:var(--myt)}
+:root[data-theme="myt"] .np .vokseg button.on,:root[data-theme="myt"] .np .vokseg button[aria-checked=true],:root[data-theme="myt"] .np .hizrow button.on,:root[data-theme="myt"] .np .vokalt button.on{background:var(--myt-on);color:var(--myt-sec)}
 :root[data-theme="myt"] .np .ytmgec{background:rgba(255,255,255,.14);border:0;color:var(--myt-on)}
 :root[data-theme="myt"] .np .ytnp-vid,:root[data-theme="myt"] .np .ytnp-vw{border-radius:18px;overflow:hidden}
 .mytSira{display:none}
@@ -1730,7 +1733,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.55 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.56 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -4900,7 +4903,7 @@ audio.addEventListener('seeked',()=>{if(gecisKis&&(audio.duration-audio.currentT
     const ic=O.querySelector('[data-oz="ic"]');ic.querySelector('b').textContent=v?v.textContent:'Tümü';ic.classList.toggle('vk',!!v&&v.dataset.vk!=='tumu');
     O.querySelector('[data-oz="hz"] b').textContent=h?h.textContent:'1×';O.querySelector('[data-oz="ses"] b').textContent=vo?vo.value:'';};
   O.addEventListener('click',e=>{const b=e.target.closest('[data-oz]');if(!b)return;const ac=!S.classList.contains('acik')||b.dataset.oz==='ac'?!S.classList.contains('acik'):true;S.classList.toggle('acik',ac);store.set('npSesAcik',ac)});
-  setInterval(oz,600);{const _o=openNP;openNP=function(){_o.apply(this,arguments);oz();requestAnimationFrame(()=>{const n=$('#np');if(S.classList.contains('acik')&&n.scrollHeight>n.clientHeight+2)S.classList.remove('acik')})}}})();
+  setInterval(oz,600);{const _o=openNP;openNP=function(){_o.apply(this,arguments);oz();requestAnimationFrame(()=>{const n=$('#np');n.scrollTop=0;if(document.documentElement.getAttribute('data-theme')!=='myt'&&S.classList.contains('acik')&&n.scrollHeight>n.clientHeight+2)S.classList.remove('acik')})}}})();
 /* ================= 4.4: YouTube tam ekran çalma ================= */
 var ytNpAcik=false;window.ytNpAcik=false;
 {const _yp=ytPlay;ytPlay=function(i,fromQ){sonKaynak='yt';return _yp.apply(this,arguments)}}
@@ -6045,6 +6048,8 @@ async function ytGrupYenile(k,btn){
   function renkYaz(){const c=sayfaRengi(),[r,g,b]=rgb(c),L=(0.2126*r+0.7152*g+0.0722*b)/255;
     const s=root.style;s.setProperty('--myt',c);s.setProperty('--myt-d',kara(c,.84));s.setProperty('--myt-dd',kara(c,.7));
     s.setProperty('--myt-l','rgba('+r+','+g+','+b+','+(prefs.mytZemin==='koyu'?.22:.13)+')');s.setProperty('--myt-on',L>.68?'#15191f':'#fff');
+    /* seçili düğme yazısı: zemini --myt-on; açık temada koyu zemine tema rengi, orta tonda beyaz zemine koyultulmuş tema rengi */
+    s.setProperty('--myt-sec',L>.68||L<=.36?c:kara(c,.36/L));
     /* yazı olarak kullanılan ana renk: zeminde okunacak kadar koyu/açık */
     const t=prefs.mytZemin==='koyu'?(L<.5?hx([r,g,b].map(v=>v+(255-v)*((.5-L)/(1-L)))):c):(L>.45?kara(c,.45/L):c);s.setProperty('--myt-t',t);const [tr,tg,tb]=rgb(t);s.setProperty('--myt-ton',(0.2126*tr+0.7152*tg+0.0722*tb)/255>.6?'#15191f':'#fff');
     root.classList.toggle('myt-koyu',prefs.mytZemin==='koyu');
@@ -6204,7 +6209,7 @@ async function ytGrupYenile(k,btn){
     '<div class="chips" id="mytZemin" style="padding-block:10px 0"><button class="chip" data-mz="acik">Açık zemin</button><button class="chip" data-mz="koyu">Koyu zemin</button></div></div></div>');
   function renkCiz(){const ay=duzSayfa==='genel'?prefs.mytRenk:(hexOk(prefs.mytSayfa[duzSayfa])?prefs.mytSayfa[duzSayfa]:'');
     $$('#mytRenk [data-mr]').forEach(b=>b.classList.toggle('on',on()&&!!ay&&b.dataset.mr===ay));
-    const oz=!!ay&&!RENK.some(r=>r[0]===ay),l=$('#mytRenk label');l.classList.toggle('on',on()&&oz);if(oz)l.style.background=ay;else l.style.background='';
+    const oz=!!ay&&!RENK.some(r=>r[0]===ay),l=$('#mytRenk label');l.classList.toggle('on',on()&&oz);l.style.background=oz?ay:'';{const [r,g,b]=oz?rgb(ay):[0,0,0];l.style.color=(0.2126*r+0.7152*g+0.0722*b)/255>.68?'#15191f':''}
     $('#mytOzel').value=ay||prefs.mytRenk;
     $$('#mytSayfa [data-ms]').forEach(b=>{const k=b.dataset.ms,c=k==='genel'?prefs.mytRenk:prefs.mytSayfa[k];b.classList.toggle('on',k===duzSayfa);b.style.boxShadow=hexOk(c)?'inset 4px 0 0 '+c:''});
     const n=$('#mytSayfaN');if(n){const ad=(SAYFA.find(x=>x[0]===duzSayfa)||[])[1];n.innerHTML=duzSayfa==='genel'?'Seçtiğin renk, kendi rengi olmayan bütün sayfalarda kullanılır.':esc(ad)+' sayfasının rengi: '+(ay?'kendi rengi':'genel renk')+(ay?' · <button class="btn sm" id="mytSayfaSil" type="button">Genel renge dön</button>':'')}$$('#mytZemin [data-mz]').forEach(b=>b.classList.toggle('on',b.dataset.mz===prefs.mytZemin))}
