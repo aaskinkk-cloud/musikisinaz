@@ -1771,7 +1771,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.62 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.63 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -2356,6 +2356,30 @@ function ytFromQueue(t){
   if(!audio.paused)pause();
   ytPlay(i,true);
 }
+/* 6.63: telefondaki uzun kayıtlar önce belleğe (Blob) alınır, oradan çalar.
+   Kök neden: APK'nın medya sunucusu "Range" isteğinde baştan atlıyor, Android WebView de aynı baytları bir kez daha atlıyor (çift atlama);
+   uzun dosyada ileri gidince veri bulunamıyor, ses bekleyip hata veriyordu. Dosyayı baştan okumak sağlam; Blob içinde ileri/geri sorunsuz.
+   Kısa şarkıda ileri gidiş takılırsa ya da hata verirse aynı yoldan, aynı saniyeden sürdürülür. */
+const KB={id:'',is:null,url:'',bekle:false,cal:false,sn:0,t:0};
+function kbBirak(){KB.id='';KB.is=null;KB.bekle=false;KB.cal=false;clearTimeout(KB.t);if(KB.url){const u=KB.url;KB.url='';setTimeout(()=>URL.revokeObjectURL(u),3000)}}
+function kbAl(t){if(KB.id===t.id&&KB.is)return KB.is;kbBirak();KB.id=t.id;
+  const is=fetch(t.url).then(r=>{if(!r.ok)throw new Error('dosya okunamadı '+r.status);return r.blob()}).then(b=>{if(!b.size)throw new Error('dosya boş');return b});
+  is.catch(()=>{if(KB.is===is)KB.is=null});KB.is=is;return is}
+const kbUzun=t=>!!t&&!!t.native&&(t.duration||0)>=UZUN_SN;
+/* t çalan şarkıyken kaynağı Blob'a çevirir; sn verilirse o saniyeden sürer. Başarısızsa false */
+async function kbYukle(t,cal,sn){const is=kbAl(t);KB.bekle=true;KB.cal=cal;
+  audio.pause();audio.removeAttribute('src');try{audio.load()}catch(e){}
+  try{gunYaz('uzun kayıt belleğe alınıyor')}catch(e){}
+  try{const b=await is;if(!cur||cur.id!==t.id||src!=='local'||KB.id!==t.id)return true;
+    if(KB.url)URL.revokeObjectURL(KB.url);KB.url=URL.createObjectURL(b);if(sn!=null)pendingSeek=sn;audio.src=KB.url;audio.playbackRate=hizOf(t.id);
+    KB.bekle=false;if(KB.cal)await play();return true}
+  catch(e){if(!cur||cur.id!==t.id)return true;KB.bekle=false;try{gunYaz('belleğe alınamadı: '+(e&&e.message))}catch(x){}return false}}
+/* takılan ya da hata veren telefon dosyası: bir kez Blob'dan sürdür */
+function kbKurtar(){const t=cur;if(!t||!t.native||src!=='local'||KB.bekle||(KB.url&&audio.src===KB.url)||KB.den===t.id)return false;KB.den=t.id;const sn=KB.sn;
+  try{gunYaz('ileri gidişte takıldı, bellekten sürdürülüyor ('+Math.round(sn)+' sn)')}catch(e){}
+  kbYukle(t,true,sn).then(ok=>{if(!ok&&cur&&cur.id===t.id)onPlayError()});return true}
+audio.addEventListener('seeking',()=>{if(!cur||!cur.native||KB.bekle)return;KB.sn=audio.currentTime;const id=cur.id;clearTimeout(KB.t);
+  KB.t=setTimeout(()=>{if(cur&&cur.id===id&&src==='local'&&!audio.paused&&(audio.seeking||audio.readyState<3))kbKurtar()},2500)});
 async function loadCurrent(autoplay){
   const t=byId.get(queue[qi]);
   if(!t)return;
@@ -2363,9 +2387,12 @@ async function loadCurrent(autoplay){
   ytFromQ=false;skipRun=0;
   cur=t;src='local';
   if(curUrl){URL.revokeObjectURL(curUrl);curUrl=''}
+  if(KB.id!==t.id)kbBirak();KB.den='';KB.sn=0;KB.bekle=false;
   resetTrackState();
   pendingSeek=aralikOf(t.id).s;
-  if(t.native||t.web)audio.src=t.url;
+  const uzunK=kbUzun(t);
+  if(uzunK)KB.bekle=true;   /* kaynak aşağıda, dosya belleğe alınınca verilir */
+  else if(t.native||t.web)audio.src=t.url;
   else{curUrl=URL.createObjectURL(t.file);audio.src=curUrl}
   audio.playbackRate=hizOf(t.id);
   P.plays[t.id]=(P.plays[t.id]||0)+1;
@@ -2374,6 +2401,7 @@ async function loadCurrent(autoplay){
   UI.track();setMedia();
   if(isLong(t))setTimeout(()=>analiz(t,'p'),300);else vokHazirla(t);
   sonrakiHazirla();parcaCiz();
+  if(uzunK){if(!await kbYukle(t,!!autoplay||KB.cal)){audio.src=t.url;KB.den=t.id;if(autoplay||KB.cal)await play()}return}
   if(autoplay)await play();
 }
 let failRun=0;
@@ -2433,7 +2461,7 @@ function seekBy(d){
 const AN=objOr(store.get('analiz',{}),{});
 const anKaydet=()=>{try{store.set('analiz',AN)}catch(e){}};
 const anIs=new Set();
-async function dosyaBuf(t){if(t.file)return await t.file.arrayBuffer();const r=await fetch(t.url);return await r.arrayBuffer()}
+async function dosyaBuf(t){if(t.file)return await t.file.arrayBuffer();if(KB.id===t.id&&KB.is)try{return await (await KB.is).arrayBuffer()}catch(e){}const r=await fetch(t.url);return await r.arrayBuffer()}
 async function coz(t,rate){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const ab=await dosyaBuf(t);return await new OC(2,rate,rate).decodeAudioData(ab)}
 function rmsDb(L,R,a,b){let x=0;for(let i=a;i<b;i++){const m=(L[i]+R[i])*0.5;x+=m*m}return 10*Math.log10(x/Math.max(1,b-a)+1e-12)}
 const medyan=a=>{const b=Array.from(a).sort((x,y)=>x-y);return b.length?b[Math.floor(b.length/2)]:0};
@@ -2538,6 +2566,7 @@ function watch(){
 async function play(){
   if(!cur){if(lib.length)playList(lib.map(t=>t.id));return}
   src='local';ytPauseIfPlaying();try{spDur()}catch(e){}
+  if(KB.bekle){KB.cal=true;return}   /* uzun kayıt hazırlanıyor: hazır olunca çalar */
   if(fxGerek())initGraph();
   /* dokunuş yokken resume() hiç dönmeyebilir: en çok 400 ms bekle */
   try{if(ctx&&ctx.state==='suspended'){const r=ctx.resume();if(!document.hidden)await Promise.race([r,new Promise(x=>setTimeout(x,400))])}}catch(e){}
@@ -2549,7 +2578,7 @@ async function play(){
   }catch(e){
     setVol(volLevel());
     if(e&&e.name==='NotAllowedError'){const n=(window.__plR=(window.__plR||0)+1);if(n<=4){try{gunYaz('çalma engellendi, yeniden deneniyor ('+n+')')}catch(x){}setTimeout(()=>{try{ctx&&ctx.resume()}catch(x){}if(audio.paused&&cur)play()},[500,1500,3000,6000][n-1]);return}window.__plR=0;toast('Çalmak için oynat düğmesine dokun');needTap(true)}
-    else if(e&&e.name!=='AbortError'){try{gunYaz('çalma hatası: '+e.name)}catch(x){}onPlayError()}
+    else if(e&&e.name!=='AbortError'){try{gunYaz('çalma hatası: '+e.name)}catch(x){}if(!KB.bekle&&!kbKurtar())onPlayError()}
   }
 }
 function pause(){
@@ -3924,7 +3953,7 @@ audio.addEventListener('timeupdate',()=>{
     try{navigator.mediaSession.setPositionState({duration:audio.duration,position:Math.min(audio.currentTime,audio.duration),playbackRate:audio.playbackRate||1})}catch(e){}
   }
 });
-audio.addEventListener('error',()=>{if(cur&&audio.getAttribute('src'))onPlayError()});
+audio.addEventListener('error',()=>{if(cur&&audio.getAttribute('src')&&!KB.bekle){if(!kbKurtar())onPlayError()}});
 audio.addEventListener('ended',trackDone);
 
 $('#btnPlay').addEventListener('click',toggle);
@@ -4310,7 +4339,7 @@ function albBasla(t,saniye){
   const git=()=>{try{audio.currentTime=saniye}catch(e){}clipBase=saniye;doneLock=false;if(audio.paused)play();try{parcaCiz()}catch(e){}};
   if(cur&&cur.id===t.id&&src==='local'&&audio.readyState>=1){git();return}
   AK.bek=true;
-  {const c=ui.ctxIds||[];playList(c.indexOf(t.id)>=0?c:[t.id],t.id)}let n=0;const bek=setInterval(()=>{n++;if(cur&&cur.id===t.id&&audio.readyState>=1){clearInterval(bek);AK.bek=false;git()}else if(n>80||!cur||cur.id!==t.id){clearInterval(bek);AK.bek=false}},100);
+  {const c=ui.ctxIds||[];playList(c.indexOf(t.id)>=0?c:[t.id],t.id)}let n=0;const bek=setInterval(()=>{n++;if(cur&&cur.id===t.id&&audio.readyState>=1){clearInterval(bek);AK.bek=false;git()}else if((n>80&&!KB.bekle)||n>1200||!cur||cur.id!==t.id){clearInterval(bek);AK.bek=false}},100);
 }
 function akKontrol(){
   if(!AK.id)return;if(!cur||cur.id!==AK.id||src!=='local'){AK.id=null;return}
@@ -5175,7 +5204,7 @@ document.addEventListener('visibilitychange',()=>gunYaz(document.hidden?'— ekr
 function listeYenile(){let b=base.filter(id=>byId.has(id));if(b.length<2)b=lib.filter(t=>!t.yt&&!isLong(t)).map(t=>t.id);if(!b.length)b=queue.slice();const son=cur&&cur.id;
   if(prefs.shuffle){queue=shuffled(b);if(queue.length>1&&queue[0]===son)queue.push(queue.shift())}else queue=b.slice();base=b.slice();qi=0;
   try{gunYaz('liste bitti, '+(prefs.shuffle?'yeniden karıştırılıp ':'')+'baştan sürdü')}catch(e){}toast(prefs.shuffle?'Liste bitti · yeniden karıştırıldı, çalmaya devam':'Liste bitti · baştan devam')}
-window.__sonDur=0;{const _pz=pause;pause=function(){window.__sonDur=Date.now();return _pz.apply(this,arguments)}}
+window.__sonDur=0;{const _pz=pause;pause=function(){window.__sonDur=Date.now();KB.cal=false;return _pz.apply(this,arguments)}}
 audio.addEventListener('ended',()=>{const id=cur&&cur.id;setTimeout(()=>{if(src!=='local'||!cur||!audio.paused||sleep.end||Date.now()-window.__sonDur<8000)return;
   if(prefs.listeSonu==='dur'&&qi>=queue.length-1&&cur.id===id)return;
   try{gunYaz('bekçi: çalma durmuştu, sürdürüldü')}catch(e){}if(cur.id===id&&audio.ended){doneLock=false;trackDone()}else play()},6000)});
@@ -5596,6 +5625,7 @@ function kasetAdim(dir,auto){
   if(kar)AK.i=n;parcaGit(p[kar?AK.sira[n]:n]);ksIsaret();return true}
 {const _st=step;step=function(dir,auto){
   if(cur&&src==='local'&&isLong(cur)&&!audio.error){
+    if(KB.bekle||AK.bek){if(!auto)toast('Kaset hazırlanıyor…');return}
     if(kasetAdim(dir,auto))return;
     const a=AN[cur.id];
     if(!auto&&!document.hidden&&!(a&&a.p)){const id=cur.id;toast('Kasetteki şarkılar aranıyor, bulununca geçilecek');
@@ -5656,7 +5686,7 @@ $('#libBody').addEventListener('click',e=>{const b=e.target.closest('.ks-kap');i
     is.n++;t=setTimeout(calis,650)}catch(e){is=null}};
   const iste=(zorla,y,ms)=>{is={zorla,y,n:0,b:Date.now()};clearTimeout(t);t=setTimeout(calis,ms)};
   setInterval(()=>{const ks=carIsYT()?null:parcalar(),k=carIsYT()?'y'+ytCur:'l'+(cur?cur.id:'')+(ks?':'+ksNo(ks):'');if(k===eski)return;eski=k;iste(!!(is&&is.zorla),true,200)},400);
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#miniPrev,#miniNext,#miniPlay,#miniShuf,#btnPrev,#btnNext,#ytPrev,#ytNext,#ytPlayBtn,#ytnpPrev,#ytnpNext'))iste(true,true,300)},true);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#miniPrev,#miniNext,#miniPlay,#miniShuf,#btnPrev,#btnNext,#ytPrev,#ytNext,#ytPlayBtn,#ytnpPrev,#ytnpNext,.ks-bar .btn:not(.ks-m)'))iste(true,true,300)},true);
   {const _sv=showView;showView=function(){const r=_sv.apply(this,arguments);iste(true,false,120);return r}}
   ['np','ytnp'].forEach(id=>{const n=document.getElementById(id);if(!n)return;let a=false;new MutationObserver(()=>{const y=n.classList.contains('open');if(a&&!y)iste(true,false,60);a=y}).observe(n,{attributes:true,attributeFilter:['class']})});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)iste(true,false,200)});

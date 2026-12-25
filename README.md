@@ -19,6 +19,11 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.63 (25.12.2026) — Telefonda kasetin ortasındaki şarkılar çalar
+- **Kök neden:** APK'nın medya sunucusu (`MainActivity.ses`) `Range` isteğinde baştan atlıyor, Android WebView aynı baytları bir kez daha atlıyor. Uzun dosyada ileri gidince veri bulunamıyor; ses bekleyip hata veriyor ve başka dosyaya geçiyordu.
+- **Çözüm (APK gerekmez):** telefondaki 6 dk+ kayıtlar önce belleğe alınır, oradan çalar. Kısa dosyada ileri gidiş takılırsa aynı yoldan, aynı saniyeden sürer.
+- Kaset hazırlanırken ileri/geri başka dosyaya geçirmez.
+
 ## 6.62 (25.12.2026) — Kasetler listede açılır, kendi içinde çalar
 - **Liste:** Kitaplıkta 6 dk+ kayda (kaset) dokununca şarkıları altında açılır; **Sırayla**, **Karışık** ve ⋮ düğmeleri var. Şarkıya dokununca oradan çalar, çalan şarkı işaretlenir.
 - **İleri / geri / karıştır** (alt oynatıcı, çalma ekranı, kilit ekranı, araç) kaset çalarken kasetin içinde kalır; önceden listedeki başka dosyaya geçiyordu.

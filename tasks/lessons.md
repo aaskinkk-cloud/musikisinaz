@@ -13,3 +13,4 @@
 - 25.12.2026 · Düğmeler eşit kutuya sıkıştırılıp yazısı/simgesi kesilmez: genişlik yazıya göre, sığmazsa satır yatay kayar (`data-noswipe`); 317 px genişlikte denenir.
 - 25.12.2026 · "Şu durumda yapma" koşulu isteği silmemeli, ertelemeli; kullanıcının bastığı düğme bekleme kuralına takılmaz. Kaydırma davranışı `cur` elle atanarak değil, liste gezilip gerçek ileri/geri/karıştır düğmelerine dokunularak denenir.
 - 25.12.2026 · Bir çalma modu (kaset karışık gibi) eklenince ileri/geri/karıştır, kendiliğinden bitiş ve kilit ekranı aynı sıraya bağlanır (`step`, `setShuffle`, `trackDone`); gerçek uzun kayıtla düğmelere basılarak denenir.
+- 25.12.2026 · Ses özelliği yalnız dosya seçerek (Blob) denenmez; telefondaki müzik APK'nın medya sunucusundan gelir ve WebView `Range` baytlarını kendisi de atlar. İleri/geri gidiş, çift atlamayı taklit eden sunucuyla ve büyük dosyayla denenir. APK bir gün yenilenirse `MainActivity.ses` içindeki `skip` kaldırılmalı.
