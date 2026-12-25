@@ -1361,14 +1361,12 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 :root[data-theme="myt"] #v-yt .row.yr .t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:500 16px/1.3 var(--f-body);color:var(--fg)}
 :root[data-theme="myt"] #v-yt .row.yr .s{font-size:13.5px;margin-top:2px}
 :root[data-theme="myt"] #v-yt .row.yr.cur .t{color:var(--myt-t)}
-/* çalan şarkı: tema renginde satır, üstte ve altta bir tık koyu ince çizgi, hareketli ekolayzır */
-:root[data-theme="myt"] #libBody .row.cur:not(.yr),:root[data-theme="myt"] #queueBody .row.cur:not(.yr){background:var(--myt)!important;box-shadow:inset 0 2px 0 var(--myt-dd),inset 0 -2px 0 var(--myt-dd)!important}
-:root[data-theme="myt"] #libBody .row.cur:not(.yr)>div:not(.thumb),:root[data-theme="myt"] #queueBody .row.cur:not(.yr)>div:not(.thumb){color:var(--myt-on);font-weight:600}
-:root[data-theme="myt"] #libBody .row.cur:not(.yr) .d,:root[data-theme="myt"] #queueBody .row.cur:not(.yr) .d,:root[data-theme="myt"] #queueBody .row.cur:not(.yr) .more{color:var(--myt-on);opacity:.85}
-:root[data-theme="myt"] #libBody .row.cur:not(.yr) .thumb::before,:root[data-theme="myt"] #queueBody .row.cur:not(.yr) .thumb::before{background:var(--myt-on)}
-:root[data-theme="myt"] #libBody .row.cur:not(.yr) .bars i,:root[data-theme="myt"] #queueBody .row.cur:not(.yr) .bars i{background:var(--myt-on)}
-:root[data-theme="myt"] #v-yt .row.yr.cur{background:var(--myt);box-shadow:inset 0 2px 0 var(--myt-dd),inset 0 -2px 0 var(--myt-dd);border-radius:0}
-:root[data-theme="myt"] #v-yt .row.yr.cur .t,:root[data-theme="myt"] #v-yt .row.yr.cur .s,:root[data-theme="myt"] #v-yt .row.yr.cur .more,:root[data-theme="myt"] #v-yt .row.yr.cur .ysil,:root[data-theme="myt"] #v-yt .row.yr.cur .tut{color:var(--myt-on)}
+/* çalan şarkı: karışık çal düğmesindeki açık tema tonu, üstte ve altta iki tık koyu 1px çizgi, hareketli ekolayzır */
+:root[data-theme="myt"] #libBody .row.cur:not(.yr),:root[data-theme="myt"] #queueBody .row.cur:not(.yr),:root[data-theme="myt"] #v-yt .row.yr.cur{--cz:color-mix(in srgb,var(--myt-t) 32%,transparent);box-shadow:inset 0 1px 0 var(--cz),inset 0 -1px 0 var(--cz)!important}
+:root[data-theme="myt"] #libBody .row.cur:not(.yr),:root[data-theme="myt"] #queueBody .row.cur:not(.yr){background:var(--myt-l)!important}
+:root[data-theme="myt"] #v-yt .row.yr.cur{background:linear-gradient(var(--myt-l),var(--myt-l)),var(--surface);border-radius:0}
+:root[data-theme="myt"] #libBody .row.cur:not(.yr)>div:not(.thumb),:root[data-theme="myt"] #queueBody .row.cur:not(.yr)>div:not(.thumb){font-weight:600}
+:root[data-theme="myt"] #v-yt .row.yr.cur .t{color:var(--fg);font-weight:600}
 :root[data-theme="myt"] #v-yt .row.yr.cur .bars i{background:#fff}
 :root[data-theme="myt"] .app.playing .row.cur:not(.yr) .bars i,:root[data-theme="myt"] .app.ytplaying #v-yt .row.yr.cur .bars i{animation:mytBar 1.1s ease-in-out infinite}
 :root[data-theme="myt"] .row.cur .bars i:nth-child(1){animation-duration:.9s!important}:root[data-theme="myt"] .row.cur .bars i:nth-child(2){animation-duration:1.25s!important}:root[data-theme="myt"] .row.cur .bars i:nth-child(3){animation-duration:1.05s!important}
@@ -1748,7 +1746,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.57 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.58 · çevrimdışı destekli</p></div>
     </section>
   </div>
 

@@ -19,6 +19,9 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.58 (25.12.2026) — Çalan satır açık tonda (MYT görünümü)
+- Çalan şarkının zemini karışık çal düğmesindeki açık tema tonunda; üstteki ve alttaki çizgi 1 px ve zeminden iki tık koyu. Kitaplık, Kuyruk ve YouTube listesinde aynı.
+
 ## 6.57 (25.12.2026) — Çalan şarkı listede belirgin ve hep görünür (MYT görünümü)
 - **Çalan satır:** tema renginde zemin, üstte ve altta bir tık koyu ince çizgi, hareketli ekolayzır (Kitaplık, Kuyruk, YouTube listesi).
 - **Listede takip:** şarkı değişince, sekmeye / uygulamaya dönünce ya da çalma ekranı kapanınca liste çalan satıra kayar. Liste parmakla gezildikten sonraki 8 saniyede, aramada, çoklu seçimde ve menü açıkken kaymaz.

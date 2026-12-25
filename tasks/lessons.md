@@ -9,3 +9,4 @@
 - 24.12.2026 · Renkli bant üzerinde kırmızı simge kullanılmaz (simgeler `--myt-on`); vurgu çizgileri tema renginin bir iki tık açık tonu olur, tam beyaz/siyah değil. Düğme arkasına kabartma/açık bant konmaz.
 - 25.12.2026 · Tema rengi yazı olarak sabit beyaz zemine konmaz: sarı gibi açık renkte okunmaz. Seçili düğmede zemin `--myt-on`, yazı `--myt-sec` kullanılır; renk değişikliği sarı, pembe, turuncu ve beyaz temada denenir.
 - 25.12.2026 · Bir düğme tam ekrandan habersiz çıkarmamalı: tam ekranı desteklemeyen sayfaya götüren düğme alt oynatıcıya konmaz; aç/kapat düğmesinin simgesi duruma göre değişir.
+- 25.12.2026 · Listede vurgu zemini tam doygun tema rengi değil, açık tonu (`--myt-l`) olur; çizgiler 1 px ve zeminden iki tık koyu.
