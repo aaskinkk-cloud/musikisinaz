@@ -1188,6 +1188,10 @@ body.mini-eq .dock .mini.show .thumb{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 :root[data-theme="myt"] #libBody .row:not(.yr) .thumb>:not(.bars),:root[data-theme="myt"] #queueBody .row:not(.yr) .thumb>:not(.bars){display:none}
 :root[data-theme="myt"] #libBody .row:not(.yr) .thumb::before,:root[data-theme="myt"] #queueBody .row:not(.yr) .thumb::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--muted) 85%,var(--myt));-webkit-mask:var(--myt-nota) center/contain no-repeat;mask:var(--myt-nota) center/contain no-repeat}
 :root[data-theme="myt"] #libBody .row:not(.yr):has(.tag.alb) .thumb::before{-webkit-mask-image:var(--myt-alb);mask-image:var(--myt-alb)}
+/* albüm (6 dk+) satırları: toz mavi zemin ve simge; çalan ve seçili satırın kendi görünümü geçerli */
+:root[data-theme="myt"] #libBody .row:not(.yr):not(.cur):not(.sel):has(.tag.alb){background:rgba(127,151,178,.17)}
+:root[data-theme="myt"] #libBody .row:not(.yr):not(.cur):not(.sel):has(.tag.alb):active{background:rgba(127,151,178,.32)}
+:root[data-theme="myt"] #libBody .row:not(.yr):not(.cur):has(.tag.alb) .thumb::before{background:#6d8aaa}
 :root[data-theme="myt"] #libBody .row:not(.yr) .thumb .bars,:root[data-theme="myt"] #queueBody .row:not(.yr) .thumb .bars{inset:0;background:none;padding:0;gap:3px;align-items:flex-end;justify-content:center}
 :root[data-theme="myt"] #libBody .row:not(.yr) .bars i,:root[data-theme="myt"] #queueBody .row:not(.yr) .bars i{width:4px;height:18px;background:var(--myt-t);border-radius:2px}
 :root[data-theme="myt"] .row.cur:not(.yr){background:var(--myt-l)!important;box-shadow:inset 4px 0 0 var(--myt-t)!important}
@@ -1751,7 +1755,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.60 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.61 · çevrimdışı destekli</p></div>
     </section>
   </div>
 

@@ -19,6 +19,9 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.61 (25.12.2026) — Albüm satırları toz mavi (MYT görünümü)
+- Kitaplıkta albüm simgeli (6 dk ve uzun) kayıtlar açık toz mavi zemin ve toz mavi simgeyle ayrılır. Çalan satırın görünümü önceliklidir.
+
 ## 6.60 (25.12.2026) — Çalan şarkı her zaman ekrana gelir
 - İleri, geri, karıştır ve çal düğmelerine basınca liste hemen çalan satıra gider (önce, liste yeni gezildiyse istek atlanıyordu).
 - Şarkı kendiliğinden değişirse liste parmakla gezildikten 4 sn sonra gider; çoklu seçim ya da açık menü varsa kapanınca gider.
