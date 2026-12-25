@@ -19,6 +19,11 @@
 
 **Kurulum:** APK bağlantısına dokun → indir → aç → "Bilinmeyen kaynaklardan yükleme" iznini ver → Yükle. İlk açılışta **Müzik ve ses** ile **Bildirim** iznini ver.
 
+## 6.60 (25.12.2026) — Çalan şarkı her zaman ekrana gelir
+- İleri, geri, karıştır ve çal düğmelerine basınca liste hemen çalan satıra gider (önce, liste yeni gezildiyse istek atlanıyordu).
+- Şarkı kendiliğinden değişirse liste parmakla gezildikten 4 sn sonra gider; çoklu seçim ya da açık menü varsa kapanınca gider.
+- Kaydırma yarıda kesilirse yeniden denenir.
+
 ## 6.59 (25.12.2026) — Seçim çubuğu düğmeleri kesilmez
 - Kitaplıkta çoklu seçimde Menü · Listeden kaldır · Cihazdan sil düğmeleri yazısı kadar geniş; sığmazsa satır sağa sola kayar. Bu satırı kaydırmak sekme değiştirmez.
 - Basılı tutarak seçimi başlatınca parmağı kaldırmak seçimi bozmaz, çubuğu kapatmaz.

@@ -1751,7 +1751,7 @@ body.myt-tam.yt-vkap #v-yt .yteq-satir{display:block;position:relative;height:64
         <h2 style="font-size:19px">Klavye kısayolları</h2>
         <div class="small muted" style="line-height:2"><kbd>Boşluk</kbd> çal/durdur · <kbd>←</kbd> <kbd>→</kbd> 5 sn atla · <kbd>↑</kbd> <kbd>↓</kbd> ses · <kbd>N</kbd> sonraki · <kbd>P</kbd> önceki · <kbd>S</kbd> karıştır · <kbd>R</kbd> tekrar · <kbd>F</kbd> favori · <kbd>M</kbd> sessiz</div>
       </div>
-      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.59 · çevrimdışı destekli</p></div>
+      <div style="display:grid;justify-items:center;gap:8px;margin:14px 0 4px"><button class="btn sm" id="btnUpd">Güncellemeyi denetle</button><p class="muted small" style="margin:0">Musikisinaz · sürüm 6.60 · çevrimdışı destekli</p></div>
     </section>
   </div>
 
@@ -5555,21 +5555,28 @@ function waAyarCiz(){const c=$('#waAcOn');if(c)c.checked=!!prefs.waAc}
 /* --- 6.1: sanatçı fotoğrafları — liste her çizildiğinde eksikler sırayla bulunur --- */
 {const _rl=renderLib;renderLib=function(){const r=_rl.apply(this,arguments);try{srSira()}catch(e){}return r}}
 {const _ut=UI.track;UI.track=function(){const r=_ut.apply(this,arguments);try{srSira()}catch(e){}return r}}
-/* 6.57: çalan şarkı listede hep görünür — şarkı değişince, sekmeye ve uygulamaya dönünce satır ekrana getirilir.
-   Parmakla gezilirken (son 8 sn), arama, çoklu seçim ya da açık menü varken liste yerinden oynatılmaz. */
-(function(){let son=0,eski='',t=0;
-  ['touchstart','touchmove','wheel','pointerdown'].forEach(k=>document.addEventListener(k,e=>{if(e.target&&e.target.closest&&e.target.closest('#v-lib,#v-yt,#v-queue'))son=Date.now()},{passive:true,capture:true}));
-  const satir=()=>{const v=document.getElementById('v-'+ui.view);if(!v||!/^(lib|yt|queue)$/.test(ui.view))return null;const r=[...v.querySelectorAll('.row.cur')].find(x=>x.getClientRects().length);return r?[v,r]:null};
-  const git=(zorla,yumusak)=>{try{
-    if(document.hidden||(!zorla&&Date.now()-son<8000))return;
-    if($('#sheet').classList.contains('open')||document.querySelector('.secim')||(ui.view==='lib'&&ui.q))return;
-    const x=satir();if(!x)return;const [v,r]=x,a=v.getBoundingClientRect(),b=r.getBoundingClientRect();
+/* 6.60: çalan şarkı listede hep görünür.
+   Oynatma düğmesine basınca (ileri, geri, karıştır, çal) hemen; şarkı kendiliğinden değişince, sekmeye ve uygulamaya dönünce de satır ekrana getirilir.
+   Liste parmakla gezilirken (son 4 sn), çoklu seçimde ya da açık menüde beklenir; istek atılmaz, engel kalkınca yapılır. */
+(function(){let son=0,eski='',is=null,t=0;
+  ['touchstart','touchmove','wheel','pointerdown'].forEach(k=>document.addEventListener(k,e=>{if(e.target&&e.target.closest&&e.target.closest('#v-lib,#v-yt,#v-queue')&&!e.target.closest('.ytctl'))son=Date.now()},{passive:true,capture:true}));
+  const satir=()=>{if(!/^(lib|yt|queue)$/.test(ui.view))return null;const v=document.getElementById('v-'+ui.view),r=v&&[...v.querySelectorAll('.row.cur')].find(x=>x.getClientRects().length);return r?[v,r]:null};
+  const engel=()=>document.hidden||$('#sheet').classList.contains('open')||!!document.querySelector('.secim')||!!(SEC&&SEC.mod);
+  /* satır görünüyorsa true; değilse kaydırır ve false döner */
+  const git=yumusak=>{const x=satir();if(!x)return true;const [v,r]=x,a=v.getBoundingClientRect(),b=r.getBoundingClientRect();
     let ust=a.top+60;v.querySelectorAll('.ytslot,.libbar,.ytctl').forEach(e=>{if(getComputedStyle(e).position==='sticky'){const q=e.getBoundingClientRect();if(q.height)ust=Math.max(ust,a.top+q.height+8)}}); /* üstte sabit duran oynatıcı/araç çubuğu satırı örtmesin */
-    if(b.top>=ust&&b.bottom<=a.bottom-20)return;
-    v.scrollTo({top:Math.max(0,v.scrollTop+b.top-ust-Math.max(0,a.bottom-ust-b.height)/2),behavior:yumusak?'smooth':'auto'})}catch(e){}};
-  const iste=(z,y,ms)=>{clearTimeout(t);t=setTimeout(()=>git(z,y),ms)};
-  const bak=()=>{const k=carIsYT()?'y'+ytCur:'l'+(cur?cur.id:'');if(k===eski)return;eski=k;iste(false,true,250)};
-  setInterval(bak,700);
+    const hedef=Math.min(Math.max(0,v.scrollTop+b.top-ust-Math.max(0,a.bottom-ust-b.height)/2),Math.max(0,v.scrollHeight-v.clientHeight));
+    if((b.top>=ust&&b.bottom<=a.bottom-20)||Math.abs(hedef-v.scrollTop)<2)return true;
+    v.scrollTo({top:hedef,behavior:yumusak?'smooth':'auto'});return false};
+  /* is: bekleyen istek {zorla: gezinmeyi bekleme, y: yumuşak, n: deneme}. Yumuşak kaydırma yarıda kesilirse (liste hala akıyorsa) doğrudan atlanır. */
+  const calis=()=>{clearTimeout(t);if(!is)return;try{
+    if(engel()||(!is.zorla&&Date.now()-son<4000)){t=setTimeout(calis,500);return}
+    if(is.zorla&&is.n&&son>is.b){is=null;return} /* kaydırırken kullanıcı listeye dokundu: bırak */
+    if(git(is.y&&is.n<1)||is.n>=3){is=null;return}
+    is.n++;t=setTimeout(calis,650)}catch(e){is=null}};
+  const iste=(zorla,y,ms)=>{is={zorla,y,n:0,b:Date.now()};clearTimeout(t);t=setTimeout(calis,ms)};
+  setInterval(()=>{const k=carIsYT()?'y'+ytCur:'l'+(cur?cur.id:'');if(k===eski)return;eski=k;iste(!!(is&&is.zorla),true,200)},400);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#miniPrev,#miniNext,#miniPlay,#miniShuf,#btnPrev,#btnNext,#ytPrev,#ytNext,#ytPlayBtn,#ytnpPrev,#ytnpNext'))iste(true,true,300)},true);
   {const _sv=showView;showView=function(){const r=_sv.apply(this,arguments);iste(true,false,120);return r}}
   ['np','ytnp'].forEach(id=>{const n=document.getElementById(id);if(!n)return;let a=false;new MutationObserver(()=>{const y=n.classList.contains('open');if(a&&!y)iste(true,false,60);a=y}).observe(n,{attributes:true,attributeFilter:['class']})});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)iste(true,false,200)});

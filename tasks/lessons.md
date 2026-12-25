@@ -11,3 +11,4 @@
 - 25.12.2026 · Bir düğme tam ekrandan habersiz çıkarmamalı: tam ekranı desteklemeyen sayfaya götüren düğme alt oynatıcıya konmaz; aç/kapat düğmesinin simgesi duruma göre değişir.
 - 25.12.2026 · Listede vurgu zemini tam doygun tema rengi değil, açık tonu (`--myt-l`) olur; çizgiler 1 px ve zeminden iki tık koyu.
 - 25.12.2026 · Düğmeler eşit kutuya sıkıştırılıp yazısı/simgesi kesilmez: genişlik yazıya göre, sığmazsa satır yatay kayar (`data-noswipe`); 317 px genişlikte denenir.
+- 25.12.2026 · "Şu durumda yapma" koşulu isteği silmemeli, ertelemeli; kullanıcının bastığı düğme bekleme kuralına takılmaz. Kaydırma davranışı `cur` elle atanarak değil, liste gezilip gerçek ileri/geri/karıştır düğmelerine dokunularak denenir.
